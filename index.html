@@ -3490,11 +3490,11 @@ function renderTargetNoteToolbar(viewerId) {
   const isLocked = isDeductionNoteLocked(viewerId);
   const isDeleteMode = isDeductionNoteDeleteMode(viewerId);
   if (lockBtn) {
-    lockBtn.innerText = isLocked ? '추리 시작' : '추리 중단';
+    lockBtn.innerText = isLocked ? '추리시작' : '추리중단';
     lockBtn.className = isLocked ? 'note-tool-btn btn-green' : 'note-tool-btn btn-ghost';
   }
   if (delBtn) {
-    delBtn.innerText = isDeleteMode ? '메모 삭제 해제' : '메모 삭제';
+    delBtn.innerText = isDeleteMode ? '메모유지' : '메모삭제';
     delBtn.className = isDeleteMode ? 'note-tool-btn btn-red' : 'note-tool-btn btn-ghost';
   }
 }
