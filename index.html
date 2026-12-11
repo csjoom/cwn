@@ -3185,7 +3185,8 @@ function renderRoleGuideModal() {
 
 
 function isDeductionNoteLocked(viewerId) {
-  if (!viewerId) return false;
+  if (!viewerId) return true;
+  if (deductionNoteLockedByViewer[viewerId] === undefined) return true;
   return Boolean(deductionNoteLockedByViewer[viewerId]);
 }
 
@@ -3329,6 +3330,18 @@ function selectPlayerTarget(targetId) {
   }
 
 
+  if (!isDeductionNoteLocked(viewerId) && targetId && targetId !== 'NONE') {
+    const nextRoleKey = cycleDeductionNoteForTarget(viewerId, targetId);
+    const tName = gameState?.players?.[targetId]?.nickname || '';
+    if (nextRoleKey && ROLE_DEFS[nextRoleKey]) {
+      const rDef = ROLE_DEFS[nextRoleKey];
+      showBriefNoticeAck(`[${tName}] → ${rDef.emoji} ${rDef.name}`);
+    }
+    renderPlayerScreen(viewerId);
+    return;
+  }
+
+
   const canActiveAction = canViewerUseActiveTargetAction(viewerId);
   const alreadyUsedAbilityThisAction =
     (gameState?.phase === 'NIGHT' && hasSubmittedNightAbility(viewerId)) ||
@@ -3338,7 +3351,7 @@ function selectPlayerTarget(targetId) {
   if (!canActiveAction || alreadyUsedAbilityThisAction) {
     if (targetId && targetId !== 'NONE') {
       if (isDeductionNoteLocked(viewerId)) {
-        showBriefNoticeAck('⚪ 추리 잠금 상태입니다. [추리 시작] 버튼을 눌러 추리 노트를 활성화하세요.');
+        showBriefNoticeAck('⚪ 추리 잠금 상태입니다. [추리시작] 버튼을 눌러 추리 노트를 활성화하세요.');
       } else {
         const nextRoleKey = cycleDeductionNoteForTarget(viewerId, targetId);
         const tName = gameState?.players?.[targetId]?.nickname || '';
@@ -3467,6 +3480,9 @@ function renderPlayerTargetGrid() {
   }
 
 
+  const allowYellowHighlight = isDeductionNoteLocked(viewerId) && !isDeductionNoteDeleteMode(viewerId);
+
+
   grid.innerHTML = candidates.map(p => {
     const rawNote = myNotes[p.id];
     const notedKey = typeof rawNote === 'string' ? rawNote : rawNote?.roleKey;
@@ -3474,8 +3490,9 @@ function renderPlayerTargetGrid() {
     const badgeHtml = notedDef
       ? `<span class="target-note-badge">${notedDef.emoji} ${notedDef.name}</span>`
       : '';
+    const isSelectedClass = allowYellowHighlight && selectedTargetId === p.id ? 'selected' : '';
     return `
-      <button class="player-target-btn ${selectedTargetId === p.id ? 'selected' : ''}" data-target-id="${p.id}" onclick="selectPlayerTarget('${p.id}')" ${p.id !== 'NONE' && !p.alive ? 'disabled' : ''}>
+      <button class="player-target-btn ${isSelectedClass}" data-target-id="${p.id}" onclick="selectPlayerTarget('${p.id}')" ${p.id !== 'NONE' && !p.alive ? 'disabled' : ''}>
         <span>${escapeHtml(p.nickname)}</span>
         ${badgeHtml}
       </button>
@@ -3490,11 +3507,11 @@ function renderTargetNoteToolbar(viewerId) {
   const isLocked = isDeductionNoteLocked(viewerId);
   const isDeleteMode = isDeductionNoteDeleteMode(viewerId);
   if (lockBtn) {
-    lockBtn.innerText = isLocked ? '추리시작' : '추리중단';
-    lockBtn.className = isLocked ? 'note-tool-btn btn-green' : 'note-tool-btn btn-ghost';
+    lockBtn.innerText = '추리시작';
+    lockBtn.className = !isLocked ? 'note-tool-btn btn-green' : 'note-tool-btn btn-ghost';
   }
   if (delBtn) {
-    delBtn.innerText = isDeleteMode ? '메모유지' : '메모삭제';
+    delBtn.innerText = '메모삭제';
     delBtn.className = isDeleteMode ? 'note-tool-btn btn-red' : 'note-tool-btn btn-ghost';
   }
 }
