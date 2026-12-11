@@ -624,21 +624,21 @@ input[type="text"]:focus {
 <body>
 
 
-<!-- LOBBY SCREEN (index.html lobby layout & controls) -->
+<!-- LOBBY SCREEN -->
 <div id="screen-lobby" class="screen active">
   <div class="panel">
-    <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="triggerHostGoogleLogin()" title="HOST Google 로그인">WHO!?</h1>
+    <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="triggerHostGoogleLogin()">WHO!?</h1>
     <p style="text-align:center; color:var(--muted); font-size:12px; margin:4px 0 14px;">나는 누구인가…</p>
 
 
-    <div class="role-tabs">
-      <button id="tab-host" type="button" class="role-tab active" onclick="selectLobbyMode('HOST')">👑 사회자</button>
-      <button id="tab-player" type="button" class="role-tab" onclick="selectLobbyMode('PLAYER')">🎭 참가자</button>
+    <div id="lobby-role-tabs" class="role-tabs" style="display:none;">
+      <button id="tab-host" type="button" class="role-tab" onclick="selectLobbyMode('HOST')">👑 사회자</button>
+      <button id="tab-player" type="button" class="role-tab active" onclick="selectLobbyMode('PLAYER')">🎭 참가자</button>
     </div>
 
 
-    <!-- HOST LOBBY -->
-    <div id="lobby-host-box">
+    <!-- HOST LOBBY (Google 로그인 완료 시에만 표시) -->
+    <div id="lobby-host-box" style="display:none;">
       <div class="input-row">
         <input type="text" id="host-room-code" placeholder="방 코드 (비우면 자동생성)">
         <button type="button" class="btn-green" onclick="openHostRoom()">방 개설</button>
@@ -670,8 +670,8 @@ input[type="text"]:focus {
     </div>
 
 
-    <!-- PLAYER LOBBY -->
-    <div id="lobby-player-box" style="display:none;">
+    <!-- PLAYER LOBBY (기본 표시) -->
+    <div id="lobby-player-box" style="display:block;">
       <div class="input-row">
         <input type="text" id="join-room-code" placeholder="방 코드">
       </div>
@@ -686,7 +686,7 @@ input[type="text"]:focus {
     </div>
 
 
-    <div id="lobby-status" class="status-box">사회자 모드: 로그인 후 [방 개설]을 눌러 방을 만들고 참가자를 기다리세요.</div>
+    <div id="lobby-status" class="status-box">참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.</div>
   </div>
 </div>
 
@@ -839,6 +839,7 @@ let fbApp = null;
 let fbDb = null;
 let fbAuth = null;
 let fbAnalytics = null;
+let hostGoogleLoggedIn = false;
 
 
 function ensureFirebase() {
@@ -866,7 +867,7 @@ function waitForAuth(auth) {
 
 
 const net = {
-  mode: 'HOST',
+  mode: 'PLAYER',
   roomId: null,
   playerId: 'p_' + Math.random().toString(36).slice(2, 10),
   nickname: '',
@@ -1216,21 +1217,46 @@ let dragState = {
 };
 
 
-/* ==================== LOBBY (index.html UI + Firebase sync) ==================== */
+/* ==================== LOBBY (Google 로그인 조건부 호스트 로비) ==================== */
 function setLobbyStatus(msg) {
   const el = document.getElementById('lobby-status');
   if (el) el.innerText = msg || '';
 }
 
 
+function syncLobbyAccessUi() {
+  const isLoggedIn = Boolean(hostGoogleLoggedIn);
+  const tabsEl = document.getElementById('lobby-role-tabs');
+  const hostBox = document.getElementById('lobby-host-box');
+  const playerBox = document.getElementById('lobby-player-box');
+
+  if (!isLoggedIn) {
+    net.mode = 'PLAYER';
+    if (tabsEl) tabsEl.style.display = 'none';
+    if (hostBox) hostBox.style.display = 'none';
+    if (playerBox) playerBox.style.display = 'block';
+    return;
+  }
+
+  if (tabsEl) tabsEl.style.display = 'flex';
+  document.getElementById('tab-host').classList.toggle('active', net.mode === 'HOST');
+  document.getElementById('tab-player').classList.toggle('active', net.mode === 'PLAYER');
+  if (hostBox) hostBox.style.display = net.mode === 'HOST' ? 'block' : 'none';
+  if (playerBox) playerBox.style.display = net.mode === 'PLAYER' ? 'block' : 'none';
+}
+
+
 function selectLobbyMode(mode) {
+  if (!hostGoogleLoggedIn && mode === 'HOST') {
+    net.mode = 'PLAYER';
+    syncLobbyAccessUi();
+    setLobbyStatus('참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.');
+    return;
+  }
   net.mode = mode;
-  document.getElementById('tab-host').classList.toggle('active', mode === 'HOST');
-  document.getElementById('tab-player').classList.toggle('active', mode === 'PLAYER');
-  document.getElementById('lobby-host-box').style.display = mode === 'HOST' ? 'block' : 'none';
-  document.getElementById('lobby-player-box').style.display = mode === 'PLAYER' ? 'block' : 'none';
+  syncLobbyAccessUi();
   setLobbyStatus(mode === 'HOST'
-    ? '사회자 모드: 상단 WHO!?를 눌러 Google 로그인 후 [방 개설]을 눌러 방을 만들고 참가자를 기다리세요.'
+    ? '사회자 모드: [방 개설]을 눌러 방을 만들고 참가자를 기다리세요.'
     : '참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.');
 }
 
@@ -1244,8 +1270,15 @@ async function triggerHostGoogleLogin() {
   try {
     setLobbyStatus('Google 로그인 창을 여는 중...');
     const cred = await signInHostWithGoogle();
-    setLobbyStatus(`✅ 로그인 완료: ${cred.user?.displayName || cred.user?.email || 'HOST'}`);
+    hostGoogleLoggedIn = Boolean(cred && cred.user);
+    if (hostGoogleLoggedIn) {
+      net.mode = 'HOST';
+      syncLobbyAccessUi();
+      setLobbyStatus(`✅ 로그인 완료 (${cred.user?.displayName || cred.user?.email || 'HOST'}) · [방 개설]을 눌러 방을 만드세요.`);
+    }
   } catch (e) {
+    hostGoogleLoggedIn = false;
+    syncLobbyAccessUi();
     setLobbyStatus(`❌ 로그인 오류: ${e.message || e}`);
   }
 }
@@ -1313,7 +1346,6 @@ function onLobbyPlayersChanged(playersObj) {
 
 
 async function openHostRoom() {
-  selectLobbyMode('HOST');
   const { db, auth } = ensureFirebase();
   if (!db || !auth) {
     setLobbyStatus('❌ Firebase 연결이 없습니다.');
@@ -1322,9 +1354,13 @@ async function openHostRoom() {
   setLobbyStatus('권한 확인 중...');
   const user = await waitForAuth(auth);
   if (!user) {
+    hostGoogleLoggedIn = false;
+    syncLobbyAccessUi();
     setLobbyStatus('❌ 먼저 상단 WHO!?를 눌러 Google 로그인을 해주세요.');
     return;
   }
+  hostGoogleLoggedIn = true;
+  selectLobbyMode('HOST');
 
 
   clearNetListeners();
@@ -1505,7 +1541,7 @@ function buildConfiguredRolePool(count, shuffleRoles = true) {
 
 
 function startGameByHost() {
-  if (net.mode !== 'HOST') return;
+  if (!hostGoogleLoggedIn || net.mode !== 'HOST') return;
   if (!net.roomId) {
     setLobbyStatus('❌ 먼저 방을 개설하세요.');
     return;
@@ -1529,7 +1565,7 @@ function startGameByHost() {
 
 
 async function startFirebaseGame(shuffleRoles = true) {
-  if (net.mode !== 'HOST') return;
+  if (!hostGoogleLoggedIn || net.mode !== 'HOST') return;
   const joinedList = getSortedLobbyPlayers();
   if (joinedList.length === 0) {
     setLobbyStatus('❌ 최소 1명 이상의 참가자가 입장한 뒤 게임을 시작하세요.');
@@ -3950,6 +3986,7 @@ function escapeHtml(str) {
 
 
 ensureFirebase();
+syncLobbyAccessUi();
 renderRoleConfigGrid();
 </script>
 </body>
