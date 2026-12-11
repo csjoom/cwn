@@ -2171,7 +2171,7 @@ function startNightPhase() {
   gameState.phaseEndAt = null;
   resetLocalSelection();
   gameState.banner = hasAliveActiveAssassin
-    ? `🌙 ${gameState.day}일차 밤입니다. (낮 시간 사망자 발생 → 생존한 암살자 밤 능력 활성화)\n시간제한 없이 각자 능력을 사용하세요.`
+    ? `🌙 ${gameState.day}일차 밤입니다. (생존한 암살자 밤 능력 활성화)\n시간제한 없이 각자 능력을 사용하세요.`
     : `🌙 ${gameState.day}일차 밤입니다.\n시간제한 없이 각자 능력을 사용하세요.\n사회자가 결과 정산을 누르면 밤이 종료됩니다.`;
   addLog(`[${gameState.day}일차 밤] 능력 사용 대기 시작${hasAliveActiveAssassin ? ' (암살자 능력 활성화)' : ''}`);
 
@@ -2989,7 +2989,6 @@ function handleHostAction(data) {
 
 
     if (!isAssassinActive && hasSuspicionAbility(actor)) {
-      if (data.targetId === playerId) return;
       if (!gameState.nightSuspicions) gameState.nightSuspicions = [];
       if (gameState.nightSuspicions.some(s => s.actorId === playerId)) return;
       gameState.nightSuspicions.push({ actorId: playerId, targetId: data.targetId, day: gameState.day });
@@ -3279,7 +3278,7 @@ function getSelectableCandidates(viewerId = getCurrentPlayerId()) {
     const isAssassinActive = me.role === 'ASSASSIN' &&
       (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
     if (isAssassinActive) return alive;
-    if (!me.stolenByWizard && hasSuspicionAbility(me)) return alive.filter(p => p.id !== me.id);
+    if (!me.stolenByWizard && hasSuspicionAbility(me)) return alive;
     if (me.role === 'WIZARD' || me.role === 'REPORTER') return alive.filter(p => p.id !== me.id);
     if (!me.stolenByWizard && me.role === 'BODYGUARD') return alive.filter(p => !isBodyguardBlockedTarget(me.id, p.id));
     return alive;
@@ -3402,7 +3401,7 @@ function renderPlayerTargetGrid() {
   const ph = gameState.phase;
   const isDead = !me?.alive;
   const myNotes = deductionNotesByViewer[viewerId] || {};
-  const isNightSubmitted = ph === 'NIGHT' && hasSubmittedNightAbility(viewerId);
+  const isNightSubmitted = ph === 'NIGHT' && (hasSubmittedNightAbility(viewerId) || Boolean(submittedThisNightByViewer[viewerId]));
   const isAssassinActive = me && !isDead && me.role === 'ASSASSIN' &&
     (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
 
@@ -3534,27 +3533,54 @@ function onClickUseAbility() {
     return;
   }
 
-
   const ph = gameState.phase;
 
-
   if (ph === 'NIGHT') {
-    if (hasSubmittedNightAbility(viewerId)) return;
+    if (hasSubmittedNightAbility(viewerId) || submittedThisNightByViewer[viewerId]) {
+      renderPlayerScreen(viewerId);
+      return;
+    }
     if (!selectedTargetId) {
       showBriefNoticeAck('대상을 먼저 선택하세요.');
       return;
     }
-    if (!submittedThisNightByViewer[viewerId] && canActorPerformNightRole(me)) {
-      submittedThisNightByViewer[viewerId] = true;
-      const guessRole = GUESSABLE_ROLES[guessRoleIndex] || 'CITIZEN';
-      sendPlayerAction({
-        type: 'NIGHT_SUBMIT',
-        targetId: selectedTargetId,
-        guessRole
-      }, viewerId);
+    if (!canActorPerformNightRole(me)) {
+      showBriefNoticeAck('현재 밤에는 능력을 사용할 수 없는 상태입니다.');
+      renderPlayerScreen(viewerId);
+      return;
     }
-    showBriefNoticeAck('능력 사용 완료! 대상을 누르면 추리 노트 역할 순환이 됩니다.');
+
+    submittedThisNightByViewer[viewerId] = true;
+    const guessRole = GUESSABLE_ROLES[guessRoleIndex] || 'CITIZEN';
+    const payload = {
+      type: 'NIGHT_SUBMIT',
+      targetId: selectedTargetId,
+      guessRole
+    };
+
+    if (net.mode === 'HOST') {
+      handleHostAction({ playerId: viewerId, ...payload });
+    } else if (fbDb && net.roomId) {
+      fbDb.ref(`rooms/${net.roomId}/actions`).push({
+        playerId: viewerId,
+        ts: firebase.database.ServerValue.TIMESTAMP,
+        ...payload
+      }).catch(err => {
+        submittedThisNightByViewer[viewerId] = false;
+        showBriefNoticeAck(`전송 실패: ${err.message || err}`);
+        renderPlayerScreen(viewerId);
+      });
+    } else {
+      submittedThisNightByViewer[viewerId] = false;
+      showBriefNoticeAck('방 연결 정보가 없습니다.');
+      renderPlayerScreen(viewerId);
+      return;
+    }
+
+    renderPlayerScreen(viewerId);
+    showBriefNoticeAck('능력 사용 완료!\n추리 시작을 하면 직업 표시가 됩니다.');
   } else if (ph === 'DAY_VOTE') {
+    // 기존 투표 로직 유지
     const currentVoterId = gameState.voteQueue?.[gameState.voteQueueIndex];
     if (viewerId !== currentVoterId) {
       showBriefNoticeAck('본인 투표 차례일 때 투표할 수 있습니다.');
