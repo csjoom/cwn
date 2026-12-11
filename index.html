@@ -3679,7 +3679,6 @@ function renderGame() {
     const rKey = me?.displayRole || me?.role;
     const rd = ROLE_DEFS[rKey];
     document.getElementById('hud-identity').innerText = `🎭 참가자: ${me?.nickname || net.nickname || '-'} · 방: ${net.roomId || '-'}`;
-    document.getElementById('player-pane-sub').innerText = rd ? `${rd.emoji} ${rd.name}` : '-';
     renderPlayerScreen(viewerId);
   }
 }
