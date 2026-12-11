@@ -7,10 +7,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-
 
 :root {
   --bg: #0f172a;
@@ -26,9 +24,7 @@
   --purple: #a855f7;
 }
 
-
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
 
 body {
   font-family: 'Pretendard', sans-serif;
@@ -42,11 +38,9 @@ body {
   transition: background-color 0.35s ease;
 }
 
-
 body.day-mode {
   background: #172033;
 }
-
 
 .screen {
   display: none;
@@ -59,20 +53,7 @@ body.day-mode {
 }
 .screen.active { display: flex; }
 
-
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 20px;
-  width: 100%;
-  max-width: 580px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
-
-
 h1, h2, h3 { margin: 0; letter-spacing: -0.5px; }
-
 
 button {
   font-family: inherit;
@@ -95,15 +76,19 @@ button.btn-amber { background: #f59e0b; color: #0f172a; box-shadow: 0 3px 0 #b45
 button.btn-purple { background: #a855f7; box-shadow: 0 3px 0 #7e22ce; }
 button.btn-ghost { background: #334155; box-shadow: 0 3px 0 #1e293b; color: #e2e8f0; }
 
-
 /* ==================== LOBBY SCREEN ==================== */
-.role-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-.role-tab { flex: 1; background: #334155; box-shadow: 0 3px 0 #1e293b; color: #cbd5e1; }
-.role-tab.active { background: #2563eb; box-shadow: 0 3px 0 #1e40af; color: #fff; }
-
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
 
 .input-row { display: flex; gap: 8px; margin-top: 8px; }
-input[type="text"], select {
+input[type="text"] {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
@@ -116,13 +101,10 @@ input[type="text"], select {
   font-weight: 700;
   outline: none;
 }
-input[type="text"]:focus {
-  border-color: var(--amber);
-}
-
+input[type="text"]:focus { border-color: var(--amber); }
 
 .status-box {
-  margin-top: 10px;
+  margin-top: 12px;
   padding: 10px 12px;
   border-radius: 10px;
   background: rgba(59, 130, 246, 0.14);
@@ -133,7 +115,6 @@ input[type="text"]:focus {
   color: #dbeafe;
   white-space: pre-line;
 }
-
 
 .role-grid {
   display: grid;
@@ -155,11 +136,9 @@ input[type="text"]:focus {
 .role-cfg-item.evil { border-left: 3px solid var(--evil); }
 .role-cfg-item.good { border-left: 3px solid var(--good); }
 
-
 .stepper { display: flex; align-items: center; gap: 6px; }
 .stepper button { padding: 4px 9px; font-size: 13px; box-shadow: none; background: #334155; }
 .stepper span { min-width: 18px; text-align: center; font-weight: 900; }
-
 
 .player-chips {
   display: flex;
@@ -177,14 +156,12 @@ input[type="text"]:focus {
   color: #a7f3d0;
 }
 
-
 /* ==================== GAME SCREEN ==================== */
 #screen-game {
   justify-content: flex-start;
   padding-top: 14px;
   gap: 12px;
 }
-
 
 .top-bar {
   width: 100%;
@@ -200,7 +177,6 @@ input[type="text"]:focus {
   padding: 10px 14px;
 }
 
-
 .phase-badge {
   padding: 6px 12px;
   border-radius: 999px;
@@ -210,7 +186,6 @@ input[type="text"]:focus {
   border: 1px solid var(--amber);
   color: #fde68a;
 }
-
 
 .timer-pill {
   padding: 5px 10px;
@@ -222,15 +197,14 @@ input[type="text"]:focus {
   color: #fca5a5;
 }
 
-
-.single-stage {
+.split-stage {
   width: 100%;
-  max-width: 1120px;
-  display: flex;
-  flex-direction: column;
+  max-width: 1460px;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 14px;
+  align-items: start;
 }
-
 
 .pane-box {
   width: 100%;
@@ -240,18 +214,15 @@ input[type="text"]:focus {
   padding: 14px;
 }
 
-
 .pane-box.host-pane-box {
   border-color: rgba(245, 158, 11, 0.35);
 }
 
-
 .pane-box.player-pane-box {
+  border-color: rgba(56, 189, 248, 0.35);
   max-width: 600px;
   margin: 0 auto;
-  border-color: rgba(56, 189, 248, 0.35);
 }
-
 
 .pane-header {
   display: flex;
@@ -266,7 +237,6 @@ input[type="text"]:focus {
   color: #cbd5e1;
 }
 
-
 /* PLAYER COVERT CONSOLE */
 .player-console {
   width: 100%;
@@ -276,7 +246,6 @@ input[type="text"]:focus {
   flex-direction: column;
   gap: 12px;
 }
-
 
 .notice-board {
   background: #ffffff;
@@ -300,7 +269,6 @@ input[type="text"]:focus {
 .notice-board.day .notice-main { color:#0f172a; }
 .notice-board.day .notice-label { color:#b45309; }
 
-
 .notice-label {
   font-size: 11px;
   font-weight: 800;
@@ -308,7 +276,6 @@ input[type="text"]:focus {
   color: var(--amber);
   margin-bottom: 8px;
 }
-
 
 .notice-main {
   font-size: 15px;
@@ -318,7 +285,6 @@ input[type="text"]:focus {
   word-break: keep-all;
   white-space: pre-line;
 }
-
 
 .rolling-target-box {
   margin-top: 12px;
@@ -335,7 +301,6 @@ input[type="text"]:focus {
 .rolling-target-sub { font-size: 11px; font-weight: 700; color: #94a3b8; }
 .rolling-target-name { font-size: 21px; font-weight: 900; color: #38bdf8; }
 
-
 .private-intel-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .intel-chip {
   display: inline-flex;
@@ -349,10 +314,8 @@ input[type="text"]:focus {
 .intel-chip-role { font-size: 10px; font-weight: 900; color: #d8b4fe; }
 .intel-chip-nick { font-size: 13px; font-weight: 900; color: #f8fafc; }
 
-
 .covert-btn-stack { display: flex; flex-direction: column; gap: 10px; }
 .covert-btn { width: 100%; padding: 15px 18px; font-size: 16px; font-weight: 900; border-radius: 14px; }
-
 
 .target-note-toolbar {
   display: flex;
@@ -369,31 +332,32 @@ input[type="text"]:focus {
   box-shadow: none;
 }
 
-
 .secret-role-toast {
   position: fixed;
   bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.94);
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.45);
   color: #e2e8f0;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.5;
+  width: max-content;
   max-width: 92vw;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-height: 60dvh;
+  overflow-y: auto;
+  text-align: left;
+  white-space: pre-line;
+  word-break: keep-all;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
   z-index: 900;
 }
 .secret-role-toast.visible { opacity: 1; }
-
 
 /* HOST DASHBOARD */
 .host-wrap {
@@ -403,7 +367,6 @@ input[type="text"]:focus {
   flex-direction: column;
   gap: 12px;
 }
-
 
 .banner-notice {
   background: rgba(245, 158, 11, 0.16);
@@ -416,7 +379,6 @@ input[type="text"]:focus {
   line-height: 1.45;
   white-space: pre-line;
 }
-
 
 .host-order-hint {
   display: flex;
@@ -445,14 +407,12 @@ input[type="text"]:focus {
   flex-shrink: 0;
 }
 
-
 .players-board {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 10px;
   position: relative;
 }
-
 
 .player-card {
   background: var(--card);
@@ -465,6 +425,10 @@ input[type="text"]:focus {
 }
 .player-card.order-locked { touch-action: auto; cursor: default; }
 .player-card.dead { opacity: 0.45; background: #0f172a; border-style: dashed; }
+.player-card.active-viewer {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
 .player-card.dragging {
   border-color: var(--amber);
   box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
@@ -474,10 +438,8 @@ input[type="text"]:focus {
 }
 .player-card.drag-over { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
 
-
 .player-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
 .player-name { font-size: 14px; font-weight: 900; word-break: keep-all; }
-
 
 .player-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag {
@@ -494,9 +456,7 @@ input[type="text"]:focus {
 .tag.suspicion { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); }
 .tag.submitted { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
 
-
 .action-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-
 
 .log-box {
   background: #0b1120;
@@ -509,7 +469,6 @@ input[type="text"]:focus {
   line-height: 1.55;
   color: #cbd5e1;
 }
-
 
 .guide-modal-overlay {
   position: fixed;
@@ -578,7 +537,6 @@ input[type="text"]:focus {
   margin-bottom: 4px;
 }
 
-
 /* PUBLIC ALERT MODAL */
 .modal-overlay {
   position: fixed;
@@ -608,7 +566,6 @@ input[type="text"]:focus {
 .modal.day { background:#fff; color:#0f172a; }
 .modal.day p { color:#0f172a !important; }
 
-
 .player-target-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; }
 .player-target-btn { min-height:54px; padding:8px 6px; background:#334155; box-shadow:0 3px 0 #1e293b; font-size:13px; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
 .player-target-btn.selected { background:#f59e0b; color:#111827; box-shadow:0 1px 0 #b45309; outline:2px solid #fde68a; }
@@ -616,61 +573,19 @@ input[type="text"]:focus {
 .target-note-badge { font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; background:rgba(56,189,248,0.22); color:#bae6fd; border:1px solid rgba(56,189,248,0.45); }
 .player-target-btn.selected .target-note-badge { background:rgba(15,23,42,0.82); color:#fde68a; border-color:transparent; }
 
-
 .player-target-title { font-size:13px; font-weight:900; text-align:center; color:var(--muted); }
 .spectator-log { width:100%; max-height:240px; overflow-y:auto; background:#0b1120; color:#cbd5e1; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px; line-height:1.55; }
 </style>
 </head>
 <body>
 
-
-<!-- LOBBY SCREEN -->
+<!-- ==================== 1. LOBBY SCREEN ==================== -->
 <div id="screen-lobby" class="screen active">
   <div class="panel">
     <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="triggerHostGoogleLogin()">WHO!?</h1>
     <p style="text-align:center; color:var(--muted); font-size:12px; margin:4px 0 14px;">나는 누구인가…</p>
 
-
-    <div id="lobby-role-tabs" class="role-tabs" style="display:none;">
-      <button id="tab-host" type="button" class="role-tab" onclick="selectLobbyMode('HOST')">👑 사회자</button>
-      <button id="tab-player" type="button" class="role-tab active" onclick="selectLobbyMode('PLAYER')">🎭 참가자</button>
-    </div>
-
-
-    <!-- HOST LOBBY (Google 로그인 완료 시에만 표시) -->
-    <div id="lobby-host-box" style="display:none;">
-      <div class="input-row">
-        <input type="text" id="host-room-code" placeholder="방 코드 (비우면 자동생성)">
-        <button type="button" class="btn-green" onclick="openHostRoom()">방 개설</button>
-      </div>
-      <div class="input-row" id="host-share-row" style="display:none;">
-        <input type="text" id="host-created-code" readonly>
-        <button type="button" class="btn-ghost" onclick="copyRoomCode()">복사</button>
-      </div>
-
-
-      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:13px; font-weight:800; color:#cbd5e1;">📋 직업 인원 배정</span>
-        <span id="role-total-badge" style="font-size:12px; font-weight:800; color:#38bdf8;">배정 합계: 13명 / 접속: 0명</span>
-      </div>
-
-
-      <div class="role-grid" id="role-config-grid"></div>
-
-
-      <div style="margin-top:12px;">
-        <div style="font-size:12px; font-weight:800; color:var(--muted);">게임 시작 후 순서 변경 가능</div>
-        <div class="player-chips" id="host-player-list">
-          <span style="font-size:12px; color:#64748b;">대기 중...</span>
-        </div>
-      </div>
-
-
-      <button id="btn-start-game" type="button" class="btn-amber" style="width:100%; margin-top:14px; font-size:15px;" onclick="startGameByHost()">시작 (직업 랜덤 배정)</button>
-    </div>
-
-
-    <!-- PLAYER LOBBY (기본 표시) -->
+    <!-- 기본 화면: 참가자 방 -->
     <div id="lobby-player-box" style="display:block;">
       <div class="input-row">
         <input type="text" id="join-room-code" placeholder="방 코드">
@@ -681,32 +596,58 @@ input[type="text"]:focus {
       </div>
       <div style="margin-top:12px;">
         <div style="font-size:12px; font-weight:800; color:var(--muted);">현재 방 참가자</div>
-        <div class="player-chips" id="player-lobby-list"></div>
+        <div class="player-chips" id="player-lobby-list">
+          <span style="font-size:12px; color:#64748b;">대기 중...</span>
+        </div>
       </div>
     </div>
 
+    <!-- 제목 클릭 로그인 완료 후 표시: 사회자 방 -->
+    <div id="lobby-host-box" style="display:none;">
+      <div class="input-row">
+        <input type="text" id="host-room-code" placeholder="방 코드 (비우면 자동생성)">
+        <button type="button" class="btn-green" onclick="openHostRoom()">방 개설</button>
+      </div>
+      <div class="input-row" id="host-share-row" style="display:none;">
+        <input type="text" id="host-created-code" readonly>
+        <button type="button" class="btn-ghost" onclick="copyRoomCode()">복사</button>
+      </div>
+
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; font-weight:800; color:#cbd5e1;">📋 직업 인원 배정</span>
+        <span id="role-total-badge" style="font-size:12px; font-weight:800; color:#38bdf8;">배정 합계: 13명 / 접속: 0명</span>
+      </div>
+
+      <div class="role-grid" id="role-config-grid"></div>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:12px; font-weight:800; color:var(--muted);">현재 입장한 참가자</div>
+        <div class="player-chips" id="host-player-list">
+          <span style="font-size:12px; color:#64748b;">대기 중...</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-amber" style="width:100%; margin-top:14px; font-size:15px;" onclick="startGameByHost()">시작 (직업 배정 완료)</button>
+    </div>
 
     <div id="lobby-status" class="status-box">참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.</div>
   </div>
 </div>
 
-
-<!-- GAME SCREEN -->
+<!-- ==================== 2. GAME SCREEN ==================== -->
 <div id="screen-game" class="screen">
   <div class="top-bar">
-    <div id="hud-identity" style="font-size:13px; font-weight:900; color:#e2e8f0;">방: -</div>
+    <div id="hud-identity" style="font-size:13px; font-weight:900; color:#e2e8f0;">👑 사회자 / 🎭 참가자</div>
     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-      <span id="hud-timer" class="timer-pill" style="display:none;">⏱️ 0초</span>
+      <span id="hud-timer" class="timer-pill" style="display:none;">⏱ 0초</span>
       <div id="hud-phase" class="phase-badge">1일차 낮 · 자기소개</div>
       <button type="button" class="btn-ghost" style="padding:5px 9px; font-size:12px; border-radius:9px; box-shadow:none;" onclick="openRoleGuideModal('MAFIA')" title="직업군 아주 자세한 설명서">❓</button>
-      <button id="btn-host-restart-fixed" type="button" class="btn-amber" style="display:none; padding:6px 10px; font-size:12px; border-radius:9px; box-shadow:none;" onclick="startFirebaseGame(false)">🔄 새 게임 (고정배치)</button>
-      <button id="btn-host-restart-random" type="button" class="btn-ghost" style="display:none; padding:6px 10px; font-size:12px; border-radius:9px; box-shadow:none;" onclick="startFirebaseGame(true)">🎲 새 게임 (랜덤배치)</button>
+      <button type="button" id="btn-host-restart" class="btn-amber" style="display:none; padding:6px 10px; font-size:12px; border-radius:9px; box-shadow:none;" onclick="restartGameByHost()">🔄 새 게임 (직업 재배정)</button>
     </div>
   </div>
 
-
-  <div id="game-single-stage" class="single-stage">
-    <!-- HOST 전용 사회자 관전·진행·결산 콘솔 -->
+  <div id="game-split-stage" class="split-stage">
+    <!-- HOST 전용 사회자 관전·진행·결산 콘솔 (HOST 접속 시에만 표시) -->
     <div id="host-pane" class="pane-box host-pane-box" style="display:none;">
       <div class="pane-header">
         <span>👑 사회자 진행 및 결산 화면</span>
@@ -715,7 +656,7 @@ input[type="text"]:focus {
       <div id="host-console" class="host-wrap">
         <div id="host-banner" class="banner-notice">게임을 시작합니다.</div>
         <div id="host-order-hint" class="host-order-hint">
-          <span id="host-order-hint-text">↕️ 플레이어 카드를 길게 누른 뒤 드래그해 순서를 변경할 수 있습니다.</span>
+          <span id="host-order-hint-text">↕ 플레이어 카드를 길게 누른 뒤 드래그해 순서를 변경할 수 있습니다.</span>
           <button id="btn-toggle-order-lock" type="button" class="order-lock-btn btn-ghost" onclick="toggleHostOrderLock()">이동 잠금</button>
         </div>
         <div class="players-board" id="host-players-board"></div>
@@ -724,31 +665,21 @@ input[type="text"]:focus {
       </div>
     </div>
 
-
-    <!-- PLAYER 전용 은밀 조작 콘솔 -->
+    <!-- PLAYER 전용 은밀 조작 콘솔 (PLAYER 접속 시 본인 화면만 표시) -->
     <div id="player-pane" class="pane-box player-pane-box" style="display:none;">
-      <div class="pane-header">
-        <span>🎭 참가자 화면</span>
-        <span id="player-pane-sub" style="font-size:11px; color:#38bdf8;">-</span>
-      </div>
-
-
       <div id="player-console" class="player-console">
         <div id="private-intel-bar" class="private-intel-bar" style="display:none;"></div>
 
-
         <div id="player-notice-board" class="notice-board day">
-          <div id="player-phase-icon" class="phase-icon">☀️</div>
+          <div id="player-phase-icon" class="phase-icon">☀</div>
           <div class="notice-label">📢 알림상황</div>
           <div id="player-notice-text" class="notice-main">게임을 시작합니다.</div>
-
 
           <div id="rolling-guess-box" class="rolling-target-box" style="display:none; border-color: rgba(239,68,68,0.5);">
             <div class="rolling-target-sub">지목할 직업 (버튼으로 변경)</div>
             <div id="rolling-guess-name" class="rolling-target-name" style="color:#f87171;">🥷🏻 암살자</div>
           </div>
         </div>
-
 
         <div class="covert-btn-stack">
           <button id="btn-use-ability" class="covert-btn btn-green" onclick="onClickUseAbility()">⚡ 능력</button>
@@ -758,23 +689,19 @@ input[type="text"]:focus {
           </div>
           <div id="player-target-grid" class="player-target-grid"></div>
 
-
           <div id="defense-choice-buttons" style="display:none; gap:8px;">
             <button class="covert-btn btn-green" style="flex:1;" onclick="submitDefenseChoice('UP')">👍 살리기</button>
             <button class="covert-btn btn-red" style="flex:1;" onclick="submitDefenseChoice('DOWN')">👎 죽이기</button>
           </div>
 
-
           <div id="judge-verdict-buttons" style="display:none; gap:8px;">
-            <button class="covert-btn btn-red" style="flex:1;" onclick="submitJudgeDecision('EXECUTE')">⚖️ 사형 집행</button>
-            <button class="covert-btn btn-green" style="flex:1;" onclick="submitJudgeDecision('SPARE')">🕊️ 무죄 선고</button>
+            <button class="covert-btn btn-red" style="flex:1;" onclick="submitJudgeDecision('EXECUTE')">⚖ 사형 집행</button>
+            <button class="covert-btn btn-green" style="flex:1;" onclick="submitJudgeDecision('SPARE')">🕊 무죄 선고</button>
           </div>
-
 
           <button id="btn-guess-role" class="covert-btn btn-red" style="display:none;" onclick="onClickCycleGuessRole()">🎭 암살 직업 변경</button>
 
-
-          <button id="btn-check-role" class="covert-btn btn-ghost" onclick="onClickSecretRoleCheck()">👁️ 직업 확인</button>
+          <button id="btn-check-role" class="covert-btn btn-ghost" onclick="onClickSecretRoleCheck()">👁 직업 확인</button>
           <div id="dead-spectator-log" style="display:none;">
             <div class="player-target-title">📜 사회자 진행 로그</div>
             <div id="dead-spectator-log-content" class="spectator-log"></div>
@@ -785,10 +712,8 @@ input[type="text"]:focus {
   </div>
 </div>
 
-
 <!-- 최하단 은밀 직업확인 토스트 -->
 <div id="secret-role-toast" class="secret-role-toast"></div>
-
 
 <!-- VERY DETAILED ROLE GUIDE MODAL (❓) -->
 <div id="modal-role-guide" class="guide-modal-overlay" onclick="if(event.target===this) closeRoleGuideModal()">
@@ -801,26 +726,22 @@ input[type="text"]:focus {
       <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px; box-shadow:none;" onclick="closeRoleGuideModal()">✕ 닫기</button>
     </div>
 
-
     <div id="guide-role-pills" class="guide-role-pills"></div>
     <div id="guide-role-body"></div>
-
 
     <button type="button" class="btn-amber" style="width:100%; margin-top:6px;" onclick="closeRoleGuideModal()">확인</button>
   </div>
 </div>
 
-
 <!-- PUBLIC ALERT MODAL -->
 <div id="modal-alert" class="modal-overlay">
   <div class="modal day">
-    <div id="modal-phase-icon" style="font-size:44px;line-height:1;margin-bottom:10px;">☀️</div>
+    <div id="modal-phase-icon" style="font-size:44px;line-height:1;margin-bottom:10px;">☀</div>
     <h2 id="modal-alert-title" style="color:var(--amber); margin-bottom:10px;">📢 전체 공지</h2>
     <p id="modal-alert-body" style="font-size:15px; line-height:1.55; color:#0f172a; word-break:keep-all; white-space:pre-line;"></p>
     <button class="btn-amber" style="width:100%; margin-top:16px;" onclick="document.getElementById('modal-alert').style.display='none'">확인</button>
   </div>
 </div>
-
 
 <script>
 const FIREBASE_CONFIG = {
@@ -834,117 +755,11 @@ const FIREBASE_CONFIG = {
   measurementId: "G-0T1HKC4K7F"
 };
 
-
 let fbApp = null;
 let fbDb = null;
 let fbAuth = null;
-let fbAnalytics = null;
 let hostGoogleLoggedIn = false;
 
-
-function ensureFirebase() {
-  if (fbDb && fbAuth) return { app: fbApp, db: fbDb, auth: fbAuth, analytics: fbAnalytics };
-  try {
-    if (typeof firebase !== 'undefined') {
-      fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
-      fbDb = firebase.database();
-      fbAuth = firebase.auth();
-      if (!fbAnalytics && typeof firebase.analytics === 'function') {
-        try { fbAnalytics = firebase.analytics(); } catch (e) {}
-      }
-    }
-  } catch (e) {}
-  return { app: fbApp, db: fbDb, auth: fbAuth, analytics: fbAnalytics };
-}
-
-
-function waitForAuth(auth) {
-  if (!auth) return Promise.resolve(null);
-  return new Promise(resolve => {
-    const unsub = auth.onAuthStateChanged(u => { unsub(); resolve(u); });
-  });
-}
-
-
-const net = {
-  mode: 'PLAYER',
-  roomId: null,
-  playerId: 'p_' + Math.random().toString(36).slice(2, 10),
-  nickname: '',
-  listeners: [],
-  seenActionKeys: new Set()
-};
-
-
-function trackRef(ref, evt, cb) {
-  ref.on(evt, cb);
-  net.listeners.push({ ref, evt, cb });
-}
-
-
-function clearNetListeners() {
-  net.listeners.forEach(({ ref, evt, cb }) => { try { ref.off(evt, cb); } catch (e) {} });
-  net.listeners = [];
-  net.seenActionKeys.clear();
-}
-
-
-function genRoomCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s = 'MF-';
-  for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return s;
-}
-
-
-function sanitizeCode(raw) {
-  return raw.trim().toUpperCase().replace(/[.#$\[\]/]/g, '_');
-}
-
-
-async function signInHostWithGoogle() {
-  const { auth } = ensureFirebase();
-  if (!auth) throw new Error('Firebase Auth가 초기화되지 않았습니다.');
-  const provider = new firebase.auth.GoogleAuthProvider();
-  return auth.signInWithPopup(provider);
-}
-
-
-async function setRoomStatus(status) {
-  if (!fbDb || !net.roomId || net.mode !== 'HOST') return;
-  await fbDb.ref(`rooms/${net.roomId}/status`).set(status);
-}
-
-
-async function clearRoomActions() {
-  if (!fbDb || !net.roomId || net.mode !== 'HOST') return;
-  await fbDb.ref(`rooms/${net.roomId}/actions`).remove();
-}
-
-
-function syncStateToFirebase(gameState) {
-  if (!fbDb || !net.roomId || net.mode !== 'HOST' || !gameState) return;
-  fbDb.ref(`rooms/${net.roomId}/gameState`).set(gameState).catch(() => {});
-}
-
-
-function sendPlayerAction(payload, actorOverrideId = null) {
-  const actorId = actorOverrideId || net.playerId;
-  if (!actorId) return;
-  if (net.mode === 'HOST') {
-    handleHostAction({ playerId: actorId, ...payload });
-    return;
-  }
-  if (!fbDb || !net.roomId) return;
-  fbDb.ref(`rooms/${net.roomId}/actions`).push({
-    playerId: actorId,
-    ts: firebase.database.ServerValue.TIMESTAMP,
-    ...payload
-  }).catch(() => {});
-}
-
-
-/* ==================== GAME LOGIC & UI ==================== */
 const TIMER_CONFIG = {
   DEFAULT_AUTO_MODE: false,
   DAY_INTRO_SEC: 45,
@@ -954,20 +769,19 @@ const TIMER_CONFIG = {
   SECRET_ROLE_TOAST_MS: 2200
 };
 
-
 const ROLE_DEFS = {
-  MAFIA:     {
+  MAFIA: {
     name: '마피아', team: 'EVIL', emoji: '🔪',
     desc: '밤에 선의 팀 핵심 인물을 제거하는 악의 팀 핵심 공격수입니다.',
-    summary: '매 밤 생존자 1명을 지목해 제거합니다. 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못하면 선의 팀이 승리합니다(암살자가 마피아를 죽여 새 마피아가 된 경우 그 새 마피아를 죽일 때까지 계속).',
+    summary: '매 밤 생존자 1명을 지목해 제거합니다. 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못하면 선의 팀이 승리합니다.',
     abilitySteps: [
-      '밤 페이즈에서 제거할 대상 닉네임을 선택합니다.',
+      '밤에 제거할 대상 닉네임을 선택합니다.',
       '[⚡ 능력] 버튼을 누르면 밤 정산 시 대상 제거가 시도됩니다.',
       '의사 치료, 보디가드 보호, 대상이 보스인 경우 등 방어/면역 조건이 없으면 아침에 대상이 사망합니다.'
     ],
     interactions: [
       '🎩 보스: 보스는 마피아의 밤 공격에 면역이며, 마피아 사망 시 생존자 5명 이상 조건이면 보스가 마피아로 승계됩니다.',
-      '🩺 의사 & 🛡️ 보디가드: 같은 대상을 치료하거나 보호하면 공격이 막히거나 보디가드 목숨이 깎입니다.',
+      '🩺 의사 & 🛡 보디가드: 같은 대상을 치료하거나 보호하면 공격이 막히거나 보디가드 목숨이 깎입니다.',
       '🥊 깡패: 깡패가 능력을 써서 타겟이 악의 팀임을 확인하면 깡패와 타겟이 서로 아는 것으로 체크됩니다.'
     ],
     tips: [
@@ -975,7 +789,7 @@ const ROLE_DEFS = {
       '악의 팀은 시민을 모두 죽이고 선의 팀 인원보다 많을 때만 승리하므로 무리한 단독 노출을 피하세요.'
     ]
   },
-  BOSS:      {
+  BOSS: {
     name: '보스', team: 'EVIL', emoji: '🎩',
     desc: '마피아 공격 면역과 마피아 승계 능력을 지닌 악의 팀 지휘관입니다.',
     summary: '직접 밤 공격을 가하지는 않지만 마피아의 공격에 죽지 않으며, 마피아 사망 시 조건 충족 시 마피아 역할을 이어받습니다.',
@@ -991,29 +805,29 @@ const ROLE_DEFS = {
       '낮에 마피아인 척 연기를 섞어 선의 팀의 화력을 분산시키면 후반 승부에 유리합니다.'
     ]
   },
-  ASSASSIN:  {
+  ASSASSIN: {
     name: '암살자', team: 'EVIL', emoji: '🥷🏻',
     desc: '대상의 현재 직업을 정확히 맞혀 기습 처단하는 악의 팀 암살자입니다.',
-    summary: '생존 중 지목한 상대의 실제 직업을 맞히면 암살에 성공하며, 낮 시간 투표 또는 판사의 즉결처분으로 사망자가 발생한 날 밤 능력이 활성화됩니다.',
+    summary: '생존 중 지목한 상대의 실제 직업을 맞히면 암살에 성공하며, 낮에 사망자가 발생하면 밤에 능력이 활성화됩니다.',
     abilitySteps: [
       '암살 대상 닉네임을 고른 뒤 [🎭 암살 직업 변경] 버튼으로 예상 직업을 맞춥니다.',
       '[⚡ 능력]을 눌러 암살을 제출하면 밤 정산 시 실제 직업과 일치하는지 판정합니다.'
     ],
     interactions: [
       '📰 기자·추리토글: 기자가 취재한 정보나 낮 발언·투표 패턴, 대상 그리드 토글 메모를 조합해 직업 적중률을 높이세요.',
-      '⚖️ 낮 처형/즉결처분: 낮 투표 처형 또는 판사의 즉결처분으로 누군가 죽은 날 밤 암살자 능력이 활성화됩니다(단, 암살자 본인이 사망한 상태면 행동 불가).'
+      '⚖ 낮 처형/즉결처분: 낮 투표 처형 또는 판사의 즉결처분으로 누군가 죽은 날 밤 암살자 능력이 활성화됩니다.'
     ],
     tips: [
-      '의사·보디가드·판사·기자 같은 핵심 직업을 정확히 짚어내면 선의 팀의 판짜기를 단번에 무너뜨릴 수 있습니다.'
+      '의사·보디가드·판사·기자 같은 핵심 직업을 정확히 짚어내면 선의 팀을 단번에 흔들 수 있습니다.'
     ]
   },
-  GANGSTER:  {
-    name: '조직원', team: 'EVIL', emoji: '🕶️',
+  GANGSTER: {
+    name: '조직원', team: 'EVIL', emoji: '🕶',
     desc: '밤마다 1명을 익명으로 [의심]해 혼란과 의심 누적을 만드는 악의 팀 요원입니다.',
-    summary: '자신을 제외한 생존자 1명을 밤에 익명으로 지목해 의심 횟수를 쌓습니다.',
+    summary: '생존자 1명을 밤에 익명으로 지목해 의심 횟수를 쌓습니다.',
     abilitySteps: [
-      '밤 페이즈에서 자신을 제외한 대상 1명을 선택합니다.',
-      '[🕵️ 익명 의심] 버튼을 누르면 대상의 의심 횟수가 누적됩니다.'
+      '밤에 자신을 제외한 대상 1명을 선택합니다.',
+      '[⚡ 능력] 버튼을 누르면 대상의 의심 횟수가 누적됩니다.'
     ],
     interactions: [
       '🥊 깡패: 깡패가 능력을 써서 타겟이 악의 팀임을 확인하면 깡패와 타겟이 서로 아는 것으로 체크됩니다.',
@@ -1023,34 +837,34 @@ const ROLE_DEFS = {
       '특정 선의 팀 인물에 의심을 몰아주어 낮 투표에서 사형 대상으로 몰리게 유도하세요.'
     ]
   },
-  THUG:      {
+  THUG: {
     name: '깡패', team: 'EVIL', emoji: '🥊',
-    desc: '밤에 선·악 구분 없이 대상의 능력을 봉인하며, 악의 무리끼리 서로 알게 되는 악의 팀 행동대장입니다.',
-    summary: '깡패는 능력을 사용하면 선, 악의 무리 구분 없이 대상의 능력이 봉인되며, 악의 무리끼리 서로 알게 됩니다. 악의 팀끼리 처음부터 자동으로 다 아는 것이 아닙니다.',
+    desc: '밤에 대상의 능력을 봉인하며, 악의 무리끼리 서로 알게 되는 악의 팀 행동대장입니다.',
+    summary: '깡패는 능력을 사용하면 대상의 능력이 봉인되며, 악의 무리끼리 서로 알게 됩니다.',
     abilitySteps: [
       '밤 페이즈에서 대상 1명을 고른 뒤 [⚡ 능력]을 사용합니다.',
-      '능력을 사용하면 선, 악의 무리 구분 없이 대상의 능력이 봉인됩니다.',
+      '능력을 사용하면 대상의 능력이 봉인됩니다.',
       '악의 무리끼리 서로 알게 됩니다.'
     ],
     interactions: [
-      '🔥 선·악 구분 없는 능력 봉인 및 악의 무리 인지: 깡패가 능력을 사용하면 선, 악의 무리 구분 없이 능력봉인이 되며 악의 무리끼리 서로 알게 됩니다.',
-      '🩺 의사 / 🔎 탐정 / 📰 기자 / 악의 팀 직업: 선·악 구분 없이 능력 봉인이 적용됩니다.'
+      '🔥 능력 봉인 및 악의 무리 인지: 깡패가 능력을 사용하면 선, 악의 무리 구분 없이 능력봉인이 되며 악의 무리끼리 서로 알게 됩니다.',
+      '🔎 탐정의 능력을 봉인할 수가 없습니다.'
     ],
     tips: [
-      '선·악 구분 없이 능력 봉인을 걸어 상대의 밤 행동을 막고, 악의 무리끼리 접선을 활용하세요.'
+      '능력 봉인을 걸어 상대의 밤 행동을 막고, 악의 무리끼리 접선을 활용하세요.'
     ]
   },
-  CITIZEN:   {
+  CITIZEN: {
     name: '시민', team: 'GOOD', emoji: '🧑',
     desc: '밤에 익명 [의심]을 활용하고 낮 토론·투표로 악의 팀을 찾아내는 선의 팀 기본 직업입니다.',
-    summary: '밤마다 1명을 익명으로 의심하고, 낮에는 발언과 투표로 선의 팀의 승리를 이끕니다. 시민이 모두 죽고 악의 팀 인원이 선의 팀보다 많으면 악의 팀 승리 조건에 가까워지므로 생존이 매우 중요합니다.',
+    summary: '시민이 모두 죽고 악의 팀 인원이 선의 팀보다 많으면 악의 팀 승리 조건에 가까워지므로 생존이 매우 중요합니다.',
     abilitySteps: [
-      '밤 페이즈에서 자신을 제외한 1명을 선택해 [🕵️ 익명 의심]을 사용합니다.',
-      '낮 순차 투표 차례가 되면 의심 가는 대상을 골라 [🗳️ 투표]합니다.'
+      '밤에 생존자 1명을 선택해 [⚡ 능력]을 사용합니다.',
+      '낮 순차 투표 차례가 되면 의심 가는 대상을 골라 [🗳 투표]합니다.'
     ],
     interactions: [
       '🔎 탐정 / 📰 기자: 탐정 능력 발동 시 탐정 혼자 대상을 확인하고, 기자 취재 시 탐정은 시민으로 보입니다.',
-      '🏆 승리 조건: 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못하면 승리합니다(암살자가 마피아를 죽여 새 마피아가 된 경우 그 새 마피아를 죽일 때까지 계속).'
+      '🏆 승리 조건: 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못하면 승리합니다.'
     ],
     tips: [
       '밤에 쌓인 의심 흐름과 낮 투표 순서를 비교해 악의 팀의 거짓말을 잡아내세요.'
@@ -1059,29 +873,29 @@ const ROLE_DEFS = {
   DETECTIVE: {
     name: '탐정', team: 'GOOD', emoji: '🔎',
     desc: '본인만 탐정임을 알고 타인·기자 눈엔 시민으로 보이며, 능력을 사용한 타겟이 누구에게 능력을 썼는지 탐정 혼자만 아는 조사관입니다.',
-    summary: '밤에 타겟을 선택해 능력을 사용하면, 타겟이 누구에게 능력을 썼는지 [닉네임1 -> 닉네임2] 형태로 탐정 본인에게만 비공개 표시됩니다.',
+    summary: '밤에 타겟을 선택해 능력을 사용하면, 타겟이 누구에게 능력을 썼는지 탐정 본인에게만 비공개 표시됩니다.',
     abilitySteps: [
-      '밤 페이즈에서 조사할 타겟(닉네임1)을 고른 뒤 [⚡ 능력] 버튼을 누릅니다.',
-      '탐정 혼자 비공개 화면에서 [닉네임1 -> 닉네임2] 기록을 확인하고 낮 추론의 단서로 활용합니다.'
+      '밤에 조사할 사람을 고른 뒤 [⚡ 능력] 버튼을 누릅니다.',
+      '능력은 최대 2회까지 사용할 수 있습니다.'
     ],
     interactions: [
       '📰 기자: 기자 취재 결과에서는 탐정이 시민으로 보이므로 정체를 숨기기 좋습니다.',
-      '🥊 깡패: 봉인 대상이 되면 해당 밤 능력이 막힐 수 있습니다.'
+      '🥊 깡패: 봉인 대상이 되어도 능력이 막히지 않습니다.'
     ],
     tips: [
       '타겟이 누구에게 능력을 썼는지 비공개 기록을 남겨두면 낮에 알리바이를 입증하거나 용의자를 좁히기 쉽습니다.'
     ]
   },
-  DOCTOR:    {
+  DOCTOR: {
     name: '의사', team: 'GOOD', emoji: '🩺',
     desc: '매 밤 1명을 치료해 마피아 공격의 치명타로부터 살려내는 선의 팀 수호자입니다.',
-    summary: '밤마다 생존자 1명을 지목해 그날 밤 마피아 공격을 치료합니다. (보디가드 피격 시 마피아 공격 후 의사 치료가 적용되며, 암살자 공격은 의사 치료로 막을 수 없습니다.)',
+    summary: '밤마다 생존자 1명을 지목해 그날 밤 마피아 공격을 치료합니다.',
     abilitySteps: [
-      '밤 페이즈에서 살릴 대상 닉네임을 선택합니다.',
+      '밤에 살릴 대상 사람을 선택합니다.',
       '[⚡ 능력]을 누르면 밤 정산 시 해당 대상에 대한 마피아 공격이 치료됩니다.'
     ],
     interactions: [
-      '🛡️ 보디가드: 보디가드 공격 시 마피아 공격 후 의사 치료가 들어가면 목숨 1로 생존할 수 있으나, 암살자 공격은 의사 치료를 받지 못합니다.',
+      '🛡 보디가드: 보디가드 공격 시 마피아 공격 후 의사 치료가 들어가면 목숨 1로 생존할 수 있습니다.',
       '🔪 마피아 / 🥷🏻 암살자: 마피아 공격은 치료 가능하며, 암살자 공격은 의사 치료 대상에서 제외됩니다.'
     ],
     tips: [
@@ -1089,57 +903,58 @@ const ROLE_DEFS = {
     ]
   },
   BODYGUARD: {
-    name: '보디가드', team: 'GOOD', emoji: '🛡️',
+    name: '보디가드', team: 'GOOD', emoji: '🛡',
     desc: '목숨 2개를 보유하고, 밤에 능력을 사용하면 모든 치료·공격·능력을 회피하는 선의 팀 경호원입니다.',
-    summary: '기본 목숨이 2개입니다. 능력을 사용하면 모든 치료·공격·능력을 회피합니다. 능력을 쓰지 않은 상태에서 공격받으면 [마피아 공격 → 의사 치료 → 암살자 공격] 순서로 판정되며, 암살자 공격은 의사 치료로 막을 수 없습니다.',
+    summary: '기본 목숨이 2개입니다. 능력을 사용하면 모든 치료·공격·능력을 회피합니다. 능력을 쓰지 않은 상태에서는 마피아나 암살자의 지목을 받으면 목숨이 차감됩니다.',
     abilitySteps: [
-      '밤 페이즈에서 보호할 대상을 선택합니다(직전 밤과 같은 대상 불가).',
+      '밤에 보호할 대상을 선택합니다(직전 밤과 같은 대상 불가).',
       '[⚡ 능력]을 사용하면 그날 밤 대상 보호와 함께 보디가드 본인은 치료·공격·능력을 전부 회피합니다.'
     ],
     interactions: [
-      '💉 마피아 공격 → 의사 치료 → 암살자 공격 순서: 마피아가 공격하고 의사가 치료한 뒤 암살자가 공격하면 목숨 1로 생존합니다. 의사가 먼저 치료하고 마피아·암살자가 공격하거나, 암살자 공격 후 치료하고 마피아가 공격하면 암살자 공격은 치료를 못 받아 목숨 0으로 사망합니다.',
-      '💨 능력 사용 시 전체 회피: 능력을 쓴 밤에는 치료·공격·능력 대상이 되어도 모두 회피합니다.'
+      '마피아 공격 → 의사 치료 → 암살자 공격 순서: 마피아가 공격하고 의사가 치료한 뒤 암살자가 공격하면 목숨 1로 생존합니다.',
+      '💨 능력 사용 시 전체 회피: 능력을 쓴 밤에는 치료·공격·능력 대상이 되어도 모두 회피합니다.',
+      '선택한 대상이 공격을 받으면 대신 목숨이 차감됩니다.'
     ],
     tips: [
       '능력을 쓰면 의사의 치료까지 회피하지만 적의 모든 공격과 봉인·강탈도 회피하므로 타이밍을 잘 선택하세요.'
     ]
   },
-  POLITICIAN:{
-    name: '정치인', team: 'GOOD', emoji: '🏛️',
+  POLITICIAN: {
+    name: '정치인', team: 'GOOD', emoji: '🏛',
     desc: '게임 시작부터 정체가 공개되며, 낮 투표에서 2표를 행사하는 선의 팀 영향력자입니다.',
     summary: '시작 공지로 정치인임이 공개되며, 순차 투표 차례가 오면 2번 투표권을 행사합니다.',
     abilitySteps: [
-      '낮 투표 차례가 되면 첫 번째 대상을 고르고 [🗳️ 투표]를 누릅니다.',
+      '낮 투표 차례가 되면 첫 번째 대상을 고르고 [🗳 투표]를 누릅니다.',
       '남은 투표 횟수(2회→1회)가 줄어들면 두 번째 대상도 선택해 투표합니다.'
     ],
     interactions: [
-      '⚖️ 판사: 공개된 판사가 살아있다면 투표는 참고용으로 활용되고 최종 사형 판결은 판사가 집전합니다.'
+      '⚖ 판사: 공개된 판사가 살아있다면 투표는 참고용으로 활용되고 최종 사형 판결은 판사가 집전합니다.'
     ],
     tips: [
       '2표의 무게가 큰 만큼 토론 막바지에 확실한 근거를 바탕으로 표를 몰아주는 것이 효과적입니다.'
     ]
   },
-  JUDGE:     {
-    name: '판사', team: 'GOOD', emoji: '⚖️',
+  JUDGE: {
+    name: '판사', team: 'GOOD', emoji: '⚖',
     desc: '사형 대상 지목 시 정체를 공개하며 생존하고, 이후 투표는 참고용이 되며 최종 판결을 집전하는 심판입니다.',
-    summary: '사형 위기에서 판사 정체를 밝히며 살아남을 수 있으며, 이후에는 일반 투표가 참고용으로 집계되고 판사가 직접 사형 여부를 판결합니다.',
+    summary: '사형 판결 대상이 되었을 때 판사 정체를 밝히며 살아남을 수 있으며, 이후에는 일반 투표가 참고용으로 집계되고 판사가 직접 사형 여부를 판결합니다.',
     abilitySteps: [
       '사형 판결 대상이 되었을 때 판사 정체가 공개되며 생존합니다.',
-      '이후 낮 투표가 끝나면 참고 투표 결과를 보고 판결 단계에서 최다 득표자 1명에 대해 [사형판결] 또는 [사형없음]을 선택합니다.'
+      '이후 낮 투표가 끝나면 참고 투표 결과를 보고 판결 단계에서 최다 득표자 1명에 대해 사형 집행 여부를 결정합니다.'
     ],
     interactions: [
-      '🗳️ 순차 투표 / 🏛️ 정치인: 판사 공개 후에는 투표 결과가 참고 자료가 되고 판사의 판단이 결정적 역할을 합니다.'
+      '🗳 순차 투표 / 🏛 정치인: 판사 공개 후에는 투표 결과가 참고 자료가 되고 판사의 판단이 결정적 역할을 합니다.'
     ],
     tips: [
       '마피아 제거 및 선의 팀 인원 유지에 유리한 방향으로 신중히 판결을 내리세요.'
     ]
   },
-  REPORTER:  {
+  REPORTER: {
     name: '기자', team: 'GOOD', emoji: '📰',
     desc: '게임당 단 1회 밤에 1명을 취재해 직업을 확인하고 전체공지로 알리는 선의 팀 특종 취재원입니다.',
     summary: '게임 중 1번 사용할 수 있는 취재 능력으로 대상 1명의 직업을 확인하고 전체공지에 알립니다.',
     abilitySteps: [
-      '밤 페이즈에서 자신을 제외한 취재 대상을 선택합니다.',
+      '밤에 자신을 제외한 취재 대상을 선택합니다.',
       '[⚡ 능력]을 누르면 게임당 1회 취재가 진행되고 확인된 직업 정보가 기록 및 공지됩니다.'
     ],
     interactions: [
@@ -1150,7 +965,7 @@ const ROLE_DEFS = {
       '확실한 마피아나 악의 팀 인물을 정확히 잡아내면 낮 추론과 투표 방향을 크게 주도할 수 있습니다.'
     ]
   },
-  WIZARD:    {
+  WIZARD: {
     name: '마법사', team: 'GOOD', emoji: '🪄',
     desc: '게임당 1회 타인의 직업을 강탈하는 선의 팀 변칙 마법사입니다.',
     summary: '1회 직업 강탈을 사용하면 강탈한 직업은 다음 날 밤부터 사용할 수 있으며, 대상은 선/악 성향에 따라 시민 또는 조직원 위장 상태가 됩니다.',
@@ -1159,7 +974,7 @@ const ROLE_DEFS = {
       '[⚡ 능력]을 누르면 대상의 직업을 강탈하며, 강탈한 직업은 다음 날 밤부터 활용할 수 있습니다.'
     ],
     interactions: [
-      '🕶️ 조직원 / 🧑 시민: 대상의 원래 팀(악/선)에 따라 조직원 또는 시민 형태로 바뀌어 실제 능력 발동이 제한됩니다.'
+      '🕶 조직원 / 🧑 시민: 대상의 원래 팀(악/선)에 따라 조직원 또는 시민 형태로 바뀌어 실제 능력 발동이 제한됩니다.'
     ],
     tips: [
       '강탈 직후 당일 밤에는 바로 쓰지 못하고 다음 날 밤부터 쓸 수 있으므로 타이밍을 계산해 사용하세요.'
@@ -1167,33 +982,32 @@ const ROLE_DEFS = {
   }
 };
 
+let roleCounts = {
+  MAFIA: 1, BOSS: 1, ASSASSIN: 1, GANGSTER: 1, THUG: 1,
+  CITIZEN: 1, DETECTIVE: 1, DOCTOR: 1, BODYGUARD: 1,
+  POLITICIAN: 1, JUDGE: 1, REPORTER: 1, WIZARD: 1
+};
 
-const ALL_ROLES_ORDER = [
-  'MAFIA', 'BOSS', 'ASSASSIN', 'GANGSTER', 'THUG',
-  'CITIZEN', 'DETECTIVE', 'DOCTOR', 'BODYGUARD', 'POLITICIAN',
-  'JUDGE', 'REPORTER', 'WIZARD'
-];
+let lobbyPlayersMap = {};
 
-
+// 마피아 -> 보스 -> 암살자 -> 조직원 -> 깡패 -> 시민 -> 의사 -> 보디가드 -> 정치인 -> 판사 -> 기자 -> 마법사 순환
 const TARGET_NOTE_CYCLE_ORDER = [
   'MAFIA', 'BOSS', 'ASSASSIN', 'GANGSTER', 'THUG',
   'CITIZEN', 'DOCTOR', 'BODYGUARD', 'POLITICIAN', 'JUDGE',
   'REPORTER', 'WIZARD'
 ];
 
-
 const GUESSABLE_ROLES = Object.keys(ROLE_DEFS).filter(k => k !== 'ASSASSIN');
 
-
-let roleCounts = {
-  MAFIA: 1, BOSS: 1, ASSASSIN: 1, GANGSTER: 1, THUG: 1,
-  CITIZEN: 1, DETECTIVE: 1, DOCTOR: 1, BODYGUARD: 1, POLITICIAN: 1, JUDGE: 1, REPORTER: 1, WIZARD: 1
+const net = {
+  mode: 'PLAYER',
+  roomId: null,
+  playerId: 'p_' + Math.random().toString(36).slice(2, 10),
+  nickname: '',
+  listeners: []
 };
 
-
-let lobbyPlayersMap = {};
 let gameState = null;
-
 
 let selectedTargetId = null;
 let guessRoleIndex = 0;
@@ -1201,13 +1015,13 @@ let submittedThisNightByViewer = {};
 let secretToastTimer = null;
 let lastAlertSeq = 0;
 
-
+// deductionNotesByViewer[viewerId][targetId] = { roleKey }
 let deductionNotesByViewer = {};
 let deductionNoteLockedByViewer = {};
 let deductionNoteDeleteModeByViewer = {};
 
+let localNightLoopTimer = null;
 
-let hostTimerLoop = null;
 let hostOrderLocked = false;
 let dragState = {
   active: false,
@@ -1216,52 +1030,136 @@ let dragState = {
   longPressTimer: null
 };
 
+/* ==================== FIREBASE & NETWORK SYNC ==================== */
+function ensureFirebase() {
+  if (fbDb && fbAuth) return { app: fbApp, db: fbDb, auth: fbAuth };
+  try {
+    if (typeof firebase !== 'undefined') {
+      fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      fbDb = firebase.database();
+      fbAuth = firebase.auth();
+    }
+  } catch (e) {}
+  return { app: fbApp, db: fbDb, auth: fbAuth };
+}
 
-/* ==================== LOBBY (Google 로그인 조건부 호스트 로비) ==================== */
+function waitForAuth(auth) {
+  if (!auth) return Promise.resolve(null);
+  return new Promise(resolve => {
+    const unsub = auth.onAuthStateChanged(u => { unsub(); resolve(u); });
+  });
+}
+
+function trackRef(ref, evt, cb) {
+  ref.on(evt, cb);
+  net.listeners.push({ ref, evt, cb });
+}
+
+function clearNetListeners() {
+  net.listeners.forEach(({ ref, evt, cb }) => { try { ref.off(evt, cb); } catch (e) {} });
+  net.listeners = [];
+}
+
+function genRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = 'MF-';
+  for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function sanitizeCode(raw) {
+  return raw.trim().toUpperCase().replace(/[.#$\[\]/]/g, '_');
+}
+
 function setLobbyStatus(msg) {
   const el = document.getElementById('lobby-status');
   if (el) el.innerText = msg || '';
 }
 
+function showLobbyScreen() {
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-lobby').classList.add('active');
+}
 
+function showGameScreen() {
+  document.getElementById('screen-lobby').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+  const hostPane = document.getElementById('host-pane');
+  const playerPane = document.getElementById('player-pane');
+  const restartBtn = document.getElementById('btn-host-restart');
+
+  if (net.mode === 'HOST') {
+    if (hostPane) hostPane.style.display = 'block';
+    if (playerPane) playerPane.style.display = 'none';
+    if (restartBtn) restartBtn.style.display = 'inline-block';
+  } else {
+    if (hostPane) hostPane.style.display = 'none';
+    if (playerPane) playerPane.style.display = 'block';
+    if (restartBtn) restartBtn.style.display = 'none';
+  }
+}
+
+function syncStateToFirebase() {
+  if (net.mode !== 'HOST' || !fbDb || !net.roomId || !gameState) return;
+  fbDb.ref(`rooms/${net.roomId}/gameState`).set(gameState).catch(() => {});
+}
+
+function sendPlayerAction(payload, actorOverrideId = null) {
+  const actorId = actorOverrideId || getCurrentPlayerId();
+  if (!actorId || !gameState) return;
+  const actionObj = {
+    playerId: actorId,
+    ...payload,
+    sentAt: Date.now()
+  };
+
+  if (net.mode === 'HOST') {
+    handleHostAction(actionObj);
+  } else if (fbDb && net.roomId) {
+    fbDb.ref(`rooms/${net.roomId}/actions`).push(actionObj).catch(() => {});
+  }
+}
+
+function attachHostActionListener(roomRef) {
+  trackRef(roomRef.child('actions'), 'child_added', snap => {
+    if (net.mode !== 'HOST' || !gameState) return;
+    const actionData = snap.val();
+    snap.ref.remove().catch(() => {});
+    if (actionData && actionData.playerId) {
+      handleHostAction(actionData);
+    }
+  });
+}
+
+function attachSharedGameStateListener(roomRef) {
+  trackRef(roomRef.child('gameState'), 'value', snap => {
+    const remoteState = snap.val();
+    if (!remoteState) return;
+    if (net.mode === 'HOST') return;
+    gameState = remoteState;
+    showGameScreen();
+    renderGame();
+  });
+}
+
+/* ==================== LOBBY UI & AUTH ==================== */
 function syncLobbyAccessUi() {
-  const isLoggedIn = Boolean(hostGoogleLoggedIn);
-  const tabsEl = document.getElementById('lobby-role-tabs');
   const hostBox = document.getElementById('lobby-host-box');
   const playerBox = document.getElementById('lobby-player-box');
 
-  if (!isLoggedIn) {
+  if (hostGoogleLoggedIn) {
+    net.mode = 'HOST';
+    if (playerBox) playerBox.style.display = 'none';
+    if (hostBox) hostBox.style.display = 'block';
+  } else {
     net.mode = 'PLAYER';
-    if (tabsEl) tabsEl.style.display = 'none';
     if (hostBox) hostBox.style.display = 'none';
     if (playerBox) playerBox.style.display = 'block';
-    return;
   }
-
-  if (tabsEl) tabsEl.style.display = 'flex';
-  document.getElementById('tab-host').classList.toggle('active', net.mode === 'HOST');
-  document.getElementById('tab-player').classList.toggle('active', net.mode === 'PLAYER');
-  if (hostBox) hostBox.style.display = net.mode === 'HOST' ? 'block' : 'none';
-  if (playerBox) playerBox.style.display = net.mode === 'PLAYER' ? 'block' : 'none';
 }
-
-
-function selectLobbyMode(mode) {
-  if (!hostGoogleLoggedIn && mode === 'HOST') {
-    net.mode = 'PLAYER';
-    syncLobbyAccessUi();
-    setLobbyStatus('참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.');
-    return;
-  }
-  net.mode = mode;
-  syncLobbyAccessUi();
-  setLobbyStatus(mode === 'HOST'
-    ? '사회자 모드: [방 개설]을 눌러 방을 만들고 참가자를 기다리세요.'
-    : '참가자 모드: 방 코드와 닉네임을 입력하고 [입장]을 누르세요.');
-}
-
 
 async function triggerHostGoogleLogin() {
+  if (hostGoogleLoggedIn) return;
   const { auth } = ensureFirebase();
   if (!auth) {
     setLobbyStatus('❌ Firebase 연결이 없습니다.');
@@ -1269,12 +1167,12 @@ async function triggerHostGoogleLogin() {
   }
   try {
     setLobbyStatus('Google 로그인 창을 여는 중...');
-    const cred = await signInHostWithGoogle();
-    hostGoogleLoggedIn = Boolean(cred && cred.user);
-    if (hostGoogleLoggedIn) {
-      net.mode = 'HOST';
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const cred = await auth.signInWithPopup(provider);
+    if (cred && cred.user) {
+      hostGoogleLoggedIn = true;
       syncLobbyAccessUi();
-      setLobbyStatus(`✅ 로그인 완료 (${cred.user?.displayName || cred.user?.email || 'HOST'}) · [방 개설]을 눌러 방을 만드세요.`);
+      setLobbyStatus(`✅ 사회자 로그인 완료 (${cred.user.displayName || cred.user.email || 'HOST'})\n[방 개설]을 눌러 방을 만들고 직업을 배정하세요.`);
     }
   } catch (e) {
     hostGoogleLoggedIn = false;
@@ -1282,7 +1180,6 @@ async function triggerHostGoogleLogin() {
     setLobbyStatus(`❌ 로그인 오류: ${e.message || e}`);
   }
 }
-
 
 function renderRoleConfigGrid() {
   const grid = document.getElementById('role-config-grid');
@@ -1302,7 +1199,6 @@ function renderRoleConfigGrid() {
   updateRoleTotalBadge();
 }
 
-
 function adjustRoleCount(key, delta) {
   roleCounts[key] = Math.max(0, (roleCounts[key] || 0) + delta);
   const el = document.getElementById(`cnt-${key}`);
@@ -1310,13 +1206,11 @@ function adjustRoleCount(key, delta) {
   updateRoleTotalBadge();
 }
 
-
 function getSortedLobbyPlayers() {
   return Object.values(lobbyPlayersMap || {})
     .filter(p => p && p.id && p.nickname)
     .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
 }
-
 
 function updateRoleTotalBadge() {
   const totalRoles = Object.values(roleCounts).reduce((a, b) => a + b, 0);
@@ -1325,12 +1219,12 @@ function updateRoleTotalBadge() {
   if (badge) badge.innerText = `배정 합계: ${totalRoles}명 / 접속: ${joinedCount}명`;
 }
 
-
 function renderLobbyPlayers() {
   const players = getSortedLobbyPlayers();
   const html = players.length
     ? players.map((p, idx) => `<span class="p-chip">${idx + 1}. ${escapeHtml(p.nickname)}</span>`).join('')
     : `<span style="font-size:12px; color:#64748b;">대기 중...</span>`;
+
   const hostList = document.getElementById('host-player-list');
   const playerList = document.getElementById('player-lobby-list');
   if (hostList) hostList.innerHTML = html;
@@ -1338,12 +1232,10 @@ function renderLobbyPlayers() {
   updateRoleTotalBadge();
 }
 
-
 function onLobbyPlayersChanged(playersObj) {
   lobbyPlayersMap = playersObj || {};
   renderLobbyPlayers();
 }
-
 
 async function openHostRoom() {
   const { db, auth } = ensureFirebase();
@@ -1359,9 +1251,6 @@ async function openHostRoom() {
     setLobbyStatus('❌ 먼저 상단 WHO!?를 눌러 Google 로그인을 해주세요.');
     return;
   }
-  hostGoogleLoggedIn = true;
-  selectLobbyMode('HOST');
-
 
   clearNetListeners();
   const raw = (document.getElementById('host-room-code')?.value || '').trim();
@@ -1370,14 +1259,12 @@ async function openHostRoom() {
   let roomRef = null;
   let roomCreated = false;
 
-
   try {
     const roomData = {
       hostUid: user.uid,
       createdAt: firebase.database.ServerValue.TIMESTAMP,
       status: 'LOBBY'
     };
-
 
     const attempts = manualCode ? 1 : 10;
     for (let attempt = 0; attempt < attempts; attempt++) {
@@ -1395,40 +1282,25 @@ async function openHostRoom() {
       }
     }
 
-
     if (!roomCreated) {
       setLobbyStatus('❌ 사용 가능한 방 코드를 만들지 못했습니다. 다시 시도해주세요.');
       return;
     }
 
-
     roomRef.onDisconnect().remove();
     net.roomId = roomId;
 
-
     document.getElementById('host-share-row').style.display = 'flex';
     document.getElementById('host-created-code').value = roomId;
-    setLobbyStatus(`✅ 방 개설 완료! 코드: ${roomId} (입장 대기 중)`);
-
+    setLobbyStatus(`✅ 방 개설 완료! 코드: ${roomId} (참가자 입장 대기 중)`);
 
     trackRef(roomRef.child('players'), 'value', snap => {
       onLobbyPlayersChanged(snap.val() || {});
-    });
-
-
-    trackRef(roomRef.child('actions'), 'child_added', snap => {
-      const key = snap.key;
-      if (!key || net.seenActionKeys.has(key)) return;
-      net.seenActionKeys.add(key);
-      const data = snap.val();
-      snap.ref.remove().catch(() => {});
-      if (data) handleHostAction(data);
     });
   } catch (e) {
     setLobbyStatus(`❌ 방 개설 실패: ${e.message || e}`);
   }
 }
-
 
 function copyRoomCode() {
   const v = document.getElementById('host-created-code')?.value;
@@ -1437,6 +1309,90 @@ function copyRoomCode() {
   setLobbyStatus(`✅ 방 코드 "${v}"가 복사되었습니다.`);
 }
 
+function buildShuffledRoles() {
+  const pool = [];
+  Object.entries(roleCounts).forEach(([role, cnt]) => {
+    for (let i = 0; i < Math.max(0, Number(cnt) || 0); i++) {
+      pool.push(role);
+    }
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
+}
+
+async function startGameByHost() {
+  if (!hostGoogleLoggedIn || net.mode !== 'HOST') return;
+  if (!net.roomId || !fbDb) {
+    setLobbyStatus('❌ 먼저 방을 개설하세요.');
+    return;
+  }
+
+  const joinedList = getSortedLobbyPlayers();
+  if (joinedList.length === 0) {
+    setLobbyStatus('❌ 최소 1명 이상의 참가자가 입장한 뒤 시작하세요.');
+    return;
+  }
+
+  const configuredTotal = Object.values(roleCounts).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (configuredTotal !== joinedList.length) {
+    setLobbyStatus(`❌ 직업 배정 합계(${configuredTotal}명)와 접속 인원(${joinedList.length}명)이 일치해야 합니다.`);
+    return;
+  }
+
+  const shuffledRoles = buildShuffledRoles();
+  const assignedPlayers = {};
+  joinedList.forEach((p, idx) => {
+    assignedPlayers[p.id] = {
+      id: p.id,
+      nickname: p.nickname,
+      role: shuffledRoles[idx]
+    };
+  });
+
+  deductionNotesByViewer = {};
+  deductionNoteLockedByViewer = {};
+  deductionNoteDeleteModeByViewer = {};
+  lastAlertSeq = 0;
+  resetLocalSelection();
+
+  gameState = createInitialGameStateFromList(
+    joinedList.map(p => ({ id: p.id, nickname: p.nickname })),
+    shuffledRoles
+  );
+
+  const roomRef = fbDb.ref(`rooms/${net.roomId}`);
+  await roomRef.child('actions').remove().catch(() => {});
+  await roomRef.update({
+    status: 'PLAYING',
+    roleCounts,
+    assignedPlayers,
+    gameState
+  });
+
+  clearNetListeners();
+  trackRef(roomRef.child('players'), 'value', snap => {
+    onLobbyPlayersChanged(snap.val() || {});
+  });
+  attachHostActionListener(roomRef);
+
+  showGameScreen();
+  ensureLocalTimerBehavior();
+  renderGame();
+}
+
+async function restartGameByHost() {
+  if (!hostGoogleLoggedIn || net.mode !== 'HOST' || !net.roomId || !fbDb) return;
+  const joinedList = getSortedLobbyPlayers();
+  const configuredTotal = Object.values(roleCounts).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (joinedList.length === 0 || configuredTotal !== joinedList.length) {
+    alert(`현재 접속 인원(${joinedList.length}명)과 직업 배정 합계(${configuredTotal}명)가 일치해야 새 게임을 시작할 수 있습니다.`);
+    return;
+  }
+  await startGameByHost();
+}
 
 async function joinRoomAsPlayer() {
   const { db } = ensureFirebase();
@@ -1455,7 +1411,6 @@ async function joinRoomAsPlayer() {
     return;
   }
 
-
   const roomId = sanitizeCode(rawCode);
   const roomRef = db.ref(`rooms/${roomId}`);
   const snap = await roomRef.once('value');
@@ -1468,12 +1423,10 @@ async function joinRoomAsPlayer() {
     return;
   }
 
-
   clearNetListeners();
   net.mode = 'PLAYER';
   net.roomId = roomId;
   net.nickname = nick;
-
 
   const myRef = roomRef.child(`players/${net.playerId}`);
   await myRef.set({
@@ -1484,153 +1437,41 @@ async function joinRoomAsPlayer() {
   });
   myRef.onDisconnect().remove();
 
-
   setLobbyStatus(`✅ [${nick}] 입장 완료! 사회자가 게임을 시작할 때까지 기다려주세요.`);
-
 
   trackRef(roomRef.child('players'), 'value', s => {
     onLobbyPlayersChanged(s.val() || {});
   });
 
+  attachSharedGameStateListener(roomRef);
 
-  trackRef(roomRef.child('gameState'), 'value', s => {
+  trackRef(roomRef.child('status'), 'value', s => {
     const st = s.val();
-    if (st) onRemoteGameState(st);
-  });
-}
-
-
-function onRemoteGameState(remoteState) {
-  if (!remoteState) return;
-  gameState = remoteState;
-  showGameScreen();
-  renderGame();
-}
-
-
-function buildConfiguredRolePool(count, shuffleRoles = true) {
-  const pool = [];
-  Object.entries(roleCounts).forEach(([role, cnt]) => {
-    for (let i = 0; i < Math.max(0, Number(cnt) || 0); i++) {
-      pool.push(role);
+    if (st === 'PLAYING') {
+      setLobbyStatus('🚀 사회자가 게임을 시작했습니다!');
+      if (gameState) showGameScreen();
+    } else if (st === 'LOBBY') {
+      gameState = null;
+      showLobbyScreen();
     }
   });
-
-
-  if (pool.length === 0) {
-    for (let i = 0; i < count; i++) {
-      pool.push(ALL_ROLES_ORDER[i % ALL_ROLES_ORDER.length]);
-    }
-  } else if (pool.length < count) {
-    for (let i = pool.length; i < count; i++) {
-      pool.push(ALL_ROLES_ORDER[i % ALL_ROLES_ORDER.length]);
-    }
-  } else if (pool.length > count) {
-    pool.length = count;
-  }
-
-
-  if (shuffleRoles) {
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-  }
-  return pool;
 }
 
-
-function startGameByHost() {
-  if (!hostGoogleLoggedIn || net.mode !== 'HOST') return;
-  if (!net.roomId) {
-    setLobbyStatus('❌ 먼저 방을 개설하세요.');
-    return;
-  }
-  const joinedList = getSortedLobbyPlayers();
-  if (joinedList.length === 0) {
-    setLobbyStatus('❌ 최소 1명 이상의 참가자가 입장한 뒤 게임을 시작하세요.');
-    return;
-  }
-
-
-  const configuredTotal = Object.values(roleCounts).reduce((a, b) => a + (Number(b) || 0), 0);
-  if (configuredTotal > 0 && configuredTotal !== joinedList.length) {
-    setLobbyStatus(`❌ 직업 배정 합계(${configuredTotal}명)와 접속 인원(${joinedList.length}명)이 일치해야 합니다.`);
-    return;
-  }
-
-
-  startFirebaseGame(true);
-}
-
-
-async function startFirebaseGame(shuffleRoles = true) {
-  if (!hostGoogleLoggedIn || net.mode !== 'HOST') return;
-  const joinedList = getSortedLobbyPlayers();
-  if (joinedList.length === 0) {
-    setLobbyStatus('❌ 최소 1명 이상의 참가자가 입장한 뒤 게임을 시작하세요.');
-    return;
-  }
-
-
-  const playerArr = joinedList.map(p => ({ id: p.id, nickname: p.nickname }));
-  const rolePool = buildConfiguredRolePool(playerArr.length, shuffleRoles);
-
-
-  deductionNotesByViewer = {};
-  deductionNoteLockedByViewer = {};
-  deductionNoteDeleteModeByViewer = {};
-  lastAlertSeq = 0;
-  resetLocalSelection();
-
-
-  gameState = createInitialGameStateFromList(
-    playerArr,
-    rolePool,
-    shuffleRoles ? '🎲 [Firebase] 직업 랜덤 배치 완료' : '🧪 [Firebase] 직업 고정 배치 완료'
-  );
-
-
-  await clearRoomActions();
-  await setRoomStatus('PLAYING');
-  syncStateToFirebase(gameState);
-
-
-  showGameScreen();
-  ensureHostTimerBehavior();
-  renderGame();
-}
-
-
+/* ==================== GAME CORE & STATE ==================== */
 function getCurrentPlayerId() {
-  if (net.mode === 'PLAYER') return net.playerId;
-  return null;
+  return net.playerId || (gameState?.playerOrder?.[0] ?? null);
 }
-
 
 function resetLocalSelection() {
   selectedTargetId = null;
   submittedThisNightByViewer = {};
 }
 
-
-function showGameScreen() {
-  document.getElementById('screen-lobby').classList.remove('active');
-  document.getElementById('screen-game').classList.add('active');
-  const isHost = net.mode === 'HOST';
-  document.getElementById('host-pane').style.display = isHost ? 'block' : 'none';
-  document.getElementById('player-pane').style.display = !isHost ? 'block' : 'none';
-  document.getElementById('btn-host-restart-fixed').style.display = isHost ? 'inline-block' : 'none';
-  document.getElementById('btn-host-restart-random').style.display = isHost ? 'inline-block' : 'none';
-}
-
-
 function getOrderedAlivePlayerIds() {
   if (!gameState || !gameState.players) return [];
   const order = gameState.playerOrder || Object.keys(gameState.players);
   return order.filter(id => gameState.players[id] && gameState.players[id].alive);
 }
-
 
 function createInitialGameStateFromList(playerArr, rolePool, bannerPrefix = '') {
   const players = {};
@@ -1662,16 +1503,14 @@ function createInitialGameStateFromList(playerArr, rolePool, bannerPrefix = '') 
       recentAbilityTargets: []
     };
     if (isPolitician) {
-      publicNotices.push(`🏛️ [${p.nickname}]님은 정치인입니다! (투표 2번 행사)`);
+      publicNotices.push(`🏛 [${p.nickname}]님은 정치인입니다! (투표 2번 행사)`);
     }
   });
-
 
   const baseIntro = publicNotices.length
     ? `1일차 아침! 자기소개를 진행하세요.\n${publicNotices.join('\n')}`
     : '1일차 아침! 서로 자기소개를 진행하세요.';
   const introMsg = bannerPrefix ? `${bannerPrefix}\n${baseIntro}` : baseIntro;
-
 
   return {
     day: 1,
@@ -1698,7 +1537,6 @@ function createInitialGameStateFromList(playerArr, rolePool, bannerPrefix = '') 
     voteCurrentRemaining: 0,
     voteTally: {},
     voteHistory: [],
-    playerReceipts: {},
     referenceVoteSummary: '',
     tieCandidates: [],
     accusedId: null,
@@ -1706,13 +1544,12 @@ function createInitialGameStateFromList(playerArr, rolePool, bannerPrefix = '') 
     pendingSpecialDecision: null,
     banner: introMsg,
     alertSeq: publicNotices.length ? 1 : 0,
-    alertTitle: '🏛️ 정치인 공개 공지',
+    alertTitle: '🏛 정치인 공개 공지',
     alertBody: publicNotices.join('\n'),
-    logs: [`[1일차 낮] 게임이 시작되었습니다. (인원: ${playerArr.length}명 · 순서: ${playerArr.map(p => p.nickname).join(' → ')})`],
+    logs: [`[1일차 낮] 게임이 시작되었습니다. (${playerArr.length}명 · 순서: ${playerArr.map(p => p.nickname).join(' → ')})`],
     winner: null
   };
 }
-
 
 /* ==================== HOST PLAYER ORDER REORDERING ==================== */
 function cancelActiveDrag() {
@@ -1728,13 +1565,11 @@ function cancelActiveDrag() {
   dragState.overId = null;
 }
 
-
 function syncOrderLockUi() {
   const hintBox = document.getElementById('host-order-hint');
   const hintText = document.getElementById('host-order-hint-text');
   const lockBtn = document.getElementById('btn-toggle-order-lock');
   if (!hintBox || !hintText || !lockBtn) return;
-
 
   hintBox.classList.toggle('locked', hostOrderLocked);
   if (hostOrderLocked) {
@@ -1742,23 +1577,21 @@ function syncOrderLockUi() {
     lockBtn.innerText = '잠금 해제';
     lockBtn.className = 'order-lock-btn btn-amber';
   } else {
-    hintText.innerText = '↕️ 플레이어 카드를 길게 누른 뒤 드래그해 순서를 변경할 수 있습니다.';
+    hintText.innerText = '↕ 플레이어 카드를 길게 누른 뒤 드래그해 순서를 변경할 수 있습니다.';
     lockBtn.innerText = '이동 잠금';
     lockBtn.className = 'order-lock-btn btn-ghost';
   }
 }
 
-
 function toggleHostOrderLock() {
   hostOrderLocked = !hostOrderLocked;
   if (hostOrderLocked) cancelActiveDrag();
   syncOrderLockUi();
-  if (gameState && net.mode === 'HOST') renderHostScreen();
+  if (gameState) renderHostScreen();
 }
 
-
 function reorderPlayerToTarget(sourceId, targetId) {
-  if (hostOrderLocked || net.mode !== 'HOST' || !gameState || !sourceId || !targetId || sourceId === targetId) return;
+  if (hostOrderLocked || !gameState || !sourceId || !targetId || sourceId === targetId) return;
   const order = [...(gameState.playerOrder || Object.keys(gameState.players))];
   const fromIdx = order.indexOf(sourceId);
   const toIdx = order.indexOf(targetId);
@@ -1767,7 +1600,6 @@ function reorderPlayerToTarget(sourceId, targetId) {
   order.splice(toIdx, 0, moved);
   applyNewPlayerOrder(order);
 }
-
 
 function applyNewPlayerOrder(newOrder) {
   gameState.playerOrder = newOrder;
@@ -1783,12 +1615,11 @@ function applyNewPlayerOrder(newOrder) {
     }
     updateDayVoteBanner();
   }
-  addLog(`↕️ 플레이어 순서를 변경했습니다: ${newOrder.map((id, i) => `${i + 1}.${gameState.players[id]?.nickname}`).join(' ')}`);
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  addLog(`↕ 플레이어 순서를 변경했습니다: ${newOrder.map((id, i) => `${i + 1}.${gameState.players[id]?.nickname}`).join(' ')}`);
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
-
 
 function attachHostCardDragEvents(cardEl, playerId) {
   const clearLongPress = () => {
@@ -1798,12 +1629,11 @@ function attachHostCardDragEvents(cardEl, playerId) {
     }
   };
 
-
   cardEl.addEventListener('pointerdown', e => {
-    if (hostOrderLocked || net.mode !== 'HOST') return;
+    if (hostOrderLocked) return;
     clearLongPress();
     dragState.longPressTimer = setTimeout(() => {
-      if (hostOrderLocked || net.mode !== 'HOST') return;
+      if (hostOrderLocked) return;
       dragState.active = true;
       dragState.sourceId = playerId;
       dragState.overId = playerId;
@@ -1812,9 +1642,8 @@ function attachHostCardDragEvents(cardEl, playerId) {
     }, 120);
   });
 
-
   cardEl.addEventListener('pointermove', e => {
-    if (hostOrderLocked || net.mode !== 'HOST' || !dragState.active || dragState.sourceId !== playerId) return;
+    if (hostOrderLocked || !dragState.active || dragState.sourceId !== playerId) return;
     const hit = document.elementFromPoint(e.clientX, e.clientY);
     const targetCard = hit ? hit.closest('.player-card[data-pid]') : null;
     document.querySelectorAll('.player-card.drag-over').forEach(el => el.classList.remove('drag-over'));
@@ -1826,13 +1655,12 @@ function attachHostCardDragEvents(cardEl, playerId) {
     }
   });
 
-
   const finishDrag = () => {
     clearLongPress();
     document.querySelectorAll('.player-card.dragging, .player-card.drag-over').forEach(el => {
       el.classList.remove('dragging', 'drag-over');
     });
-    if (!hostOrderLocked && net.mode === 'HOST' && dragState.active && dragState.sourceId && dragState.overId && dragState.sourceId !== dragState.overId) {
+    if (!hostOrderLocked && dragState.active && dragState.sourceId && dragState.overId && dragState.sourceId !== dragState.overId) {
       reorderPlayerToTarget(dragState.sourceId, dragState.overId);
     }
     dragState.active = false;
@@ -1840,20 +1668,17 @@ function attachHostCardDragEvents(cardEl, playerId) {
     dragState.overId = null;
   };
 
-
   cardEl.addEventListener('pointerup', finishDrag);
   cardEl.addEventListener('pointercancel', finishDrag);
 }
 
-
-/* ==================== HOST TIMER LOOP ==================== */
-function stopHostTimerLoop() {
-  if (hostTimerLoop) {
-    clearInterval(hostTimerLoop);
-    hostTimerLoop = null;
+/* ==================== LOCAL TIMER & NIGHT LOOP ==================== */
+function stopLocalTimerLoop() {
+  if (localNightLoopTimer) {
+    clearInterval(localNightLoopTimer);
+    localNightLoopTimer = null;
   }
 }
-
 
 function setPhaseDeadline(seconds) {
   if (!gameState) return;
@@ -1864,18 +1689,17 @@ function setPhaseDeadline(seconds) {
   }
 }
 
-
-function ensureHostTimerBehavior() {
-  stopHostTimerLoop();
-  if (net.mode !== 'HOST' || !gameState || gameState.phase === 'NIGHT') {
+function ensureLocalTimerBehavior() {
+  stopLocalTimerLoop();
+  if (!gameState || gameState.phase === 'NIGHT') {
     updateTimerDisplay();
     return;
   }
   updateTimerDisplay();
-  if (gameState.autoTimerMode && gameState.phaseEndAt) {
-    hostTimerLoop = setInterval(() => {
-      if (net.mode !== 'HOST' || !gameState || gameState.phase === 'NIGHT') {
-        stopHostTimerLoop();
+  if (gameState.autoTimerMode && gameState.phaseEndAt && net.mode === 'HOST') {
+    localNightLoopTimer = setInterval(() => {
+      if (!gameState || gameState.phase === 'NIGHT') {
+        stopLocalTimerLoop();
         return;
       }
       updateTimerDisplay();
@@ -1887,7 +1711,6 @@ function ensureHostTimerBehavior() {
   }
 }
 
-
 function updateTimerDisplay() {
   const pill = document.getElementById('hud-timer');
   if (!gameState || gameState.phase === 'NIGHT' || !gameState.autoTimerMode || !gameState.phaseEndAt) {
@@ -1896,9 +1719,8 @@ function updateTimerDisplay() {
   }
   const remain = Math.max(0, Math.ceil((gameState.phaseEndAt - Date.now()) / 1000));
   pill.style.display = 'inline-block';
-  pill.innerText = `⏱️ ${remain}초`;
+  pill.innerText = `⏱ ${remain}초`;
 }
-
 
 function handlePhaseTimeoutByHost() {
   if (net.mode !== 'HOST') return;
@@ -1914,12 +1736,10 @@ function handlePhaseTimeoutByHost() {
   }
 }
 
-
 function addLog(text) {
   if (!gameState.logs) gameState.logs = [];
   gameState.logs.unshift(text);
 }
-
 
 function recordPrivateIntel(ownerId, targetId, roleKey) {
   if (!gameState.privateIntel) gameState.privateIntel = {};
@@ -1927,14 +1747,12 @@ function recordPrivateIntel(ownerId, targetId, roleKey) {
   gameState.privateIntel[ownerId][targetId] = roleKey;
 }
 
-
 function recordRecentAbilityTarget(actorId, targetNickname) {
   if (!gameState?.players?.[actorId] || !targetNickname) return;
   const p = gameState.players[actorId];
   const prev = Array.isArray(p.recentAbilityTargets) ? p.recentAbilityTargets : [];
   p.recentAbilityTargets = [...prev, targetNickname].slice(-2);
 }
-
 
 function hasSubmittedNightAbility(actorId) {
   if (!gameState || gameState.phase !== 'NIGHT' || !actorId) return false;
@@ -1945,26 +1763,26 @@ function hasSubmittedNightAbility(actorId) {
   return false;
 }
 
-
-function findTargetAbilityChainText(targetId, dayNum) {
+function findTargetAbilityChainText(targetId, dayNum, viewerId = getCurrentPlayerId()) {
   const targetPlayer = gameState?.players?.[targetId];
   if (!targetPlayer) return null;
   const nick1 = targetPlayer.nickname;
 
+  const viewer = viewerId ? gameState?.players?.[viewerId] : null;
+  if (viewer && viewer.initialRole === 'DETECTIVE' && viewer.stolenByWizard) {
+    return `[${nick1} -> 대상 없음]`;
+  }
 
   let secondTargetId = null;
-
 
   const byPlayerAct = gameState.nightActionsByPlayer?.[targetId];
   if (byPlayerAct && byPlayerAct.targetId) {
     secondTargetId = byPlayerAct.targetId;
   }
 
-
   if (!secondTargetId && gameState.decoyNightActions?.[targetId]?.targetId) {
     secondTargetId = gameState.decoyNightActions[targetId].targetId;
   }
-
 
   if (!secondTargetId && Array.isArray(gameState.nightSuspicions)) {
     const susp = [...gameState.nightSuspicions]
@@ -1973,14 +1791,12 @@ function findTargetAbilityChainText(targetId, dayNum) {
     if (susp) secondTargetId = susp.targetId;
   }
 
-
   if (!secondTargetId && Array.isArray(gameState.abilityHistory)) {
     const hist = [...gameState.abilityHistory]
       .reverse()
       .find(h => h.actorId === targetId && h.phase === 'NIGHT' && h.day === dayNum && h.targetId);
     if (hist) secondTargetId = hist.targetId;
   }
-
 
   if (secondTargetId && gameState.players[secondTargetId]) {
     const nick2 = gameState.players[secondTargetId].nickname;
@@ -1989,14 +1805,13 @@ function findTargetAbilityChainText(targetId, dayNum) {
   return `[${nick1} -> 대상 없음]`;
 }
 
-
 function recordDetectivePrivateLog(detectiveId, dayNum, targetId) {
   if (!detectiveId || !targetId) return;
   if (!gameState.detectivePrivateLogs) gameState.detectivePrivateLogs = {};
   if (!Array.isArray(gameState.detectivePrivateLogs[detectiveId])) {
     gameState.detectivePrivateLogs[detectiveId] = [];
   }
-  const chainText = findTargetAbilityChainText(targetId, dayNum);
+  const chainText = findTargetAbilityChainText(targetId, dayNum, detectiveId);
   const existingIdx = gameState.detectivePrivateLogs[detectiveId].findIndex(
     item => item.day === dayNum && item.targetId === targetId
   );
@@ -2009,20 +1824,18 @@ function recordDetectivePrivateLog(detectiveId, dayNum, targetId) {
   gameState.detectivePrivateLogs[detectiveId] = gameState.detectivePrivateLogs[detectiveId].slice(-4);
 }
 
-
 function refreshDetectiveLogsForNight(dayNum) {
   if (!gameState?.detectivePrivateLogs) return;
   Object.entries(gameState.detectivePrivateLogs).forEach(([detId, list]) => {
     if (!Array.isArray(list)) return;
     gameState.detectivePrivateLogs[detId] = list.map(entry => {
       if (entry.day === dayNum && entry.targetId) {
-        return { ...entry, chainText: findTargetAbilityChainText(entry.targetId, dayNum) };
+        return { ...entry, chainText: findTargetAbilityChainText(entry.targetId, dayNum, detId) };
       }
       return entry;
     });
   });
 }
-
 
 function triggerGlobalAlert(title, body, bannerText = null) {
   if (!body) return;
@@ -2033,11 +1846,9 @@ function triggerGlobalAlert(title, body, bannerText = null) {
   addLog(`📢 ${title}: ${body.replace(/\n/g, ' ')}`);
 }
 
-
 function getAlivePlayers() {
   return getOrderedAlivePlayerIds().map(id => gameState.players[id]);
 }
-
 
 function countTeams() {
   let evil = 0, good = 0;
@@ -2048,16 +1859,13 @@ function countTeams() {
   return { evil, good };
 }
 
-
 function countAliveCitizens() {
   return getAlivePlayers().filter(p => p.role === 'CITIZEN').length;
 }
 
-
 function countAliveMafia() {
   return getAlivePlayers().filter(p => p.role === 'MAFIA').length;
 }
-
 
 function canBossPromoteToMafia() {
   const alive = getAlivePlayers();
@@ -2065,12 +1873,10 @@ function canBossPromoteToMafia() {
   return hasBoss && alive.length >= 5;
 }
 
-
 function checkWinCondition(announceParity = false) {
   const { evil, good } = countTeams();
   const aliveMafia = countAliveMafia();
   const aliveCitizens = countAliveCitizens();
-
 
   if (aliveMafia === 0 && !canBossPromoteToMafia()) {
     gameState.phase = 'GAME_OVER';
@@ -2082,7 +1888,6 @@ function checkWinCondition(announceParity = false) {
     return true;
   }
 
-
   if (aliveCitizens === 0 && evil > good) {
     gameState.phase = 'GAME_OVER';
     gameState.winner = 'EVIL';
@@ -2093,13 +1898,11 @@ function checkWinCondition(announceParity = false) {
     return true;
   }
 
-
   if (announceParity && good === evil) {
-    addLog(`⚠️ [동수] 현재 생존 인원 악의 팀 ${evil}명 : 선의 팀 ${good}명 동일`);
+    addLog(`⚠ [동수] 현재 생존 인원 악의 팀 ${evil}명 : 선의 팀 ${good}명 동일`);
   }
   return false;
 }
-
 
 /* ==================== SUSPICION, SEAL, DETECTIVE & NIGHT FLOW ==================== */
 function hasSuspicionAbility(actor) {
@@ -2109,12 +1912,10 @@ function hasSuspicionAbility(actor) {
   return actor.role === 'CITIZEN' || actor.role === 'GANGSTER';
 }
 
-
 function isSealedTonight(actor) {
   if (!actor || !gameState) return false;
   return actor.sealedNightDay === gameState.day;
 }
-
 
 function getObservedRoleForReporter(targetPlayer) {
   if (!targetPlayer) return 'CITIZEN';
@@ -2122,22 +1923,31 @@ function getObservedRoleForReporter(targetPlayer) {
   return targetPlayer.role;
 }
 
+function getEffectiveApparentRole(actor) {
+  if (!actor) return null;
+  if (actor.stolenByWizard) {
+    return actor.initialRole || actor.displayRole || actor.role;
+  }
+  return actor.role;
+}
 
 function canActorPerformNightRole(actor) {
   if (!actor || !actor.alive) return false;
-  if (actor.role === 'ASSASSIN') {
+  if (isSealedTonight(actor)) return false;
+
+  const apparentRole = getEffectiveApparentRole(actor);
+
+  if (apparentRole === 'ASSASSIN') {
     return Boolean(actor.assassinPendingNight || gameState?.hadDaytimeDeathForAssassin);
   }
-  if (actor.stolenByWizard) return true;
-  if (isSealedTonight(actor)) return false;
   if (actor.wizardStolenActiveNight) return false;
-  if (hasSuspicionAbility(actor)) return true;
-  if (actor.role === 'WIZARD' || actor.role === 'REPORTER') return !actor.usedAbility;
-  if (actor.role === 'THUG') return (actor.thugAbilityCount || 0) < 2;
-  if (actor.role === 'DETECTIVE') return (actor.detectiveAbilityCount || 0) < 2;
-  return ['MAFIA', 'DOCTOR', 'BODYGUARD'].includes(actor.role);
+  if (!actor.stolenByWizard && hasSuspicionAbility(actor)) return true;
+  if (actor.stolenByWizard && ['CITIZEN', 'GANGSTER'].includes(apparentRole)) return true;
+  if (apparentRole === 'WIZARD' || apparentRole === 'REPORTER') return !actor.usedAbility;
+  if (apparentRole === 'THUG') return (actor.thugAbilityCount || 0) < 2;
+  if (apparentRole === 'DETECTIVE') return (actor.detectiveAbilityCount || 0) < 2;
+  return ['MAFIA', 'DOCTOR', 'BODYGUARD'].includes(apparentRole);
 }
-
 
 function isBodyguardBlockedTarget(actorId, targetId) {
   if (!gameState || !actorId || !targetId) return false;
@@ -2145,17 +1955,15 @@ function isBodyguardBlockedTarget(actorId, targetId) {
   return Boolean(prevTargetId && prevTargetId === targetId);
 }
 
-
 function startNightPhase() {
-  if (net.mode !== 'HOST') return;
   const daytimeDeathOccurred = Boolean(gameState?.hadDaytimeDeathForAssassin);
   Object.values(gameState.players || {}).forEach(p => {
     if (p.wizardStolenActiveNight) p.wizardStolenActiveNight = false;
     p.suspicionTotal = 0;
     p.suspicionNightCount = 0;
-    p.assassinPendingNight = Boolean(p.alive && daytimeDeathOccurred && p.role === 'ASSASSIN');
+    const apparentRole = getEffectiveApparentRole(p);
+    p.assassinPendingNight = Boolean(p.alive && daytimeDeathOccurred && apparentRole === 'ASSASSIN');
   });
-
 
   const hasAliveActiveAssassin = Object.values(gameState.players || {}).some(p => p.alive && p.assassinPendingNight);
   const token = `night_${gameState.day}_${Date.now()}`;
@@ -2166,31 +1974,26 @@ function startNightPhase() {
   gameState.decoyNightActions = {};
   gameState.nightSuspicions = [];
   gameState.nightSeals = [];
-  gameState.playerReceipts = {};
   gameState.pendingSpecialDecision = null;
   gameState.phaseEndAt = null;
   resetLocalSelection();
   gameState.banner = hasAliveActiveAssassin
-    ? `🌙 ${gameState.day}일차 밤입니다. (생존한 암살자 밤 능력 활성화)\n시간제한 없이 각자 능력을 사용하세요.`
+    ? `🌙 ${gameState.day}일차 밤입니다. (암살자 능력 활성화)\n시간제한 없이 각자 능력을 사용하세요.`
     : `🌙 ${gameState.day}일차 밤입니다.\n시간제한 없이 각자 능력을 사용하세요.\n사회자가 결과 정산을 누르면 밤이 종료됩니다.`;
   addLog(`[${gameState.day}일차 밤] 능력 사용 대기 시작${hasAliveActiveAssassin ? ' (암살자 능력 활성화)' : ''}`);
 
-
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
 
-
 function resolveNightResults() {
-  refreshDetectiveLogsForNight(gameState.day);
   const acts = gameState.nightActions || {};
   const players = gameState.players;
   const announcements = [];
   const deadIds = new Set();
   if (!gameState.abilityHistory) gameState.abilityHistory = [];
   if (!gameState.lastBodyguardTargetByActor) gameState.lastBodyguardTargetByActor = {};
-
 
   const usedThisNight = new Set(
     gameState.abilityHistory.filter(a => a.phase === 'NIGHT' && a.day === gameState.day).map(a => a.actorId)
@@ -2208,12 +2011,57 @@ function resolveNightResults() {
     }
   });
 
-
   const orderIds = gameState.playerOrder || Object.keys(players);
   const allNightActions = Object.values(gameState.nightActionsByPlayer || {});
-  const mafiaActs = allNightActions.filter(a => a.role === 'MAFIA');
-  if (!mafiaActs.length && acts.MAFIA) mafiaActs.push(acts.MAFIA);
-  const assassinAct = allNightActions.find(a => a.role === 'ASSASSIN') || acts.ASSASSIN || null;
+
+  const thugAct = allNightActions.find(a => a.role === 'THUG') || acts.THUG || null;
+  if (thugAct && thugAct.targetId) {
+    const thug = players[thugAct.actorId];
+    const target = players[thugAct.targetId];
+    if (thug && thug.alive && !thug.stolenByWizard && !isSealedTonight(thug) && (thug.thugAbilityCount || 0) < 2 && target && target.alive) {
+      thug.thugAbilityCount = (thug.thugAbilityCount || 0) + 1;
+      target.sealedNightDay = gameState.day;
+      const targetTeam = ROLE_DEFS[target.role]?.team;
+      if (targetTeam === 'EVIL') {
+        recordPrivateIntel(thug.id, target.id, target.role);
+        recordPrivateIntel(target.id, thug.id, thug.role);
+        if (!gameState.thugKnownPairs) gameState.thugKnownPairs = [];
+        gameState.thugKnownPairs.push({ thugId: thug.id, targetId: target.id, day: gameState.day });
+        addLog(`🥊 깡패(${thug.nickname})가 [${target.nickname}](악의 팀)의 능력을 봉인하고 서로 알게 되었습니다. (${thug.thugAbilityCount}/2회)`);
+      } else {
+        addLog(`🥊 깡패(${thug.nickname})가 [${target.nickname}](선의 팀)의 능력을 봉인해 그날 밤 능력이 발동하지 않습니다. (${thug.thugAbilityCount}/2회)`);
+      }
+    }
+  }
+
+  if (Array.isArray(gameState.nightSuspicions) && gameState.nightSuspicions.length > 0) {
+    const remainingSuspicions = [];
+    gameState.nightSuspicions.forEach(s => {
+      if (s.day !== gameState.day) {
+        remainingSuspicions.push(s);
+        return;
+      }
+      const suspActor = players[s.actorId];
+      const suspTarget = players[s.targetId];
+      if (suspActor && isSealedTonight(suspActor)) {
+        if (suspTarget) {
+          suspTarget.suspicionTotal = Math.max(0, (suspTarget.suspicionTotal || 0) - 1);
+          suspTarget.suspicionNightCount = Math.max(0, (suspTarget.suspicionNightCount || 0) - 1);
+        }
+        addLog(`🥊 봉인된 [${suspActor.nickname}]의 익명 의심 능력이 발동하지 않았습니다.`);
+      } else {
+        remainingSuspicions.push(s);
+      }
+    });
+    gameState.nightSuspicions = remainingSuspicions;
+  }
+
+  const mafiaActs = allNightActions.filter(a => a.role === 'MAFIA' && !isSealedTonight(players[a.actorId]));
+  if (!mafiaActs.length && acts.MAFIA && !isSealedTonight(players[acts.MAFIA.actorId])) {
+    mafiaActs.push(acts.MAFIA);
+  }
+  const rawAssassinAct = allNightActions.find(a => a.role === 'ASSASSIN') || acts.ASSASSIN || null;
+  const assassinAct = rawAssassinAct && !isSealedTonight(players[rawAssassinAct.actorId]) ? rawAssassinAct : null;
   const doctorAct = acts.DOCTOR && !isSealedTonight(players[acts.DOCTOR.actorId]) ? acts.DOCTOR : null;
   const doctorTargetId = doctorAct?.targetId || null;
   const rawBodyguardAct = allNightActions.find(a => a.role === 'BODYGUARD') || acts.BODYGUARD || null;
@@ -2229,37 +2077,48 @@ function resolveNightResults() {
     players[bodyguardAct.targetId]?.alive
   );
   const bodyguardTargetId = bodyguardActive ? bodyguardAct.targetId : null;
-
+  const isBgUsingAbility = Boolean(bodyguard && bodyguardActive);
 
   if (bodyguard && bodyguardActive && bodyguardTargetId) {
     gameState.lastBodyguardTargetByActor[bodyguard.id] = bodyguardTargetId;
   }
 
+  Object.values(gameState.decoyNightActions || {}).forEach(decoy => {
+    if (!decoy || decoy.day !== gameState.day) return;
+    const decoyActor = players[decoy.actorId];
+    const decoyTarget = players[decoy.targetId];
+    if (!decoyActor || !decoyActor.alive || !decoyActor.stolenByWizard || isSealedTonight(decoyActor) || !decoyTarget) return;
 
-  if (acts.THUG && acts.THUG.targetId) {
-    const thug = players[acts.THUG.actorId];
-    const target = players[acts.THUG.targetId];
-    if (thug && thug.alive && !thug.stolenByWizard && !isSealedTonight(thug) && (thug.thugAbilityCount || 0) < 2 && target && target.alive) {
-      thug.thugAbilityCount = (thug.thugAbilityCount || 0) + 1;
-      target.sealedNightDay = gameState.day;
-      const targetTeam = ROLE_DEFS[target.role]?.team;
-      if (targetTeam === 'EVIL') {
-        recordPrivateIntel(thug.id, target.id, target.role);
-        recordPrivateIntel(target.id, thug.id, thug.role);
-        if (!gameState.thugKnownPairs) gameState.thugKnownPairs = [];
-        gameState.thugKnownPairs.push({ thugId: thug.id, targetId: target.id, day: gameState.day });
-        addLog(`🥊 깡패(${thug.nickname})가 선·악 구분 없이 [${target.nickname}]의 능력을 봉인하고 악의 무리끼리 서로 알게 되었습니다. (${thug.thugAbilityCount}/2회)`);
-      } else {
-        addLog(`🥊 깡패(${thug.nickname})가 선·악 구분 없이 [${target.nickname}]의 능력을 봉인했습니다. (${thug.thugAbilityCount}/2회)`);
-      }
+    const origRole = decoyActor.initialRole || decoyActor.displayRole || decoyActor.role;
+    if (origRole === 'REPORTER' && !decoyActor.usedAbility) {
+      decoyActor.usedAbility = true;
+      const allRoleKeys = Object.keys(ROLE_DEFS);
+      const randomRoleKey = allRoleKeys[Math.floor(Math.random() * allRoleKeys.length)];
+      const randomRoleName = ROLE_DEFS[randomRoleKey]?.name || '시민';
+      recordPrivateIntel(decoyActor.id, decoyTarget.id, randomRoleKey);
+      announcements.push(`기자가 '${randomRoleName}'을 밝혀냈습니다`);
+      addLog(`📰🎭 [강탈 기자 위장 정산] [${decoyActor.nickname}] 1/1회 차감 → '${randomRoleName}' 오보 공지`);
+    } else if (origRole === 'DETECTIVE' && (decoyActor.detectiveAbilityCount || 0) < 2) {
+      decoyActor.detectiveAbilityCount = (decoyActor.detectiveAbilityCount || 0) + 1;
+      recordDetectivePrivateLog(decoyActor.id, gameState.day, decoyTarget.id);
+      addLog(`🔎🎭 [강탈 탐정 위장 정산] [${decoyActor.nickname}] 수사 차감 (${decoyActor.detectiveAbilityCount}/2회) → [${decoyTarget.nickname} -> 대상 없음]`);
+    } else if (origRole === 'THUG' && (decoyActor.thugAbilityCount || 0) < 2) {
+      decoyActor.thugAbilityCount = (decoyActor.thugAbilityCount || 0) + 1;
+      recordPrivateIntel(decoyActor.id, decoyTarget.id, 'GANGSTER');
+      addLog(`🥊🎭 [강탈 깡패 위장 정산] [${decoyActor.nickname}] 횟수 차감 (${decoyActor.thugAbilityCount}/2회) → [${decoyTarget.nickname}] '조직원' 표시`);
+    } else if (origRole === 'WIZARD' && !decoyActor.usedAbility) {
+      decoyActor.usedAbility = true;
+      addLog(`🪄🎭 [강탈 마법사 위장 정산] [${decoyActor.nickname}] 1/1회 소모 (실제 강탈 효과 없음)`);
+    } else if (origRole === 'BODYGUARD') {
+      gameState.lastBodyguardTargetByActor[decoyActor.id] = decoyTarget.id;
+      addLog(`🛡🎭 [강탈 보디가드 위장 정산] [${decoyActor.nickname}] 대상 선택 완료 (보호/회피 효과 없음)`);
     }
-  }
+  });
 
-
-  if (acts.WIZARD && acts.WIZARD.targetId) {
+  if (acts.WIZARD && acts.WIZARD.targetId && !isSealedTonight(players[acts.WIZARD.actorId])) {
     const wiz = players[acts.WIZARD.actorId];
     const target = players[acts.WIZARD.targetId];
-    if (wiz && wiz.alive && !wiz.stolenByWizard && !isSealedTonight(wiz) && !wiz.usedAbility && target && target.alive && wiz.id !== target.id) {
+    if (wiz && wiz.alive && !wiz.stolenByWizard && !wiz.usedAbility && target && target.alive && wiz.id !== target.id) {
       const stolenRole = target.role;
       const stolenTeam = ROLE_DEFS[stolenRole]?.team || 'GOOD';
       wiz.usedAbility = false;
@@ -2268,7 +2127,6 @@ function resolveNightResults() {
       wiz.wizardStolenActiveNight = true;
       wiz.lives = (stolenRole === 'BODYGUARD') ? 2 : 1;
       if (stolenRole === 'POLITICIAN') wiz.publicRole = 'POLITICIAN';
-
 
       const replacementRole = stolenTeam === 'EVIL' ? 'GANGSTER' : 'CITIZEN';
       target.role = replacementRole;
@@ -2283,11 +2141,10 @@ function resolveNightResults() {
     }
   }
 
-
-  if (acts.REPORTER && acts.REPORTER.targetId) {
+  if (acts.REPORTER && acts.REPORTER.targetId && !isSealedTonight(players[acts.REPORTER.actorId])) {
     const rep = players[acts.REPORTER.actorId];
     const target = players[acts.REPORTER.targetId];
-    if (rep && rep.alive && !rep.stolenByWizard && !isSealedTonight(rep) && !rep.usedAbility && target && target.alive && rep.id !== target.id) {
+    if (rep && rep.alive && !rep.stolenByWizard && !rep.usedAbility && target && target.alive && rep.id !== target.id) {
       rep.usedAbility = true;
       const observedRole = getObservedRoleForReporter(target);
       const observedRoleName = ROLE_DEFS[observedRole]?.name || observedRole;
@@ -2297,29 +2154,29 @@ function resolveNightResults() {
     }
   }
 
-
-  if (acts.DETECTIVE && acts.DETECTIVE.targetId) {
+  if (acts.DETECTIVE && acts.DETECTIVE.targetId && !isSealedTonight(players[acts.DETECTIVE.actorId])) {
     const det = players[acts.DETECTIVE.actorId];
     const target = players[acts.DETECTIVE.targetId];
-    if (det && det.alive && !det.stolenByWizard && !isSealedTonight(det) && (det.detectiveAbilityCount || 0) < 2 && target && target.alive) {
+    if (det && det.alive && !det.stolenByWizard && (det.detectiveAbilityCount || 0) < 2 && target && target.alive) {
       det.detectiveAbilityCount = (det.detectiveAbilityCount || 0) + 1;
       recordDetectivePrivateLog(det.id, gameState.day, target.id);
-      const chainLabel = findTargetAbilityChainText(target.id, gameState.day);
+      const chainLabel = findTargetAbilityChainText(target.id, gameState.day, det.id);
       addLog(`🔎 탐정(${det.nickname})이 ${chainLabel} 능력 사용 대상을 확인했습니다. (${det.detectiveAbilityCount}/2회 · 탐정 본인만 확인)`);
     }
   }
 
+  refreshDetectiveLogsForNight(gameState.day);
 
-  let specialDecision = null;
   const killerByDeadId = {};
+  const healedByDoctorIds = new Set();
+  const protectedByBodyguardIds = new Set();
   const bgHitQueueById = {};
-
+  const guardedTargetHits = [];
 
   const pushBgHit = (bgPlayer, attackerKind, attackerNick) => {
     if (!bgHitQueueById[bgPlayer.id]) bgHitQueueById[bgPlayer.id] = [];
     bgHitQueueById[bgPlayer.id].push({ kind: attackerKind, attackerNick });
   };
-
 
   const orderedMafiaActs = [...mafiaActs].sort((a, b) => {
     const ia = orderIds.indexOf(a.actorId);
@@ -2327,12 +2184,16 @@ function resolveNightResults() {
     return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
   });
 
-
   orderedMafiaActs.forEach(mafiaAct => {
     const mafia = players[mafiaAct.actorId];
     const target = players[mafiaAct.targetId];
     if (!mafia || !mafia.alive || mafia.stolenByWizard || isSealedTonight(mafia) || !target || !target.alive) return;
 
+    if (bodyguardActive && bodyguardTargetId === target.id && target.id !== bodyguard.id) {
+      guardedTargetHits.push({ kind: 'MAFIA', targetId: target.id, attackerNick: mafia.nickname });
+      addLog(`🛡 마피아(${mafia.nickname}) → 보호 대상 [${target.nickname}] 공격 (보디가드 보호·치료 여부 판정 대기)`);
+      return;
+    }
 
     if (target.role === 'BOSS') {
       addLog(`🎩 보스(${target.nickname})는 마피아(${mafia.nickname})의 공격 면역!`);
@@ -2342,18 +2203,12 @@ function resolveNightResults() {
       !isSealedTonight(target) &&
       (target.lives || 0) > 0
     ) {
-      pushBgHit(target, 'MAFIA', mafia.nickname);
-      addLog(`🔪🛡️ [${target.nickname}] 마피아(${mafia.nickname}) 공격 대기`);
-    } else if (target.role === 'ASSASSIN' || ROLE_DEFS[target.role]?.team === 'EVIL') {
-      if (!specialDecision) {
-        specialDecision = {
-          kind: target.role === 'ASSASSIN' ? 'MAFIA_FOUND_ASSASSIN' : 'MAFIA_FOUND_EVIL',
-          deciderId: mafia.id,
-          targetId: target.id,
-          assassinActorId: assassinAct?.actorId || null
-        };
+      if (isBgUsingAbility && bodyguard?.id === target.id) {
+        addLog(`🛡💨 보디가드(${target.nickname}) 능력 사용 중이라 마피아(${mafia.nickname}) 공격 회피`);
+      } else {
+        pushBgHit(target, 'MAFIA', mafia.nickname);
+        addLog(`🔪🛡 [${target.nickname}] 마피아(${mafia.nickname}) 공격 대기`);
       }
-      addLog(`⚡ [비공개] 마피아(${mafia.nickname})가 악의 무리 [${target.nickname}](${ROLE_DEFS[target.role]?.name || target.role})를 지목 → 결정 대기`);
     } else {
       deadIds.add(target.id);
       killerByDeadId[target.id] = 'MAFIA';
@@ -2361,10 +2216,17 @@ function resolveNightResults() {
     }
   });
 
-
   if (doctorTargetId) {
     const docTarget = players[doctorTargetId];
-    if (docTarget && docTarget.alive) {
+    const isBgGuardingOther =
+      docTarget &&
+      docTarget.role === 'BODYGUARD' &&
+      bodyguardActive &&
+      bodyguard?.id === docTarget.id &&
+      bodyguardTargetId !== docTarget.id;
+
+    if (docTarget && docTarget.alive && !isBgGuardingOther) {
+      healedByDoctorIds.add(docTarget.id);
       if (deadIds.has(docTarget.id) && killerByDeadId[docTarget.id] === 'MAFIA') {
         deadIds.delete(docTarget.id);
         delete killerByDeadId[docTarget.id];
@@ -2376,9 +2238,10 @@ function resolveNightResults() {
         }
       }
       addLog(`🩺 의사(${players[doctorAct.actorId]?.nickname || '의사'}) → [${docTarget.nickname}] 치료`);
+    } else if (isBgGuardingOther) {
+      addLog(`🩺🛡 [${docTarget.nickname}] 보디가드가 능력을 사용해 이동 중이므로 의사 치료 미적용`);
     }
   }
-
 
   const assassinActor = assassinAct?.targetId && assassinAct?.guessRole
     ? players[assassinAct.actorId]
@@ -2396,26 +2259,22 @@ function resolveNightResults() {
     assassinTarget.role === assassinAct.guessRole
   );
 
-
   if (canAssassinAct) {
-    if (
+    if (bodyguardActive && bodyguardTargetId === assassinTarget.id && assassinTarget.id !== bodyguard.id) {
+      guardedTargetHits.push({ kind: 'ASSASSIN', targetId: assassinTarget.id, attackerNick: assassinActor.nickname });
+      addLog(`🛡 암살자(${assassinActor.nickname}) → 보호 대상 [${assassinTarget.nickname}] 공격 (보디가드 보호·목숨 차감 대기)`);
+    } else if (
       assassinTarget.role === 'BODYGUARD' &&
       !assassinTarget.stolenByWizard &&
       !isSealedTonight(assassinTarget) &&
       (assassinTarget.lives || 0) > 0
     ) {
-      pushBgHit(assassinTarget, 'ASSASSIN', assassinActor.nickname);
-      addLog(`🥷🏻🛡️ [${assassinTarget.nickname}] 암살자(${assassinActor.nickname}) 공격 대기`);
-    } else if (assassinTarget.role === 'MAFIA') {
-      if (!specialDecision) {
-        specialDecision = {
-          kind: 'ASSASSIN_FOUND_MAFIA',
-          deciderId: assassinActor.id,
-          targetId: assassinTarget.id,
-          assassinActorId: assassinActor.id
-        };
+      if (isBgUsingAbility && bodyguard?.id === assassinTarget.id) {
+        addLog(`🛡💨 보디가드(${assassinTarget.nickname}) 능력 사용 중이라 암살자(${assassinActor.nickname}) 공격 회피`);
+      } else {
+        pushBgHit(assassinTarget, 'ASSASSIN', assassinActor.nickname);
+        addLog(`🥷🏻🛡 [${assassinTarget.nickname}] 암살자(${assassinActor.nickname}) 공격 대기`);
       }
-      addLog(`⚡ [비공개] 암살자(${assassinActor.nickname})가 마피아(${assassinTarget.nickname})를 적중 → 살릴지/죽일지 결정 대기`);
     } else {
       deadIds.add(assassinTarget.id);
       killerByDeadId[assassinTarget.id] = 'ASSASSIN';
@@ -2424,23 +2283,37 @@ function resolveNightResults() {
   }
   if (assassinActor) assassinActor.assassinPendingNight = false;
 
-
   if (bodyguardActive && bodyguardTargetId) {
+    protectedByBodyguardIds.add(bodyguardTargetId);
     if (bodyguardTargetId !== bodyguard.id && deadIds.has(bodyguardTargetId)) {
       deadIds.delete(bodyguardTargetId);
       delete killerByDeadId[bodyguardTargetId];
     }
     if (bgHitQueueById[bodyguard.id]?.length) {
-      const dmgCount = bgHitQueueById[bodyguard.id].length;
-      bodyguard.lives = Math.max(0, (bodyguard.lives ?? 2) - dmgCount);
-      announcements.push(`🛡️보디가드 목숨 ${dmgCount} 차감 (남은 목숨: ${bodyguard.lives})`);
-      addLog(`🛡️ 보디가드(${bodyguard.nickname}) 보호 처리 · 피해 ${dmgCount} (남은 목숨: ${bodyguard.lives})`);
-      if (bodyguard.lives <= 0) {
-        deadIds.add(bodyguard.id);
-        addLog(`💀 보디가드 [${bodyguard.nickname}] 목숨 0 → 사망`);
+      delete bgHitQueueById[bodyguard.id];
+      addLog(`🛡💨 보디가드(${bodyguard.nickname}) 능력 사용으로 공격 회피 (목숨 유지: ${bodyguard.lives})`);
+    }
+    addLog(`🛡 보디가드(${bodyguard.nickname}) → [${players[bodyguardTargetId].nickname}] 보호`);
+
+    if (bodyguardTargetId !== bodyguard.id && guardedTargetHits.length > 0) {
+      let bgDamageFromTarget = 0;
+      guardedTargetHits.forEach(hit => {
+        if (hit.kind === 'MAFIA' && healedByDoctorIds.has(hit.targetId)) {
+          addLog(`🩺🛡 [${players[hit.targetId].nickname}] 마피아 공격을 의사가 치료하여 보디가드(${bodyguard.nickname}) 목숨 차감 면제`);
+        } else {
+          bgDamageFromTarget += 1;
+        }
+      });
+
+      if (bgDamageFromTarget > 0) {
+        bodyguard.lives = Math.max(0, (bodyguard.lives ?? 2) - bgDamageFromTarget);
+        announcements.push(`🛡보디가드 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
+        addLog(`🛡 보디가드 [${bodyguard.nickname}] 보호 대상 피격으로 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
+        if (bodyguard.lives <= 0) {
+          deadIds.add(bodyguard.id);
+          addLog(`💀 보디가드 [${bodyguard.nickname}] 목숨 0 → 사망`);
+        }
       }
-    } else {
-      addLog(`🛡️ 보디가드(${bodyguard.nickname}) → [${players[bodyguardTargetId].nickname}] 보호`);
     }
   } else {
     Object.entries(bgHitQueueById).forEach(([bgId, hits]) => {
@@ -2448,8 +2321,8 @@ function resolveNightResults() {
       if (!bgPlayer || !bgPlayer.alive || !hits?.length) return;
       const dmgCount = hits.length;
       bgPlayer.lives = Math.max(0, (bgPlayer.lives ?? 2) - dmgCount);
-      announcements.push(`🛡️보디가드 목숨 ${dmgCount} 차감 (남은 목숨: ${bgPlayer.lives})`);
-      addLog(`🛡️ 보디가드 [${bgPlayer.nickname}] 피해 ${dmgCount} (남은 목숨: ${bgPlayer.lives})`);
+      announcements.push(`🛡보디가드 목숨 ${dmgCount} 차감 (남은 목숨: ${bgPlayer.lives})`);
+      addLog(`🛡 보디가드 [${bgPlayer.nickname}] 피해 ${dmgCount} (남은 목숨: ${bgPlayer.lives})`);
       if (bgPlayer.lives <= 0) {
         deadIds.add(bgPlayer.id);
         addLog(`💀 보디가드 [${bgPlayer.nickname}] 목숨 0 → 사망`);
@@ -2457,102 +2330,10 @@ function resolveNightResults() {
     });
   }
 
-
-  if (specialDecision) {
-    gameState.pendingSpecialDecision = {
-      ...specialDecision,
-      day: gameState.day,
-      announcements,
-      preDeadIds: Array.from(deadIds),
-      killerByDeadId
-    };
-    const decider = players[specialDecision.deciderId];
-    const targetP = players[specialDecision.targetId];
-    const isMafiaDeciding = specialDecision.kind === 'MAFIA_FOUND_ASSASSIN' || specialDecision.kind === 'MAFIA_FOUND_EVIL';
-    addLog(`⚡ [비공개] 특수상황 결산 보류: ${isMafiaDeciding ? `마피아(${decider?.nickname}) → [${targetP?.nickname}]` : `암살자(${decider?.nickname}) → 마피아(${targetP?.nickname})`} 선택 대기`);
-    return;
-  }
-
-
-  Object.values(players).forEach(p => { p.assassinPendingNight = false; });
-  gameState.hadDaytimeDeathForAssassin = false;
-
-
-  const promotionNotices = [];
-  const deadNames = [];
-  deadIds.forEach(id => {
-    const victim = players[id];
-    if (victim && victim.alive) {
-      victim.alive = false;
-      deadNames.push(victim.nickname);
-      const promo = handleDeathPromotions(victim, killerByDeadId[id] || null);
-      if (promo) promotionNotices.push(promo);
-    }
-  });
-
-
-  gameState.lastNightDeathsCount = deadNames.length;
-  gameState.day += 1;
-  gameState.phase = 'DAY_DISCUSS';
-  gameState.nightCycleToken = null;
-  setPhaseDeadline(TIMER_CONFIG.DAY_DISCUSS_SEC);
-  gameState.voteHistory = [];
-  gameState.voteTally = {};
-  gameState.playerReceipts = {};
-  gameState.referenceVoteSummary = '';
-  gameState.accusedId = null;
-  resetLocalSelection();
-
-
-  const deathSummary = deadNames.length > 0
-    ? `💀 간밤에 [${deadNames.join(', ')}]님이 사망했습니다.`
-    : `🌅 간밤에는 아무도 사망하지 않았습니다.`;
-
-
-  const uniqueAnnouncements = [...new Set(announcements)];
-  const fullSummary = [deathSummary, ...promotionNotices, ...uniqueAnnouncements].join('\n');
-  gameState.banner = `☀️ ${gameState.day}일차 낮 — 토론 시간입니다.\n${fullSummary}`;
-  triggerGlobalAlert(`☀️ ${gameState.day}일차 아침 전체공지`, fullSummary);
-
-
-  checkWinCondition(false);
-}
-
-
-function completeNightSettlementAfterSpecialDecision(killTarget) {
-  if (net.mode !== 'HOST' || !gameState || !gameState.pendingSpecialDecision) return;
-  const spec = gameState.pendingSpecialDecision;
-  const players = gameState.players;
-  const decider = players[spec.deciderId];
-  const targetP = players[spec.targetId];
-  const announcements = Array.isArray(spec.announcements) ? [...spec.announcements] : [];
-  const deadIds = new Set(Array.isArray(spec.preDeadIds) ? spec.preDeadIds : []);
-  const killerByDeadId = { ...(spec.killerByDeadId || {}) };
-
-
-  if (killTarget) {
-    if (targetP && targetP.alive) deadIds.add(targetP.id);
-    if (spec.kind === 'MAFIA_FOUND_ASSASSIN' || spec.kind === 'MAFIA_FOUND_EVIL') {
-      if (targetP) killerByDeadId[targetP.id] = 'MAFIA';
-      addLog(`🔪 [비공개] 마피아(${decider?.nickname})가 [${targetP?.nickname}]를 죽이기로 결정`);
-    } else {
-      if (targetP) killerByDeadId[targetP.id] = 'ASSASSIN';
-      addLog(`🥷🏻 [비공개] 암살자(${decider?.nickname})가 마피아(${targetP?.nickname})를 죽이기로 결정`);
-    }
-  } else {
-    if (spec.kind === 'MAFIA_FOUND_ASSASSIN' || spec.kind === 'MAFIA_FOUND_EVIL') {
-      addLog(`🤝 [비공개] 마피아(${decider?.nickname})가 [${targetP?.nickname}]를 살리기로 결정`);
-    } else {
-      addLog(`🤝 [비공개] 암살자(${decider?.nickname})가 마피아(${targetP?.nickname})를 살리기로 결정`);
-    }
-  }
-
-
   gameState.pendingSpecialDecision = null;
   Object.values(players).forEach(p => { p.assassinPendingNight = false; });
   gameState.hadDaytimeDeathForAssassin = false;
 
-
   const promotionNotices = [];
   const deadNames = [];
   deadIds.forEach(id => {
@@ -2565,7 +2346,6 @@ function completeNightSettlementAfterSpecialDecision(killTarget) {
     }
   });
 
-
   gameState.lastNightDeathsCount = deadNames.length;
   gameState.day += 1;
   gameState.phase = 'DAY_DISCUSS';
@@ -2573,29 +2353,71 @@ function completeNightSettlementAfterSpecialDecision(killTarget) {
   setPhaseDeadline(TIMER_CONFIG.DAY_DISCUSS_SEC);
   gameState.voteHistory = [];
   gameState.voteTally = {};
-  gameState.playerReceipts = {};
   gameState.referenceVoteSummary = '';
   gameState.accusedId = null;
   resetLocalSelection();
-
 
   const deathSummary = deadNames.length > 0
     ? `💀 간밤에 [${deadNames.join(', ')}]님이 사망했습니다.`
     : `🌅 간밤에는 아무도 사망하지 않았습니다.`;
 
-
   const uniqueAnnouncements = [...new Set(announcements)];
   const fullSummary = [deathSummary, ...promotionNotices, ...uniqueAnnouncements].join('\n');
-  gameState.banner = `☀️ ${gameState.day}일차 낮 — 토론 시간입니다.\n${fullSummary}`;
-  triggerGlobalAlert(`☀️ ${gameState.day}일차 아침 전체공지`, fullSummary);
-
+  gameState.banner = `☀ ${gameState.day}일차 낮 — 토론 시간입니다.\n${fullSummary}`;
+  triggerGlobalAlert(`☀ ${gameState.day}일차 아침 전체공지`, fullSummary);
 
   checkWinCondition(false);
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
-  renderGame();
 }
 
+function completeNightSettlementAfterSpecialDecision(killTarget) {
+  if (!gameState || !gameState.pendingSpecialDecision) return;
+  const spec = gameState.pendingSpecialDecision;
+  const players = gameState.players;
+  const decider = players[spec.deciderId];
+  const targetP = players[spec.targetId];
+  const isMafiaDeciding = spec.kind === 'MAFIA_FOUND_ASSASSIN' || spec.kind === 'MAFIA_FOUND_EVIL';
+
+  if (killTarget) {
+    if (isMafiaDeciding) {
+      addLog(`🔪 [비공개] 마피아(${decider?.nickname})가 [${targetP?.nickname}]를 죽이기로 결정`);
+    } else {
+      addLog(`🥷🏻 [비공개] 암살자(${decider?.nickname})가 마피아(${targetP?.nickname})를 죽이기로 결정`);
+    }
+  } else {
+    if (isMafiaDeciding) {
+      addLog(`🤝 [비공개] 마피아(${decider?.nickname})가 [${targetP?.nickname}]를 살리기로 결정`);
+    } else {
+      addLog(`🤝 [비공개] 암살자(${decider?.nickname})가 마피아(${targetP?.nickname})를 살리기로 결정`);
+    }
+    if (targetP) {
+      if (isMafiaDeciding && gameState.nightActionsByPlayer) {
+        Object.keys(gameState.nightActionsByPlayer).forEach(pid => {
+          const act = gameState.nightActionsByPlayer[pid];
+          if (act && act.role === 'MAFIA' && act.targetId === targetP.id) {
+            delete gameState.nightActionsByPlayer[pid];
+          }
+        });
+        if (gameState.nightActions?.MAFIA?.targetId === targetP.id) {
+          delete gameState.nightActions.MAFIA;
+        }
+      } else if (!isMafiaDeciding && gameState.nightActionsByPlayer) {
+        Object.keys(gameState.nightActionsByPlayer).forEach(pid => {
+          const act = gameState.nightActionsByPlayer[pid];
+          if (act && act.role === 'ASSASSIN' && act.targetId === targetP.id) {
+            delete gameState.nightActionsByPlayer[pid];
+          }
+        });
+        if (gameState.nightActions?.ASSASSIN?.targetId === targetP.id) {
+          delete gameState.nightActions.ASSASSIN;
+        }
+      }
+    }
+  }
+
+  gameState.pendingSpecialDecision = null;
+  syncStateToFirebase();
+  renderGame();
+}
 
 function handleDeathPromotions(deadPlayer, killerRole = null) {
   const alive = getAlivePlayers();
@@ -2610,8 +2432,6 @@ function handleDeathPromotions(deadPlayer, killerRole = null) {
         return bossPromotedNotice;
       }
     }
-
-
     const boss = alive.find(p => p.role === 'BOSS');
     if (boss && alive.length >= 5) {
       boss.role = 'MAFIA';
@@ -2621,7 +2441,6 @@ function handleDeathPromotions(deadPlayer, killerRole = null) {
     }
   }
 
-
   const evilAlive = alive.filter(p => ROLE_DEFS[p.role].team === 'EVIL');
   if (evilAlive.length === 1 && evilAlive[0].role === 'ASSASSIN') {
     evilAlive[0].role = 'MAFIA';
@@ -2630,7 +2449,6 @@ function handleDeathPromotions(deadPlayer, killerRole = null) {
   }
   return bossPromotedNotice;
 }
-
 
 /* ==================== DAY VOTE & JUDGE ==================== */
 function canJudgePreside(player) {
@@ -2644,11 +2462,9 @@ function canJudgePreside(player) {
   );
 }
 
-
 function getPublicJudge() {
   return getAlivePlayers().find(p => canJudgePreside(p)) || null;
 }
-
 
 function getTopVotedAliveIds(tally) {
   const entries = Object.entries(tally || {}).filter(([id, cnt]) => cnt > 0 && gameState.players[id]?.alive);
@@ -2658,20 +2474,16 @@ function getTopVotedAliveIds(tally) {
   return { maxVotes, topIds };
 }
 
-
 function startDayVoteOrJudge() {
-  if (net.mode !== 'HOST') return;
   checkWinCondition(true);
   if (gameState.phase === 'GAME_OVER') {
-    syncStateToFirebase(gameState);
+    syncStateToFirebase();
     renderGame();
     return;
   }
 
-
   const queue = getOrderedAlivePlayerIds();
   if (queue.length === 0) return;
-
 
   gameState.phase = 'DAY_VOTE';
   gameState.voteQueue = queue;
@@ -2680,20 +2492,17 @@ function startDayVoteOrJudge() {
   gameState.voteCurrentRemaining = firstVoter.role === 'POLITICIAN' ? 2 : 1;
   gameState.voteTally = {};
   gameState.voteHistory = [];
-  gameState.playerReceipts = {};
   gameState.referenceVoteSummary = '';
   gameState.tieCandidates = [];
   gameState.accusedId = null;
   resetLocalSelection();
 
-
   updateDayVoteBanner();
   setPhaseDeadline(TIMER_CONFIG.DAY_VOTE_TURN_SEC);
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
-
 
 function updateDayVoteBanner() {
   const voterId = gameState.voteQueue?.[gameState.voteQueueIndex];
@@ -2703,18 +2512,15 @@ function updateDayVoteBanner() {
   const totalNum = gameState.voteQueue.length;
   const remText = voter.role === 'POLITICIAN' ? ` (정치인 남은 투표: ${gameState.voteCurrentRemaining}회)` : '';
   const judgeRefNote = getPublicJudge() ? '\n※ 공개된 판사 생존 중: 투표는 참고용으로 집계되며 최다 득표자 1명의 사형 집행/무죄 선고는 판사가 결정합니다.' : '';
-  gameState.banner = `🗳️ ${gameState.day}일차 순차 투표 (${turnNum}/${totalNum}번 차례)\n현재 투표자: [${voter.nickname}]${remText}\n본인 차례일 때 닉네임을 선택하고 [투표]를 누르세요.${judgeRefNote}`;
+  gameState.banner = `🗳 ${gameState.day}일차 순차 투표 (${turnNum}/${totalNum}번 차례)\n현재 투표자: [${voter.nickname}]${remText}\n본인 차례일 때 닉네임을 선택하고 [투표]를 누르세요.${judgeRefNote}`;
 }
 
-
 function advanceVoteTurn(skipped = false) {
-  if (net.mode !== 'HOST') return;
   if (skipped) {
     const voterId = gameState.voteQueue?.[gameState.voteQueueIndex];
     const voter = gameState.players[voterId];
-    if (voter) addLog(`⏭️ [${voter.nickname}] 투표 건너뜀`);
+    if (voter) addLog(`⏭ [${voter.nickname}] 투표 건너뜀`);
   }
-
 
   gameState.voteQueueIndex += 1;
   while (
@@ -2724,41 +2530,35 @@ function advanceVoteTurn(skipped = false) {
     gameState.voteQueueIndex += 1;
   }
 
-
   if (gameState.voteQueueIndex >= gameState.voteQueue.length) {
     tallyDayVotes();
     return;
   }
-
 
   resetLocalSelection();
   const nextVoter = gameState.players[gameState.voteQueue[gameState.voteQueueIndex]];
   gameState.voteCurrentRemaining = nextVoter.role === 'POLITICIAN' ? 2 : 1;
   updateDayVoteBanner();
   setPhaseDeadline(TIMER_CONFIG.DAY_VOTE_TURN_SEC);
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
-
 
 function buildReferenceVoteSummary(tally) {
   const entries = Object.entries(tally || {})
     .filter(([id, cnt]) => cnt > 0 && gameState.players[id]?.alive)
     .sort((a, b) => b[1] - a[1]);
 
-
   if (!entries.length) {
     return '참고 투표 결과: 득표자가 없습니다.';
   }
-
 
   const lines = entries.map(([id, cnt]) => `${gameState.players[id].nickname}: ${cnt}표`);
   const topVotes = entries[0][1];
   const topNames = entries.filter(([, cnt]) => cnt === topVotes).map(([id]) => gameState.players[id].nickname);
   return `참고 투표 결과 (${lines.join(', ')}) · 최다 득표: ${topNames.join(', ')} (${topVotes}표)`;
 }
-
 
 function enterPublicJudgeVerdict(targetId, customSummary = '') {
   const publicJudge = getPublicJudge();
@@ -2768,8 +2568,6 @@ function enterPublicJudgeVerdict(targetId, customSummary = '') {
     return;
   }
 
-
-  gameState.playerReceipts = {};
   const refSummary = customSummary || buildReferenceVoteSummary(gameState.voteTally || {});
   gameState.referenceVoteSummary = refSummary;
   gameState.phase = 'JUDGE_EXECUTION';
@@ -2777,61 +2575,51 @@ function enterPublicJudgeVerdict(targetId, customSummary = '') {
   gameState.accusedId = targetId;
   resetLocalSelection();
   selectedTargetId = targetId;
-  gameState.banner = `⚖️ 공개 판사(${publicJudge.nickname}) 판결 차례!\n${refSummary}\n최다 득표자 [${targetPlayer.nickname}]에 대해 [사형 집행] 또는 [무죄 선고]를 선택하세요.`;
-  addLog(`⚖️ 공개 판사(${publicJudge.nickname})가 최다 득표자 [${targetPlayer.nickname}]에 대한 사형 집행/무죄 선고 결정 대기`);
+  gameState.banner = `⚖ 공개 판사(${publicJudge.nickname}) 판결 차례!\n${refSummary}\n최다 득표자 [${targetPlayer.nickname}]에 대해 [사형 집행] 또는 [무죄 선고]를 선택하세요.`;
+  addLog(`⚖ 공개 판사(${publicJudge.nickname})가 최다 득표자 [${targetPlayer.nickname}]에 대한 사형 집행/무죄 선고 결정 대기`);
 }
 
-
 function tallyDayVotes() {
-  if (net.mode !== 'HOST') return;
   const tally = gameState.voteTally || {};
   const publicJudge = getPublicJudge();
-
 
   if (publicJudge) {
     const { topIds } = getTopVotedAliveIds(tally);
     if (!topIds.length) {
-      gameState.playerReceipts = {};
-      gameState.banner = '🗳️ 최다 득표자가 없어 판결 없이 밤으로 넘어갑니다.';
+      gameState.banner = '🗳 최다 득표자가 없어 판결 없이 밤으로 넘어갑니다.';
       addLog(`[${gameState.day}일차 투표] 최다 득표자 없음 → 밤 이동`);
       startNightPhase();
       return;
     }
     if (topIds.length > 1) {
-      gameState.playerReceipts = {};
       gameState.phase = 'TIE_DICE';
       setPhaseDeadline(0);
       gameState.tieCandidates = topIds;
       const names = topIds.map(id => gameState.players[id].nickname).join(', ');
       gameState.banner = `🎲 최다 득표 동률 발생 (${names})! 공개 판사가 판결할 최다 득표자 1명을 주사위로 결정합니다.`;
       addLog(`[투표 동률] ${names} → 공개 판사 판결 대상 1명 주사위 추첨 대기`);
-      syncStateToFirebase(gameState);
-      ensureHostTimerBehavior();
+      syncStateToFirebase();
+      ensureLocalTimerBehavior();
       renderGame();
       return;
     }
     enterPublicJudgeVerdict(topIds[0]);
-    syncStateToFirebase(gameState);
-    ensureHostTimerBehavior();
+    syncStateToFirebase();
+    ensureLocalTimerBehavior();
     renderGame();
     return;
   }
 
-
   const { maxVotes, topIds } = getTopVotedAliveIds(tally);
 
-
   if (topIds.length === 0) {
-    gameState.playerReceipts = {};
-    gameState.banner = '🗳️ 득표자가 없어 처형 없이 밤으로 넘어갑니다.';
+    gameState.banner = '🗳 득표자가 없어 처형 없이 밤으로 넘어갑니다.';
     addLog(`[${gameState.day}일차 투표] 득표자 없음 → 밤 이동`);
     startNightPhase();
     return;
   }
 
-
   if (topIds.length > 1) {
-    gameState.playerReceipts = {};
     gameState.phase = 'TIE_DICE';
     setPhaseDeadline(0);
     gameState.tieCandidates = topIds;
@@ -2841,14 +2629,12 @@ function tallyDayVotes() {
   } else {
     enterDefenseOrJudge(topIds[0], maxVotes);
   }
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
 
-
 function rollTieBreakerDice() {
-  if (net.mode !== 'HOST') return;
   const cands = gameState.tieCandidates || [];
   if (cands.length === 0) return;
   const chosenId = cands[Math.floor(Math.random() * cands.length)];
@@ -2857,25 +2643,21 @@ function rollTieBreakerDice() {
   const chosenName = gameState.players[chosenId]?.nickname || chosenId;
   addLog(`🎲 동점자 주사위 결과: ${face} [${chosenName}] 지목`);
 
-
   if (getPublicJudge()) {
     const names = cands.map(id => gameState.players[id]?.nickname).filter(Boolean).join(', ');
     enterPublicJudgeVerdict(chosenId, `동률(${names}) 주사위 추첨 → 최다 득표 대표 [${chosenName}] 지목`);
   } else {
     enterDefenseOrJudge(chosenId, null);
   }
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
 
-
 function enterDefenseOrJudge(accusedId, votesCount) {
-  gameState.playerReceipts = {};
   gameState.accusedId = accusedId;
   gameState.defenseVotes = {};
   const accused = gameState.players[accusedId];
-
 
   if (accused && accused.role === 'JUDGE' && !accused.publicRole) {
     accused.publicRole = 'JUDGE';
@@ -2886,13 +2668,12 @@ function enterDefenseOrJudge(accusedId, votesCount) {
     gameState.accusedId = accusedId;
     resetLocalSelection();
     selectedTargetId = accusedId;
-    const judgeRevealMsg = `⚖️ [${accused.nickname}]님이 사형대에 올라 판사로 밝혀졌습니다! (생존)`;
+    const judgeRevealMsg = `⚖ [${accused.nickname}]님이 사형대에 올라 판사로 밝혀졌습니다!\n이제부터 최다득표자의 사형 집행 여부를 결정합니다.`;
     gameState.banner = `${judgeRevealMsg}\n${refSummary}\n최다 득표자 [${accused.nickname}]에 대해 [사형 집행] 또는 [무죄 선고]를 선택하세요.`;
-    triggerGlobalAlert('⚖️ 판사 정체 공개', judgeRevealMsg);
-    addLog(`⚖️ 판사 정체 공개: [${accused.nickname}] 생존 및 사형 집행/무죄 선고 결정 대기`);
+    triggerGlobalAlert('⚖ 판사 정체 공개', judgeRevealMsg);
+    addLog(`⚖ 판사 정체 공개: [${accused.nickname}] 생존 및 사형 집행/무죄 선고 결정 대기`);
     return;
   }
-
 
   gameState.phase = 'FINAL_DEFENSE';
   setPhaseDeadline(TIMER_CONFIG.FINAL_DEFENSE_SEC);
@@ -2901,42 +2682,36 @@ function enterDefenseOrJudge(accusedId, votesCount) {
   addLog(`[최후 변론] ${accused.nickname}${vText} 찬반 투표 시작`);
 }
 
-
 function finalizeExecution(execute, customTargetId = null) {
-  if (net.mode !== 'HOST') return;
-  gameState.playerReceipts = {};
   const targetId = customTargetId || gameState.accusedId;
   const accused = gameState.players[targetId];
   if (!accused || !accused.alive) {
-    triggerGlobalAlert('🕊️ 생존', '사형 집행 없이 밤으로 넘어갑니다.');
+    triggerGlobalAlert('🕊 생존', '사형 집행 없이 밤으로 넘어갑니다.');
     startNightPhase();
     return;
   }
-
 
   if (execute) {
     accused.alive = false;
     accused.assassinPendingNight = false;
     gameState.hadDaytimeDeathForAssassin = true;
     const promo = handleDeathPromotions(accused);
-    addLog(`⚰️ 사형 집행으로 [${accused.nickname}]님이 사망했습니다.`);
+    addLog(`⚰ 사형 집행으로 [${accused.nickname}]님이 사망했습니다.`);
     const execBody = promo ? `💀 [${accused.nickname}]님이 사망했습니다.\n\n${promo}` : `💀 [${accused.nickname}]님이 사망했습니다.`;
-    triggerGlobalAlert('⚰️ 사형 집행', execBody);
+    triggerGlobalAlert('⚰ 사형 집행', execBody);
   } else {
-    addLog(`🕊️ [${accused.nickname}] 무죄 선고 결정 (생존)`);
-    triggerGlobalAlert('🕊️ 무죄 선고', `[${accused.nickname}]님에게 무죄가 선고되어 생존합니다.`);
+    addLog(`🕊 [${accused.nickname}] 무죄 선고 결정 (생존)`);
+    triggerGlobalAlert('🕊 무죄 선고', `[${accused.nickname}]님에게 무죄가 선고되어 생존합니다.`);
   }
-
 
   if (!checkWinCondition(false)) {
     startNightPhase();
   } else {
-    syncStateToFirebase(gameState);
-    ensureHostTimerBehavior();
+    syncStateToFirebase();
+    ensureLocalTimerBehavior();
     renderGame();
   }
 }
-
 
 function submitJudgeDecision(decision) {
   const viewerId = getCurrentPlayerId();
@@ -2954,24 +2729,25 @@ function submitJudgeDecision(decision) {
   sendPlayerAction({ type: 'JUDGE_EXECUTE', decision, targetId: topTargetId }, viewerId);
 }
 
-
 /* ==================== HOST ACTION HANDLER ==================== */
 function handleHostAction(data) {
-  if (net.mode !== 'HOST' || !gameState) return;
+  if (net.mode !== 'HOST') return;
   const { playerId, type } = data;
   const actor = gameState.players[playerId];
   if (!actor || !actor.alive) return;
-
 
   if (type === 'NIGHT_SUBMIT' && gameState.phase === 'NIGHT') {
     if (!canActorPerformNightRole(actor)) return;
     if (hasSubmittedNightAbility(playerId)) return;
     if (!data.targetId || !gameState.players[data.targetId]?.alive) return;
-    const isAssassinActive = actor.role === 'ASSASSIN' &&
+    const apparentRole = getEffectiveApparentRole(actor);
+    const isAssassinActive = apparentRole === 'ASSASSIN' &&
       (actor.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
 
-
     if (actor.stolenByWizard) {
+      if ((apparentRole === 'WIZARD' || apparentRole === 'REPORTER') && data.targetId === playerId) return;
+      if (!isAssassinActive && apparentRole === 'BODYGUARD' && (data.targetId === playerId || isBodyguardBlockedTarget(playerId, data.targetId))) return;
+
       if (!gameState.decoyNightActions) gameState.decoyNightActions = {};
       gameState.decoyNightActions[playerId] = {
         actorId: playerId,
@@ -2979,14 +2755,13 @@ function handleHostAction(data) {
         guessRole: data.guessRole || null,
         day: gameState.day
       };
+
       recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
-      refreshDetectiveLogsForNight(gameState.day);
-      addLog(`🎭 [위장 입력] [${actor.nickname}] 대상 선택 완료 → 실제 게임 효과 미적용`);
-      syncStateToFirebase(gameState);
+      addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[apparentRole]?.name || '능력'} 제출 완료 (강탈 위장 · 정산 시 반영)`);
+      syncStateToFirebase();
       renderGame();
       return;
     }
-
 
     if (!isAssassinActive && hasSuspicionAbility(actor)) {
       if (!gameState.nightSuspicions) gameState.nightSuspicions = [];
@@ -3004,19 +2779,17 @@ function handleHostAction(data) {
         kind: 'SUSPICION'
       });
       recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
-      refreshDetectiveLogsForNight(gameState.day);
       addLog(`🌙 [${actor.nickname}] 익명 [의심] → [${gameState.players[data.targetId].nickname}] (의심받음 ${gameState.players[data.targetId].suspicionTotal}회)`);
-      syncStateToFirebase(gameState);
+      syncStateToFirebase();
       renderGame();
       return;
     }
 
-
     if ((actor.role === 'WIZARD' || actor.role === 'REPORTER') && data.targetId === playerId) return;
-    if (!isAssassinActive && actor.role === 'BODYGUARD' && isBodyguardBlockedTarget(playerId, data.targetId)) return;
-
+    if (!isAssassinActive && actor.role === 'BODYGUARD' && (data.targetId === playerId || isBodyguardBlockedTarget(playerId, data.targetId))) return;
 
     const actionRole = actor.role;
+    const targetPlayer = gameState.players[data.targetId];
     const nightAction = {
       actorId: playerId,
       role: actionRole,
@@ -3034,17 +2807,50 @@ function handleHostAction(data) {
       phase: 'NIGHT',
       day: gameState.day
     });
-    recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
+    recordRecentAbilityTarget(playerId, targetPlayer.nickname);
 
+    addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[actionRole].name} 능력 사용 → [${targetPlayer.nickname}]`);
 
-    if (actor.role === 'DETECTIVE' && !actor.stolenByWizard && !isSealedTonight(actor)) {
-      recordDetectivePrivateLog(playerId, gameState.day, data.targetId);
+    if (!gameState.pendingSpecialDecision && !isSealedTonight(actor)) {
+      if (
+        actionRole === 'MAFIA' &&
+        targetPlayer.role !== 'BOSS' &&
+        (targetPlayer.role === 'ASSASSIN' || ROLE_DEFS[targetPlayer.role]?.team === 'EVIL')
+      ) {
+        if (targetPlayer.role === 'ASSASSIN') {
+          recordPrivateIntel(playerId, targetPlayer.id, targetPlayer.role);
+        }
+        gameState.pendingSpecialDecision = {
+          kind: targetPlayer.role === 'ASSASSIN' ? 'MAFIA_FOUND_ASSASSIN' : 'MAFIA_FOUND_EVIL',
+          deciderId: playerId,
+          targetId: targetPlayer.id,
+          assassinActorId: null,
+          day: gameState.day,
+          announcements: [],
+          preDeadIds: [],
+          killerByDeadId: {}
+        };
+      } else if (
+        actionRole === 'ASSASSIN' &&
+        isAssassinActive &&
+        data.guessRole &&
+        targetPlayer.role === data.guessRole &&
+        targetPlayer.role === 'MAFIA'
+      ) {
+        gameState.pendingSpecialDecision = {
+          kind: 'ASSASSIN_FOUND_MAFIA',
+          deciderId: playerId,
+          targetId: targetPlayer.id,
+          assassinActorId: playerId,
+          day: gameState.day,
+          announcements: [],
+          preDeadIds: [],
+          killerByDeadId: {}
+        };
+      }
     }
-    refreshDetectiveLogsForNight(gameState.day);
 
-
-    addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[actionRole].name} 능력 사용 → [${gameState.players[data.targetId].nickname}]`);
-    syncStateToFirebase(gameState);
+    syncStateToFirebase();
     renderGame();
   } else if (type === 'DAY_VOTE' && gameState.phase === 'DAY_VOTE') {
     const currentVoterId = gameState.voteQueue?.[gameState.voteQueueIndex];
@@ -3053,42 +2859,31 @@ function handleHostAction(data) {
     const target = gameState.players[data.targetId];
     if (!target || !target.alive) return;
 
-
     gameState.voteTally[target.id] = (gameState.voteTally[target.id] || 0) + 1;
     gameState.voteHistory.push({ voterId: playerId, targetId: target.id });
-    if (!gameState.playerReceipts) gameState.playerReceipts = {};
-    const voteReceipt = `[${target.nickname}]에게 투표했습니다`;
-    const prevReceipt = gameState.playerReceipts[playerId];
-    gameState.playerReceipts[playerId] = (actor.role === 'POLITICIAN' && prevReceipt)
-      ? `${prevReceipt}\n${voteReceipt}`
-      : voteReceipt;
     if (!gameState.abilityHistory) gameState.abilityHistory = [];
     gameState.abilityHistory.push({ actorId: playerId, role: actor.role, targetId: target.id, phase: 'DAY_VOTE', day: gameState.day });
     gameState.voteCurrentRemaining -= 1;
-    addLog(`🗳️ [${actor.nickname}] → [${target.nickname}] 투표`);
-
+    addLog(`🗳 [${actor.nickname}] → [${target.nickname}] 투표`);
 
     if (gameState.voteCurrentRemaining <= 0) {
       advanceVoteTurn(false);
     } else {
       resetLocalSelection();
       updateDayVoteBanner();
-      syncStateToFirebase(gameState);
+      syncStateToFirebase();
       renderGame();
     }
   } else if (type === 'DEFENSE_VOTE' && gameState.phase === 'FINAL_DEFENSE') {
     if (playerId === gameState.accusedId) return;
     gameState.defenseVotes[playerId] = data.choice;
-    if (!gameState.playerReceipts) gameState.playerReceipts = {};
-    const choiceText = data.choice === 'UP' ? '살리기' : '죽이기';
-    gameState.playerReceipts[playerId] = `${choiceText}에 투표했습니다`;
     if (!gameState.abilityHistory) gameState.abilityHistory = [];
     gameState.abilityHistory.push({ actorId: playerId, role: actor.role, targetId: gameState.accusedId, phase: 'FINAL_DEFENSE', day: gameState.day, choice: data.choice });
     const votes = Object.values(gameState.defenseVotes || {});
     const upCnt = votes.filter(v => v === 'UP').length;
     const downCnt = votes.filter(v => v === 'DOWN').length;
     addLog(`🎤 [${actor.nickname}] 최후 변론 ${data.choice === 'UP' ? '👍 살리기' : '👎 죽이기'} 투표 (현재 👍 ${upCnt} / 👎 ${downCnt})`);
-    syncStateToFirebase(gameState);
+    syncStateToFirebase();
     renderGame();
   } else if (type === 'SPECIAL_DECISION' && gameState.phase === 'NIGHT' && gameState.pendingSpecialDecision) {
     const spec = gameState.pendingSpecialDecision;
@@ -3108,10 +2903,8 @@ function handleHostAction(data) {
   }
 }
 
-
-/* ==================== ROLE GUIDE & DEDUCTION NOTES ==================== */
+/* ==================== TARGET GRID CYCLE TOGGLE & NOTE BADGE TOGGLE ==================== */
 let activeGuideRoleKey = 'MAFIA';
-
 
 function openRoleGuideModal(roleKey = 'MAFIA') {
   activeGuideRoleKey = ROLE_DEFS[roleKey] ? roleKey : 'MAFIA';
@@ -3120,12 +2913,10 @@ function openRoleGuideModal(roleKey = 'MAFIA') {
   if (modal) modal.style.display = 'flex';
 }
 
-
 function closeRoleGuideModal() {
   const modal = document.getElementById('modal-role-guide');
   if (modal) modal.style.display = 'none';
 }
-
 
 function renderRoleGuideModal() {
   const rd = ROLE_DEFS[activeGuideRoleKey] || ROLE_DEFS.MAFIA;
@@ -3134,10 +2925,8 @@ function renderRoleGuideModal() {
   const body = document.getElementById('guide-role-body');
   if (!heading || !pills || !body) return;
 
-
   const teamBadge = rd.team === 'EVIL' ? '악의 팀' : '선의 팀';
   heading.innerText = `${rd.emoji} ${rd.name} · ${teamBadge}`;
-
 
   pills.innerHTML = Object.keys(ROLE_DEFS).map(key => {
     const item = ROLE_DEFS[key];
@@ -3145,11 +2934,9 @@ function renderRoleGuideModal() {
     return `<button type="button" class="guide-role-pill ${activeCls}" onclick="openRoleGuideModal('${key}')">${item.emoji} ${item.name}</button>`;
   }).join('');
 
-
   const stepsHtml = (rd.abilitySteps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
   const interHtml = (rd.interactions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
   const tipsHtml = (rd.tips || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
-
 
   body.innerHTML = `
     <div class="guide-section">
@@ -3172,29 +2959,23 @@ function renderRoleGuideModal() {
     <div class="guide-section" style="border-color: rgba(56,189,248,0.35);">
       <div class="guide-section-title" style="color:#7dd3fc;">🏆 핵심 승리·인식 규칙</div>
       <ul class="guide-list">
-        <li><strong>선의 팀 승리:</strong> 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못하면 승리합니다. (암살자가 마피아를 죽여 새로운 마피아가 된 경우 그 새로운 마피아를 죽일 때까지 계속)</li>
+        <li><strong>선의 팀 승리:</strong> 마피아가 다 죽었을 때 보스가 마피아로 승계하지 못한 경우에 승리합니다.</li>
         <li><strong>악의 팀 승리:</strong> 시민을 다 죽이고, 악의 팀 인원이 선의 팀 인원보다 많으면 승리합니다.</li>
-        <li><strong>사망자 규칙:</strong> 사망한 플레이어(암살자 포함)는 행동을 할 수 없습니다.</li>
-        <li><strong>보디가드 목숨 & 의심 초기화:</strong> 보디가드는 목숨 2개이며, [마피아 공격 → 의사 치료 → 암살자 공격] 순서로 처리됩니다(암살자 공격은 의사 치료 불가). 의심받은 횟수는 다음 날 밤이 되면 0으로 리셋됩니다.</li>
-        <li><strong>깡패 능력 봉인 & 악의 무리 인식:</strong> 깡패는 능력을 사용하면 선, 악의 무리 구분 없이 능력봉인이 되며, 악의 무리끼리 서로 알게 됩니다. 악의 팀끼리 처음부터 다 아는 것이 아닙니다.</li>
+        <li><strong>사망자 규칙:</strong> 사망한 플레이어는 행동을 할 수 없습니다.</li>
       </ul>
     </div>
   `;
 }
 
-
 function isDeductionNoteLocked(viewerId) {
-  if (!viewerId) return true;
-  if (deductionNoteLockedByViewer[viewerId] === undefined) return true;
+  if (!viewerId) return false;
   return Boolean(deductionNoteLockedByViewer[viewerId]);
 }
-
 
 function isDeductionNoteDeleteMode(viewerId) {
   if (!viewerId) return false;
   return Boolean(deductionNoteDeleteModeByViewer[viewerId]);
 }
-
 
 function toggleDeductionNoteLock() {
   const viewerId = getCurrentPlayerId();
@@ -3203,7 +2984,6 @@ function toggleDeductionNoteLock() {
   renderPlayerScreen(viewerId);
 }
 
-
 function toggleDeductionNoteDeleteMode() {
   const viewerId = getCurrentPlayerId();
   if (!viewerId) return;
@@ -3211,13 +2991,11 @@ function toggleDeductionNoteDeleteMode() {
   renderPlayerScreen(viewerId);
 }
 
-
 function getNextCycleRoleKey(currentKey) {
   const idx = TARGET_NOTE_CYCLE_ORDER.indexOf(currentKey || null);
   const nextIdx = (idx + 1) % TARGET_NOTE_CYCLE_ORDER.length;
   return TARGET_NOTE_CYCLE_ORDER[nextIdx];
 }
-
 
 function cycleDeductionNoteForTarget(viewerId, targetId) {
   if (!viewerId || !targetId || targetId === 'NONE') return null;
@@ -3232,7 +3010,6 @@ function cycleDeductionNoteForTarget(viewerId, targetId) {
   return nextRole;
 }
 
-
 function clearDeductionNoteForTarget(viewerId, targetId) {
   if (!viewerId || !targetId) return false;
   if (deductionNotesByViewer[viewerId]?.[targetId]) {
@@ -3241,7 +3018,6 @@ function clearDeductionNoteForTarget(viewerId, targetId) {
   }
   return false;
 }
-
 
 function canViewerUseActiveTargetAction(viewerId) {
   if (!gameState || !viewerId) return false;
@@ -3262,7 +3038,6 @@ function canViewerUseActiveTargetAction(viewerId) {
   return false;
 }
 
-
 function getSelectableCandidates(viewerId = getCurrentPlayerId()) {
   if (!gameState || !viewerId) return [];
   const alive = getAlivePlayers();
@@ -3270,25 +3045,23 @@ function getSelectableCandidates(viewerId = getCurrentPlayerId()) {
   if (!me) return [];
   const ph = gameState.phase;
 
-
   if (ph === 'NIGHT') {
     if (!me.alive || hasSubmittedNightAbility(viewerId) || !canActorPerformNightRole(me)) {
       return alive;
     }
-    const isAssassinActive = me.role === 'ASSASSIN' &&
+    const apparentRole = getEffectiveApparentRole(me);
+    const isAssassinActive = apparentRole === 'ASSASSIN' &&
       (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
     if (isAssassinActive) return alive;
     if (!me.stolenByWizard && hasSuspicionAbility(me)) return alive;
-    if (me.role === 'WIZARD' || me.role === 'REPORTER') return alive.filter(p => p.id !== me.id);
-    if (!me.stolenByWizard && me.role === 'BODYGUARD') return alive.filter(p => !isBodyguardBlockedTarget(me.id, p.id));
+    if (apparentRole === 'WIZARD' || apparentRole === 'REPORTER') return alive.filter(p => p.id !== me.id);
+    if (apparentRole === 'BODYGUARD') return alive.filter(p => p.id !== me.id && !isBodyguardBlockedTarget(me.id, p.id));
     return alive;
   }
-
 
   if (ph === 'DAY_VOTE') {
     return alive;
   }
-
 
   if (ph === 'JUDGE_EXECUTION' && canJudgePreside(me)) {
     const topId = gameState.accusedId;
@@ -3298,15 +3071,12 @@ function getSelectableCandidates(viewerId = getCurrentPlayerId()) {
     return [];
   }
 
-
   return alive;
 }
-
 
 function selectPlayerTarget(targetId) {
   const viewerId = getCurrentPlayerId();
   if (!viewerId) return;
-
 
   if (isDeductionNoteDeleteMode(viewerId) && targetId && targetId !== 'NONE') {
     const removed = clearDeductionNoteForTarget(viewerId, targetId);
@@ -3321,36 +3091,21 @@ function selectPlayerTarget(targetId) {
     return;
   }
 
-
   if (gameState?.phase === 'JUDGE_EXECUTION' && gameState.players[viewerId]?.alive) {
     selectedTargetId = gameState.accusedId || targetId;
     document.querySelectorAll('.player-target-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.targetId === selectedTargetId));
     return;
   }
 
-
-  if (!isDeductionNoteLocked(viewerId) && targetId && targetId !== 'NONE') {
-    const nextRoleKey = cycleDeductionNoteForTarget(viewerId, targetId);
-    const tName = gameState?.players?.[targetId]?.nickname || '';
-    if (nextRoleKey && ROLE_DEFS[nextRoleKey]) {
-      const rDef = ROLE_DEFS[nextRoleKey];
-      showBriefNoticeAck(`[${tName}] → ${rDef.emoji} ${rDef.name}`);
-    }
-    renderPlayerScreen(viewerId);
-    return;
-  }
-
-
   const canActiveAction = canViewerUseActiveTargetAction(viewerId);
   const alreadyUsedAbilityThisAction =
     (gameState?.phase === 'NIGHT' && hasSubmittedNightAbility(viewerId)) ||
     Boolean(selectedTargetId && selectedTargetId === targetId && canActiveAction);
 
-
   if (!canActiveAction || alreadyUsedAbilityThisAction) {
     if (targetId && targetId !== 'NONE') {
       if (isDeductionNoteLocked(viewerId)) {
-        showBriefNoticeAck('⚪ 추리 잠금 상태입니다. [추리시작] 버튼을 눌러 추리 노트를 활성화하세요.');
+        showBriefNoticeAck('⚪ 비활성 상태입니다. [비활성] 버튼을 눌러 활성으로 전환하세요.');
       } else {
         const nextRoleKey = cycleDeductionNoteForTarget(viewerId, targetId);
         const tName = gameState?.players?.[targetId]?.nickname || '';
@@ -3367,11 +3122,9 @@ function selectPlayerTarget(targetId) {
     return;
   }
 
-
   selectedTargetId = targetId;
   document.querySelectorAll('.player-target-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.targetId === targetId));
 }
-
 
 function submitDefenseChoice(choice) {
   const viewerId = getCurrentPlayerId();
@@ -3387,8 +3140,8 @@ function submitDefenseChoice(choice) {
   if (gameState.phase !== 'FINAL_DEFENSE') return;
   if (viewerId === gameState.accusedId) return;
   sendPlayerAction({ type: 'DEFENSE_VOTE', choice }, viewerId);
+  showBriefNoticeAck(choice === 'UP' ? '👍 살리기에 투표했습니다.' : '👎 죽이기에 투표했습니다.');
 }
-
 
 function renderPlayerTargetGrid() {
   const viewerId = getCurrentPlayerId();
@@ -3401,10 +3154,7 @@ function renderPlayerTargetGrid() {
   const ph = gameState.phase;
   const isDead = !me?.alive;
   const myNotes = deductionNotesByViewer[viewerId] || {};
-  const isNightSubmitted = ph === 'NIGHT' && (hasSubmittedNightAbility(viewerId) || Boolean(submittedThisNightByViewer[viewerId]));
-  const isAssassinActive = me && !isDead && me.role === 'ASSASSIN' &&
-    (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
-
+  const isNightSubmitted = ph === 'NIGHT' && hasSubmittedNightAbility(viewerId);
 
   const isMySpecialDecision = Boolean(
     !isDead &&
@@ -3413,7 +3163,6 @@ function renderPlayerTargetGrid() {
     gameState.pendingSpecialDecision.deciderId === viewerId
   );
   defense.style.display = (ph === 'FINAL_DEFENSE' && !isDead && viewerId !== gameState.accusedId) || isMySpecialDecision ? 'flex' : 'none';
-
 
   const isPublicJudgeDeciding = Boolean(
     !isDead &&
@@ -3424,12 +3173,8 @@ function renderPlayerTargetGrid() {
   if (judgeVerdict) {
     judgeVerdict.style.display = isPublicJudgeDeciding ? 'flex' : 'none';
   }
-
-
   const noteToolbar = document.getElementById('target-note-toolbar');
   const checkRoleBtn = document.getElementById('btn-check-role');
-
-
   if (isPublicJudgeDeciding) {
     grid.style.display = 'none';
     useBtn.style.display = 'none';
@@ -3438,23 +3183,15 @@ function renderPlayerTargetGrid() {
     selectedTargetId = gameState.accusedId;
     return;
   }
-
-
   if (noteToolbar) noteToolbar.style.display = 'flex';
   if (checkRoleBtn) checkRoleBtn.style.display = 'block';
   grid.style.display = 'grid';
-
 
   const isDayVotePhase = ph === 'DAY_VOTE';
   const showActionBtn = ph === 'DAY_VOTE' || ph === 'NIGHT';
   useBtn.style.display = showActionBtn ? 'block' : 'none';
 
-
-  const isSuspectorNight = ph === 'NIGHT' && me && !isDead && !me.stolenByWizard && !isAssassinActive && hasSuspicionAbility(me);
-  useBtn.innerText = isDayVotePhase
-    ? '🗳️ 투표'
-    : (isSuspectorNight ? '🕵️ 의심' : '⚡ 능력');
-
+  useBtn.innerText = isDayVotePhase ? '🗳 투표' : '⚡ 능력';
 
   const isMyVoteTurn = gameState.voteQueue?.[gameState.voteQueueIndex] === viewerId && gameState.voteCurrentRemaining > 0;
   const canUse =
@@ -3462,9 +3199,7 @@ function renderPlayerTargetGrid() {
     ((ph === 'NIGHT' && !isNightSubmitted && me && canActorPerformNightRole(me)) ||
     (ph === 'DAY_VOTE' && isMyVoteTurn));
 
-
   useBtn.disabled = !canUse;
-
 
   const candidates = getSelectableCandidates(viewerId);
   if (!candidates.length) {
@@ -3478,10 +3213,6 @@ function renderPlayerTargetGrid() {
     selectedTargetId = null;
   }
 
-
-  const allowYellowHighlight = isDeductionNoteLocked(viewerId) && !isDeductionNoteDeleteMode(viewerId);
-
-
   grid.innerHTML = candidates.map(p => {
     const rawNote = myNotes[p.id];
     const notedKey = typeof rawNote === 'string' ? rawNote : rawNote?.roleKey;
@@ -3489,9 +3220,8 @@ function renderPlayerTargetGrid() {
     const badgeHtml = notedDef
       ? `<span class="target-note-badge">${notedDef.emoji} ${notedDef.name}</span>`
       : '';
-    const isSelectedClass = allowYellowHighlight && selectedTargetId === p.id ? 'selected' : '';
     return `
-      <button class="player-target-btn ${isSelectedClass}" data-target-id="${p.id}" onclick="selectPlayerTarget('${p.id}')" ${p.id !== 'NONE' && !p.alive ? 'disabled' : ''}>
+      <button class="player-target-btn ${selectedTargetId === p.id ? 'selected' : ''}" data-target-id="${p.id}" onclick="selectPlayerTarget('${p.id}')" ${p.id !== 'NONE' && !p.alive ? 'disabled' : ''}>
         <span>${escapeHtml(p.nickname)}</span>
         ${badgeHtml}
       </button>
@@ -3499,22 +3229,20 @@ function renderPlayerTargetGrid() {
   }).join('');
 }
 
-
 function renderTargetNoteToolbar(viewerId) {
   const lockBtn = document.getElementById('btn-toggle-note-lock');
   const delBtn = document.getElementById('btn-toggle-note-delete');
   const isLocked = isDeductionNoteLocked(viewerId);
   const isDeleteMode = isDeductionNoteDeleteMode(viewerId);
   if (lockBtn) {
-    lockBtn.innerText = '추리시작';
-    lockBtn.className = !isLocked ? 'note-tool-btn btn-green' : 'note-tool-btn btn-ghost';
+    lockBtn.innerText = isLocked ? '추리 중단' : '추리 시작';
+    lockBtn.className = isLocked ? 'note-tool-btn btn-ghost' : 'note-tool-btn btn-green';
   }
   if (delBtn) {
-    delBtn.innerText = '메모삭제';
+    delBtn.innerText = isDeleteMode ? '메모 삭제' : '메모 허용';
     delBtn.className = isDeleteMode ? 'note-tool-btn btn-red' : 'note-tool-btn btn-ghost';
   }
 }
-
 
 function onClickCycleGuessRole() {
   guessRoleIndex = (guessRoleIndex + 1) % GUESSABLE_ROLES.length;
@@ -3522,7 +3250,6 @@ function onClickCycleGuessRole() {
   const rd = ROLE_DEFS[rKey];
   document.getElementById('rolling-guess-name').innerText = `${rd.emoji} ${rd.name}`;
 }
-
 
 function onClickUseAbility() {
   const viewerId = getCurrentPlayerId();
@@ -3536,54 +3263,25 @@ function onClickUseAbility() {
   const ph = gameState.phase;
 
   if (ph === 'NIGHT') {
-    if (hasSubmittedNightAbility(viewerId) || submittedThisNightByViewer[viewerId]) {
-      renderPlayerScreen(viewerId);
-      return;
-    }
+    if (hasSubmittedNightAbility(viewerId)) return;
     if (!selectedTargetId) {
       showBriefNoticeAck('대상을 먼저 선택하세요.');
       return;
     }
-    if (!canActorPerformNightRole(me)) {
-      showBriefNoticeAck('현재 밤에는 능력을 사용할 수 없는 상태입니다.');
-      renderPlayerScreen(viewerId);
-      return;
+    if (!submittedThisNightByViewer[viewerId] && canActorPerformNightRole(me)) {
+      submittedThisNightByViewer[viewerId] = true;
+      const guessRole = GUESSABLE_ROLES[guessRoleIndex] || 'CITIZEN';
+      sendPlayerAction({
+        type: 'NIGHT_SUBMIT',
+        targetId: selectedTargetId,
+        guessRole
+      }, viewerId);
     }
-
-    submittedThisNightByViewer[viewerId] = true;
-    const guessRole = GUESSABLE_ROLES[guessRoleIndex] || 'CITIZEN';
-    const payload = {
-      type: 'NIGHT_SUBMIT',
-      targetId: selectedTargetId,
-      guessRole
-    };
-
-    if (net.mode === 'HOST') {
-      handleHostAction({ playerId: viewerId, ...payload });
-    } else if (fbDb && net.roomId) {
-      fbDb.ref(`rooms/${net.roomId}/actions`).push({
-        playerId: viewerId,
-        ts: firebase.database.ServerValue.TIMESTAMP,
-        ...payload
-      }).catch(err => {
-        submittedThisNightByViewer[viewerId] = false;
-        showBriefNoticeAck(`전송 실패: ${err.message || err}`);
-        renderPlayerScreen(viewerId);
-      });
-    } else {
-      submittedThisNightByViewer[viewerId] = false;
-      showBriefNoticeAck('방 연결 정보가 없습니다.');
-      renderPlayerScreen(viewerId);
-      return;
-    }
-
-    renderPlayerScreen(viewerId);
-    showBriefNoticeAck('능력 사용 완료!\n추리 시작을 하면 직업 표시가 됩니다.');
+    showBriefNoticeAck('능력 사용 완료! 대상을 누르면 추리 노트 역할 순환이 됩니다.');
   } else if (ph === 'DAY_VOTE') {
-    // 기존 투표 로직 유지
     const currentVoterId = gameState.voteQueue?.[gameState.voteQueueIndex];
     if (viewerId !== currentVoterId) {
-      showBriefNoticeAck('본인 투표 차례일 때 투표할 수 있습니다.');
+      showBriefNoticeAck('사회자가 투표 시작 후 본인 차례일 때 투표할 수 있습니다.');
       return;
     }
     if (!selectedTargetId) {
@@ -3597,6 +3295,7 @@ function onClickUseAbility() {
       return;
     }
     sendPlayerAction({ type: 'DAY_VOTE', targetId: voteTargetId }, viewerId);
+    showBriefNoticeAck(`🗳 [${targetName}]에게 투표했습니다!`);
   } else if (ph === 'JUDGE_EXECUTION' && canJudgePreside(me)) {
     const topTargetId = gameState.accusedId;
     if (!topTargetId || !gameState.players[topTargetId]?.alive) {
@@ -3604,18 +3303,16 @@ function onClickUseAbility() {
       return;
     }
     sendPlayerAction({ type: 'JUDGE_EXECUTE', decision: 'EXECUTE', targetId: topTargetId }, viewerId);
-    showBriefNoticeAck(`⚖️ 최다 득표자 [${gameState.players[topTargetId].nickname}] 사형판결을 결정했습니다.`);
+    showBriefNoticeAck(`⚖ 최다 득표자 [${gameState.players[topTargetId].nickname}] 사형판결을 결정했습니다.`);
   } else {
     showBriefNoticeAck('현재는 대기 시간입니다.');
   }
 }
 
-
 function showBriefNoticeAck(msg) {
   const el = document.getElementById('player-notice-text');
   if (el) el.innerText = msg;
 }
-
 
 function onClickSecretRoleCheck() {
   const viewerId = getCurrentPlayerId();
@@ -3623,24 +3320,28 @@ function onClickSecretRoleCheck() {
   const me = gameState.players[viewerId];
   if (!me) return;
 
-
-  const shownRoleKey = gameState.phase === 'GAME_OVER' ? (me.initialRole || me.displayRole || me.role) : (me.displayRole || me.role);
+  const shownRoleKey = gameState.phase === 'GAME_OVER'
+    ? (me.initialRole || me.displayRole || me.role)
+    : (me.displayRole || me.role);
   const rd = ROLE_DEFS[shownRoleKey];
   let countText = '';
+
   if (!me.alive) {
     countText = ' · 상태: 사망(행동 불가)';
   } else if (shownRoleKey === 'BODYGUARD') {
     countText = ` · 남은 목숨: ${Math.max(0, Number(me.lives ?? 2))}개`;
   } else if (shownRoleKey === 'WIZARD' || shownRoleKey === 'REPORTER') {
-    countText = me.usedAbility ? ' · 남은 횟수: 0/1회' : ' · 남은 횟수: 1/1회';
+    countText = me.usedAbility ? ' · 남은 횟수: 0/1회 (1회 소모)' : ' · 남은 횟수: 1/1회 (0회 소모)';
   } else if (shownRoleKey === 'CITIZEN' || shownRoleKey === 'GANGSTER') {
-    countText = (!me.stolenByWizard && hasSuspicionAbility(me)) ? ' · 밤 능력: 익명 [의심] 1회' : ' · 밤 능력: 매 밤 1회';
+    countText = ' · 밤 능력: 익명 [의심] 1회';
   } else if (shownRoleKey === 'THUG') {
-    const remThug = Math.max(0, 2 - (me.thugAbilityCount || 0));
-    countText = ` · 남은 횟수: ${remThug}/2회 · 대상 능력 봉인`;
+    const usedThug = me.thugAbilityCount || 0;
+    const remThug = Math.max(0, 2 - usedThug);
+    countText = ` · 남은 횟수: ${remThug}/2회 (${usedThug}회 소모) · 대상 능력 봉인`;
   } else if (shownRoleKey === 'DETECTIVE') {
-    const remDet = Math.max(0, 2 - (me.detectiveAbilityCount || 0));
-    countText = ` · 남은 횟수: ${remDet}/2회 · 본인만 탐정 인지(타인/기자엔 시민) · 타겟의 능력 사용 대상 [닉네임1 -> 닉네임2] 탐정 혼자 인지`;
+    const usedDet = me.detectiveAbilityCount || 0;
+    const remDet = Math.max(0, 2 - usedDet);
+    countText = ` · 남은 횟수: ${remDet}/2회 (${usedDet}회 소모)`;
   } else if (shownRoleKey === 'ASSASSIN') {
     countText = (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin)
       ? ' · 오늘 밤 능력 활성화됨'
@@ -3652,13 +3353,12 @@ function onClickSecretRoleCheck() {
   } else if (shownRoleKey === 'JUDGE') {
     countText = ' · 횟수: 공개 후 참고투표 + 최다 득표자 1명 사형판결/사형없음 결정';
   }
-  const info = `${rd.emoji} ${rd.name} · ${rd.desc}${countText}`;
 
+  const lines = [`${rd.emoji} ${rd.name} · ${rd.desc}${countText}`];
 
   const toast = document.getElementById('secret-role-toast');
-  toast.innerText = info;
+  toast.innerText = lines.join('\n');
   toast.classList.add('visible');
-
 
   if (secretToastTimer) clearTimeout(secretToastTimer);
   secretToastTimer = setTimeout(() => {
@@ -3667,15 +3367,9 @@ function onClickSecretRoleCheck() {
   }, TIMER_CONFIG.SECRET_ROLE_TOAST_MS);
 }
 
-
 /* ==================== RENDERING ==================== */
 function renderGame() {
   if (!gameState) return;
-  const isHost = net.mode === 'HOST';
-  document.getElementById('host-pane').style.display = isHost ? 'block' : 'none';
-  document.getElementById('player-pane').style.display = !isHost ? 'block' : 'none';
-
-
   const isDay = gameState.phase !== 'NIGHT';
   document.body.classList.toggle('day-mode', isDay);
   const noticeBoard = document.getElementById('player-notice-board');
@@ -3684,8 +3378,7 @@ function renderGame() {
     noticeBoard.classList.toggle('night', !isDay);
   }
   const phaseIcon = document.getElementById('player-phase-icon');
-  if (phaseIcon) phaseIcon.innerText = isDay ? '☀️' : '🌙';
-
+  if (phaseIcon) phaseIcon.innerText = isDay ? '☀' : '🌙';
 
   const phaseLabels = {
     DAY_INTRO: `${gameState.day}일차 낮 · 자기소개`,
@@ -3700,40 +3393,33 @@ function renderGame() {
   document.getElementById('hud-phase').innerText = phaseLabels[gameState.phase] || gameState.phase;
   updateTimerDisplay();
 
-
   if (gameState.alertSeq && gameState.alertSeq > lastAlertSeq && gameState.alertBody) {
     lastAlertSeq = gameState.alertSeq;
     document.getElementById('modal-alert-title').innerText = gameState.alertTitle || '📢 전체공지';
     document.getElementById('modal-alert-body').innerText = gameState.alertBody || '';
-    document.getElementById('modal-phase-icon').innerText = isDay ? '☀️' : '🌙';
+    document.getElementById('modal-phase-icon').innerText = isDay ? '☀' : '🌙';
     const modal = document.querySelector('#modal-alert .modal');
     modal.classList.toggle('day', isDay);
     modal.classList.toggle('night', !isDay);
     document.getElementById('modal-alert').style.display = 'flex';
   }
 
-
-  if (isHost) {
-    document.getElementById('hud-identity').innerText = `👑 사회자 · 방 코드: ${net.roomId || '-'}`;
+  const viewerId = getCurrentPlayerId();
+  const me = gameState.players?.[viewerId];
+  if (net.mode === 'HOST') {
+    document.getElementById('hud-identity').innerText = `👑 사회자 진행 화면 (방: ${net.roomId || '-'})`;
     renderHostScreen();
   } else {
-    const viewerId = getCurrentPlayerId();
-    const me = gameState.players?.[viewerId];
-    const rKey = me?.displayRole || me?.role;
-    const rd = ROLE_DEFS[rKey];
-    document.getElementById('hud-identity').innerText = `🎭 참가자: ${me?.nickname || net.nickname || '-'} · 방: ${net.roomId || '-'}`;
+    document.getElementById('hud-identity').innerText = `🎭 참가자: ${me?.nickname || net.nickname || '-'} (방: ${net.roomId || '-'})`;
     renderPlayerScreen(viewerId);
   }
 }
-
 
 function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
   if (!viewerId || !gameState?.players?.[viewerId]) return;
   const me = gameState.players[viewerId];
   const spec = gameState.pendingSpecialDecision;
   const isMySpecialDecider = Boolean(me?.alive && gameState.phase === 'NIGHT' && spec && spec.deciderId === viewerId);
-  const receiptText = gameState.playerReceipts?.[viewerId];
-
 
   if (isMySpecialDecider) {
     const targetP = gameState.players[spec.targetId];
@@ -3741,22 +3427,19 @@ function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
     document.getElementById('player-notice-text').innerText = isMafiaDeciding
       ? `⚡ [비공개 결정] 악의 무리 [${targetP?.nickname}]님을 지목했습니다.\n살릴지 죽일지 선택하세요.`
       : `⚡ [비공개 결정] 마피아 [${targetP?.nickname}]님을 적중했습니다.\n살릴지 죽일지 선택하세요.`;
-  } else if (receiptText) {
-    document.getElementById('player-notice-text').innerText = receiptText;
   } else {
     document.getElementById('player-notice-text').innerText = gameState.banner || '';
   }
 
-
   const intelBar = document.getElementById('private-intel-bar');
   const intelItems = [];
-
+  const apparentRole = getEffectiveApparentRole(me);
 
   const rawDetLogs = gameState.detectivePrivateLogs?.[viewerId] || [];
   const detLogs = Array.isArray(rawDetLogs) ? rawDetLogs.slice(-2) : [];
-  if (me && me.alive && me.role === 'DETECTIVE' && !me.stolenByWizard && detLogs.length > 0) {
+  if (me && me.alive && apparentRole === 'DETECTIVE' && detLogs.length > 0) {
     detLogs.forEach(entry => {
-      const label = entry.chainText || (entry.targetId ? findTargetAbilityChainText(entry.targetId, entry.day || gameState.day) : '');
+      const label = entry.chainText || (entry.targetId ? findTargetAbilityChainText(entry.targetId, entry.day || gameState.day, viewerId) : '');
       if (!label) return;
       intelItems.push(`
         <div class="intel-chip" style="border-color: rgba(56, 189, 248, 0.55);">
@@ -3766,7 +3449,6 @@ function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
       `);
     });
   }
-
 
   const combinedIntel = gameState.privateIntel?.[viewerId] || {};
   Object.entries(combinedIntel).forEach(([tid, rKey]) => {
@@ -3781,7 +3463,6 @@ function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
     `);
   });
 
-
   if (intelItems.length > 0) {
     intelBar.style.display = 'flex';
     intelBar.innerHTML = intelItems.join('');
@@ -3790,10 +3471,8 @@ function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
     intelBar.innerHTML = '';
   }
 
-
   renderPlayerTargetGrid();
   renderTargetNoteToolbar(viewerId);
-
 
   const deadLog = document.getElementById('dead-spectator-log');
   const deadLogContent = document.getElementById('dead-spectator-log-content');
@@ -3802,47 +3481,28 @@ function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
     deadLogContent.innerHTML = (gameState.logs || []).map(line => `<div>• ${escapeHtml(line)}</div>`).join('');
   }
 
-
-  const shownRole = me?.initialRole || me?.displayRole || me?.role;
-  const isAssassinActive = me && me.alive && me.role === 'ASSASSIN' &&
+  const isAssassinActive = me && me.alive && apparentRole === 'ASSASSIN' &&
     (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
   const showAssassinGuess = (
     gameState.phase === 'NIGHT' &&
     isAssassinActive &&
-    shownRole === 'ASSASSIN' &&
     !hasSubmittedNightAbility(viewerId)
   );
-
 
   document.getElementById('btn-guess-role').style.display = showAssassinGuess ? 'block' : 'none';
   document.getElementById('rolling-guess-box').style.display = showAssassinGuess ? 'flex' : 'none';
 }
 
-
 function renderHostScreen() {
-  if (net.mode !== 'HOST') return;
-  const spec = gameState.pendingSpecialDecision;
-  if (gameState.phase === 'NIGHT' && spec) {
-    const decider = gameState.players[spec.deciderId];
-    const targetP = gameState.players[spec.targetId];
-    const isMafiaDeciding = spec.kind === 'MAFIA_FOUND_ASSASSIN' || spec.kind === 'MAFIA_FOUND_EVIL';
-    document.getElementById('host-banner').innerText = isMafiaDeciding
-      ? `⚡ [사회자 비공개 특수상황] 마피아(${decider?.nickname})가 악의 무리 [${targetP?.nickname}]를 지목했습니다!\n[${decider?.nickname}]님이 살릴지 죽일지 결정하세요. (전체 공지 없음)`
-      : `⚡ [사회자 비공개 특수상황] 암살자(${decider?.nickname})가 마피아(${targetP?.nickname})를 적중했습니다!\n[${decider?.nickname}]님이 살릴지 죽일지 결정하세요. (전체 공지 없음)`;
-  } else {
-    document.getElementById('host-banner').innerText = gameState.banner || '';
-  }
+  document.getElementById('host-banner').innerText = gameState.banner || '';
   syncOrderLockUi();
-
 
   const board = document.getElementById('host-players-board');
   const orderIds = gameState.playerOrder || Object.keys(gameState.players);
   board.innerHTML = '';
 
-
   let activeNightActorsCount = 0;
   let submittedNightActorsCount = 0;
-
 
   orderIds.forEach((id, idx) => {
     const p = gameState.players[id];
@@ -3852,20 +3512,19 @@ function renderHostScreen() {
     const tags = [];
     if (!p.alive) tags.push('<span class="tag evil">💀 사망</span>');
     if (p.alive && (p.role === 'BODYGUARD' || p.initialRole === 'BODYGUARD')) {
-      tags.push(`<span class="tag good">🛡️ 목숨 ${Math.max(0, Number(p.lives ?? 2))}개</span>`);
+      tags.push(`<span class="tag good">🛡 목숨 ${Math.max(0, Number(p.lives ?? 2))}개</span>`);
     }
     if (p.alive && isSealedTonight(p)) tags.push('<span class="tag evil">🥊 능력봉인</span>');
-    tags.push(`<span class="tag suspicion">🕵️ 의심받음 ${p.suspicionTotal || 0}회</span>`);
+    tags.push(`<span class="tag suspicion">🕵 의심받음 ${p.suspicionTotal || 0}회</span>`);
     if (p.alive && p.stolenByWizard) tags.push('<span class="tag public">🎭 강탈위장(효과X)</span>');
     if (p.alive && p.wizardStolenActiveNight) tags.push('<span class="tag public">⏳ 다음밤 활성</span>');
-    if (p.alive && p.role === 'ASSASSIN' && (p.assassinPendingNight || gameState.hadDaytimeDeathForAssassin)) {
+    if (p.alive && getEffectiveApparentRole(p) === 'ASSASSIN' && (p.assassinPendingNight || gameState.hadDaytimeDeathForAssassin)) {
       tags.push('<span class="tag evil">🥷🏻 밤 능력 활성</span>');
     }
     if (gameState.accusedId === p.id) tags.push('<span class="tag public">🎯 판결 대상(1명)</span>');
-    if (p.publicRole === 'POLITICIAN') tags.push('<span class="tag public">🏛️ 정치인(공개)</span>');
-    if (p.publicRole === 'JUDGE') tags.push('<span class="tag public">⚖️ 판사(공개·최다득표 1명 판결)</span>');
+    if (p.publicRole === 'POLITICIAN') tags.push('<span class="tag public">🏛 정치인(공개)</span>');
+    if (p.publicRole === 'JUDGE') tags.push('<span class="tag public">⚖ 판사(공개·최다득표 1명 판결)</span>');
     tags.push(`<span class="tag ${rd.team === 'EVIL' ? 'evil' : 'good'}">${rd.emoji} ${rd.name}</span>`);
-
 
     if (gameState.phase === 'NIGHT' && p.alive && canActorPerformNightRole(p)) {
       activeNightActorsCount++;
@@ -3877,12 +3536,11 @@ function renderHostScreen() {
       }
     }
 
-
     const recentTargets = Array.isArray(p.recentAbilityTargets) ? p.recentAbilityTargets.slice(-2) : [];
     const hasNightAbility = [
       'MAFIA', 'ASSASSIN', 'GANGSTER', 'THUG', 'CITIZEN',
       'DETECTIVE', 'DOCTOR', 'BODYGUARD', 'REPORTER', 'WIZARD'
-    ].includes(p.role);
+    ].includes(getEffectiveApparentRole(p));
     if (recentTargets.length > 0) {
       recentTargets.forEach(tNick => {
         tags.push(`<span class="tag good">[${escapeHtml(tNick)}에게]</span>`);
@@ -3891,14 +3549,12 @@ function renderHostScreen() {
       tags.push('<span class="tag">[미사용]</span>');
     }
 
-
     if (gameState.phase === 'DAY_VOTE') {
       const cnt = gameState.voteTally?.[p.id] || 0;
       if (cnt > 0) tags.push(`<span class="tag">득표 ${cnt}</span>`);
       const curVoterId = gameState.voteQueue?.[gameState.voteQueueIndex];
-      if (curVoterId === p.id) tags.push('<span class="tag public">🗳️ 투표 차례</span>');
+      if (curVoterId === p.id) tags.push('<span class="tag public">🗳 투표 차례</span>');
     }
-
 
     const card = document.createElement('div');
     card.className = `player-card ${!p.alive ? 'dead' : ''} ${hostOrderLocked ? 'order-locked' : ''}`;
@@ -3913,44 +3569,26 @@ function renderHostScreen() {
     board.appendChild(card);
   });
 
-
   const box = document.getElementById('host-control-panel');
   const ph = gameState.phase;
-
 
   if (ph === 'DAY_INTRO') {
     box.innerHTML = `
       <div style="font-size:13px; font-weight:800; margin-bottom:10px;">사회자 진행 — 첫째 날 자기소개</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-amber" style="flex:1;" onclick="startDayVoteOrJudge()">🗳️ 투표시작</button>
+        <button class="btn-amber" style="flex:1;" onclick="startDayVoteOrJudge()">🗳 투표시작</button>
         <button class="btn-purple" style="flex:1;" onclick="startNightPhase()">🌙 넘어가기</button>
       </div>`;
   } else if (ph === 'NIGHT') {
-    if (gameState.pendingSpecialDecision) {
-      const s = gameState.pendingSpecialDecision;
-      const decider = gameState.players[s.deciderId];
-      const targetP = gameState.players[s.targetId];
-      const label = (s.kind === 'MAFIA_FOUND_ASSASSIN' || s.kind === 'MAFIA_FOUND_EVIL')
-        ? `마피아(${escapeHtml(decider?.nickname || '-')})가 [${escapeHtml(targetP?.nickname || '-')}]를 지목함`
-        : `암살자(${escapeHtml(decider?.nickname || '-')})가 마피아(${escapeHtml(targetP?.nickname || '-')})를 적중함`;
-      box.innerHTML = `
-        <div style="font-size:13px; font-weight:800; margin-bottom:6px; color:#fde68a;">⚡ [사회자 비공개] 특수상황 결정 대기 — ${label}</div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">전체 공지 없이 진행됩니다. 해당 플레이어가 결정 중이며 사회자 직접 결정도 가능합니다.</div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-red" style="flex:1;" onclick="completeNightSettlementAfterSpecialDecision(true)">👎 죽이기</button>
-          <button class="btn-green" style="flex:1;" onclick="completeNightSettlementAfterSpecialDecision(false)">👍 살리기</button>
-        </div>`;
-    } else {
-      box.innerHTML = `
-        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🌙 밤 진행 중 — 제출 현황: ${submittedNightActorsCount} / ${activeNightActorsCount}명</div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">참가자 화면에서 전송한 행동이 위 카드에 실시간 반영됩니다. 준비되면 사회자가 결과 정산을 눌러주세요.</div>
-        <button class="btn-amber" style="width:100%;" onclick="hostForceSettleNight()">🌙 밤 결과 정산 (낮으로 이동)</button>`;
-    }
+    box.innerHTML = `
+      <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🌙 밤 진행 중 — 제출 현황: ${submittedNightActorsCount} / ${activeNightActorsCount}명</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">각 참가자 기기에서 전송한 행동이 위 카드에 실시간 반영됩니다. 준비되면 사회자가 결과 정산을 눌러주세요.</div>
+      <button class="btn-amber" style="width:100%;" onclick="hostForceSettleNight()">🌙 밤 결과 정산 (낮으로 이동)</button>`;
   } else if (ph === 'DAY_DISCUSS') {
     box.innerHTML = `
       <div style="font-size:13px; font-weight:800; margin-bottom:10px;">사회자 낮 진행 — 토론 종료 후 투표시작을 눌러주세요.</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-amber" style="flex:1;" onclick="startDayVoteOrJudge()">🗳️ 투표시작</button>
+        <button class="btn-amber" style="flex:1;" onclick="startDayVoteOrJudge()">🗳 투표시작</button>
         <button class="btn-purple" style="flex:1;" onclick="startNightPhase()">🌙 넘어가기</button>
       </div>`;
   } else if (ph === 'DAY_VOTE') {
@@ -3958,7 +3596,7 @@ function renderHostScreen() {
     box.innerHTML = `
       <div style="font-size:13px; font-weight:800; margin-bottom:10px;">순차 투표 중 — 현재 차례: [${escapeHtml(curVoter?.nickname || '-')}] (남은 횟수: ${gameState.voteCurrentRemaining}회)</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-ghost" style="flex:1;" onclick="advanceVoteTurn(true)">⏭️ 현재 차례 건너뛰기</button>
+        <button class="btn-ghost" style="flex:1;" onclick="advanceVoteTurn(true)">⏭ 현재 차례 건너뛰기</button>
         <button class="btn-red" style="flex:1;" onclick="tallyDayVotes()">📊 즉시 투표 마감</button>
       </div>`;
   } else if (ph === 'TIE_DICE') {
@@ -3986,20 +3624,18 @@ function renderHostScreen() {
   } else if (ph === 'JUDGE_EXECUTION') {
     const topTarget = gameState.players[gameState.accusedId];
     box.innerHTML = `
-      <div style="font-size:13px; font-weight:800; margin-bottom:6px;">⚖️ 공개 판사가 최다 득표자 [${escapeHtml(topTarget?.nickname || '-')}]에 대해 사형 집행 / 무죄 선고를 결정 중입니다.</div>
+      <div style="font-size:13px; font-weight:800; margin-bottom:6px;">⚖ 공개 판사가 최다 득표자 [${escapeHtml(topTarget?.nickname || '-')}]에 대해 사형 집행 / 무죄 선고를 결정 중입니다.</div>
       <div style="font-size:12px; color:#fde68a; margin-bottom:10px;">${escapeHtml(gameState.referenceVoteSummary || '참고 투표 결과 없음')}</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-red" style="flex:1;" onclick="finalizeExecution(true, gameState.accusedId)">⚖️ ${escapeHtml(topTarget?.nickname || '대상')} 사형 집행</button>
-        <button class="btn-green" style="flex:1;" onclick="finalizeExecution(false, gameState.accusedId)">🕊️ ${escapeHtml(topTarget?.nickname || '대상')} 무죄 선고</button>
+        <button class="btn-red" style="flex:1;" onclick="finalizeExecution(true, gameState.accusedId)">⚖ ${escapeHtml(topTarget?.nickname || '대상')} 사형 집행</button>
+        <button class="btn-green" style="flex:1;" onclick="finalizeExecution(false, gameState.accusedId)">🕊 ${escapeHtml(topTarget?.nickname || '대상')} 무죄 선고</button>
       </div>`;
   } else {
     box.innerHTML = `
       <div style="display:flex; gap:8px;">
-        <button class="btn-amber" style="flex:1;" onclick="startFirebaseGame(false)">🔄 새 게임 (고정배치)</button>
-        <button class="btn-ghost" style="flex:1;" onclick="startFirebaseGame(true)">🎲 새 게임 (랜덤배치)</button>
+        <button class="btn-amber" style="flex:1;" onclick="restartGameByHost()">🔄 새 게임 (직업 재배정)</button>
       </div>`;
   }
-
 
   document.getElementById('game-log-box').innerHTML = `
     <div style="font-weight:900;color:#93c5fd;margin-bottom:6px;">진행 로그</div>
@@ -4007,16 +3643,14 @@ function renderHostScreen() {
   `;
 }
 
-
 function hostForceSettleNight() {
-  if (net.mode !== 'HOST' || !gameState || gameState.phase !== 'NIGHT') return;
-  stopHostTimerLoop();
+  if (!gameState || gameState.phase !== 'NIGHT' || net.mode !== 'HOST') return;
+  stopLocalTimerLoop();
   resolveNightResults();
-  syncStateToFirebase(gameState);
-  ensureHostTimerBehavior();
+  syncStateToFirebase();
+  ensureLocalTimerBehavior();
   renderGame();
 }
-
 
 function escapeHtml(str) {
   return String(str || '')
@@ -4026,10 +3660,11 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-
+/* 초기화 */
 ensureFirebase();
 syncLobbyAccessUi();
 renderRoleConfigGrid();
 </script>
 </body>
 </html>
+
