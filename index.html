@@ -840,7 +840,6 @@ input[type="text"]:focus { border-color: var(--amber); }
     getAuth,
     GoogleAuthProvider,
     signInWithPopup,
-    signInAnonymously,
     signOut
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
   import {
@@ -891,18 +890,25 @@ input[type="text"]:focus { border-color: var(--amber); }
     activeDbListeners.push({ dbRef, eventName, cb });
   }
 
-  async function ensureAnonymousPlayerAuth() {
-    if (!auth.currentUser) {
-      await signInAnonymously(auth);
-    }
-    return auth.currentUser;
-  }
-
   function isAllowedHostAccount(user) {
     if (!user || !user.email) return false;
     if (!ALLOWED_HOST_EMAILS.length) return true;
     const normalized = ALLOWED_HOST_EMAILS.map(e => String(e).trim().toLowerCase());
     return normalized.includes(String(user.email).trim().toLowerCase());
+  }
+
+  function getOrCreateTabPlayerId() {
+    const storageKey = 'whoiam_tab_player_id';
+    try {
+      let existing = sessionStorage.getItem(storageKey);
+      if (!existing) {
+        existing = 'p_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem(storageKey, existing);
+      }
+      return existing;
+    } catch (e) {
+      return 'p_' + Math.random().toString(36).slice(2, 10);
+    }
   }
 
   const TIMER_CONFIG = {
@@ -1017,18 +1023,18 @@ input[type="text"]:focus { border-color: var(--amber); }
     },
     PRESIDENT: {
       name: '대통령', team: 'GOOD', emoji: '🎖️',
-      desc: '밤에 익명 [의심]을 사용하며, 경호원가 대통령을 보호하면 경호원에게 누가 대통령인지 표시되는 선의 팀 핵심 인물입니다.',
-      summary: '밤마다 1명을 익명으로 의심할 수 있습니다. 경호원가 대통령을 보호하면 경호원에게 대통령의 정체가 비공개로 표시됩니다(대통령은 모름). 대통령이 생존해 있는 동안에는 악의 팀이 승리할 수 없습니다.',
+      desc: '밤에 익명 [의심]을 사용하며, 경호원이 대통령을 보호하면 경호원에게 누가 대통령인지 표시되는 선의 팀 핵심 인물입니다.',
+      summary: '밤마다 1명을 익명으로 의심할 수 있습니다. 경호원이 대통령을 보호하면 경호원에게 대통령의 정체가 비공개로 표시됩니다(대통령은 모름). 대통령이 생존해 있는 동안에는 악의 팀이 승리할 수 없습니다.',
       abilitySteps: [
         '밤에 생존자 1명을 선택해 [⚡ 능력]을 사용하면 익명으로 의심 횟수를 누적합니다.',
-        '경호원가 밤에 대통령을 보호하면 경호원 화면에 대통령 정체가 표시됩니다.'
+        '경호원이 밤에 대통령을 보호하면 경호원 화면에 대통령 정체가 표시됩니다.'
       ],
       interactions: [
-        '🛡 경호원: 경호원가 대통령을 보호하면 경호원에게만 대통령이 누구인지 비공개 표시됩니다.',
+        '🛡 경호원: 경호원이 대통령을 보호하면 경호원에게만 대통령이 누구인지 비공개 표시됩니다.',
         '🏆 승리 조건: 대통령이 사망하고 악의 팀 인원이 과반수 이상이 되면 악의 팀이 승리합니다.'
       ],
       tips: [
-        '경호원가 대통령의 정체를 확인한 뒤 연속 보호를 이어가면 악의 팀의 승리 조건을 원천 봉쇄할 수 있습니다.'
+        '경호원이 대통령의 정체를 확인한 뒤 연속 보호를 이어가면 악의 팀의 승리 조건을 원천 봉쇄할 수 있습니다.'
       ]
     },
     DETECTIVE: {
@@ -1164,7 +1170,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   const net = {
     mode: 'PLAYER', // 'HOST' | 'PLAYER'
     roomId: null,
-    playerId: 'p_' + Math.random().toString(36).slice(2, 10),
+    playerId: getOrCreateTabPlayerId(),
     nickname: '',
     hostEmail: ''
   };
@@ -1533,8 +1539,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     setPlayerLobbyStatus(`[${roomInput}] 방에 접속 중...`);
 
     try {
-      const user = await ensureAnonymousPlayerAuth();
-      const pid = user?.uid || net.playerId;
+      const pid = net.playerId || getOrCreateTabPlayerId();
       net.playerId = pid;
 
       const roomSnap = await get(ref(db, `rooms/${roomInput}/meta`));
@@ -1750,7 +1755,8 @@ input[type="text"]:focus { border-color: var(--amber); }
   }
 
   function getCurrentPlayerId() {
-    return auth.currentUser?.uid || net.playerId || null;
+    if (net.mode === 'HOST') return auth.currentUser?.uid || null;
+    return net.playerId || null;
   }
 
   function resetLocalSelection() {
@@ -2600,7 +2606,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         }
         addLog(`🩺 의사(${players[doctorAct.actorId]?.nickname || '의사'}) → [${docTarget.nickname}] 치료`);
       } else if (isBgGuardingOther) {
-        addLog(`🩺🛡 [${docTarget.nickname}] 경호원가 능력을 사용해 이동 중이므로 의사 치료 미적용`);
+        addLog(`🩺🛡 [${docTarget.nickname}] 경호원이 능력을 사용해 이동 중이므로 의사 치료 미적용`);
       }
     }
 
