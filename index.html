@@ -7,6 +7,7 @@
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
+
 :root {
   --bg: #0f172a;
   --card: #1e293b;
@@ -21,7 +22,9 @@
   --purple: #a855f7;
 }
 
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
 
 body {
   font-family: 'Pretendard', sans-serif;
@@ -35,9 +38,11 @@ body {
   transition: background-color 0.35s ease;
 }
 
+
 body.day-mode {
   background: #172033;
 }
+
 
 .screen {
   display: none;
@@ -50,7 +55,9 @@ body.day-mode {
 }
 .screen.active { display: flex; }
 
+
 h1, h2, h3 { margin: 0; letter-spacing: -0.5px; }
+
 
 button {
   font-family: inherit;
@@ -73,6 +80,7 @@ button.btn-amber { background: #f59e0b; color: #0f172a; box-shadow: 0 3px 0 #b45
 button.btn-purple { background: #a855f7; box-shadow: 0 3px 0 #7e22ce; }
 button.btn-ghost { background: #334155; box-shadow: 0 3px 0 #1e293b; color: #e2e8f0; }
 
+
 /* ==================== LOBBY SCREEN ==================== */
 .panel {
   background: var(--card);
@@ -83,6 +91,7 @@ button.btn-ghost { background: #334155; box-shadow: 0 3px 0 #1e293b; color: #e2e
   max-width: 580px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
+
 
 .input-row { display: flex; gap: 8px; margin-top: 8px; }
 input[type="text"] {
@@ -100,6 +109,7 @@ input[type="text"] {
 }
 input[type="text"]:focus { border-color: var(--amber); }
 
+
 .status-box {
   margin-top: 12px;
   padding: 10px 12px;
@@ -112,6 +122,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   color: #dbeafe;
   white-space: pre-line;
 }
+
 
 .role-grid {
   display: grid;
@@ -133,9 +144,11 @@ input[type="text"]:focus { border-color: var(--amber); }
 .role-cfg-item.evil { border-left: 3px solid var(--evil); }
 .role-cfg-item.good { border-left: 3px solid var(--good); }
 
+
 .stepper { display: flex; align-items: center; gap: 6px; }
 .stepper button { padding: 4px 9px; font-size: 13px; box-shadow: none; background: #334155; }
 .stepper span { min-width: 18px; text-align: center; font-weight: 900; }
+
 
 .player-chips {
   display: flex;
@@ -153,12 +166,14 @@ input[type="text"]:focus { border-color: var(--amber); }
   color: #a7f3d0;
 }
 
+
 /* ==================== GAME SCREEN ==================== */
 #screen-game {
   justify-content: flex-start;
   padding-top: 14px;
   gap: 12px;
 }
+
 
 .top-bar {
   width: 100%;
@@ -174,6 +189,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   padding: 10px 14px;
 }
 
+
 .phase-badge {
   padding: 6px 12px;
   border-radius: 999px;
@@ -183,6 +199,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   border: 1px solid var(--amber);
   color: #fde68a;
 }
+
 
 .timer-pill {
   padding: 5px 10px;
@@ -194,6 +211,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   color: #fca5a5;
 }
 
+
 .split-stage {
   width: 100%;
   max-width: 1460px;
@@ -203,6 +221,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   align-items: start;
 }
 
+
 .pane-box {
   width: 100%;
   background: rgba(15, 23, 42, 0.65);
@@ -211,15 +230,18 @@ input[type="text"]:focus { border-color: var(--amber); }
   padding: 14px;
 }
 
+
 .pane-box.host-pane-box {
   border-color: rgba(245, 158, 11, 0.35);
 }
+
 
 .pane-box.player-pane-box {
   border-color: rgba(56, 189, 248, 0.35);
   max-width: 600px;
   margin: 0 auto;
 }
+
 
 .pane-header {
   display: flex;
@@ -234,6 +256,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   color: #cbd5e1;
 }
 
+
 /* PLAYER COVERT CONSOLE */
 .player-console {
   width: 100%;
@@ -243,6 +266,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   flex-direction: column;
   gap: 12px;
 }
+
 
 .notice-board {
   background: #ffffff;
@@ -266,6 +290,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 .notice-board.day .notice-main { color:#0f172a; }
 .notice-board.day .notice-label { color:#b45309; }
 
+
 .below-notice-status {
   width: 100%;
   padding: 10px 14px;
@@ -280,6 +305,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   word-break: keep-all;
 }
 
+
 .notice-label {
   font-size: 11px;
   font-weight: 800;
@@ -287,6 +313,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   color: var(--amber);
   margin-bottom: 8px;
 }
+
 
 .notice-main {
   font-size: 15px;
@@ -296,6 +323,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   word-break: keep-all;
   white-space: pre-line;
 }
+
 
 .rolling-target-box {
   margin-top: 12px;
@@ -312,6 +340,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 .rolling-target-sub { font-size: 11px; font-weight: 700; color: #94a3b8; }
 .rolling-target-name { font-size: 21px; font-weight: 900; color: #38bdf8; }
 
+
 .private-intel-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .intel-chip {
   display: inline-flex;
@@ -325,8 +354,10 @@ input[type="text"]:focus { border-color: var(--amber); }
 .intel-chip-role { font-size: 10px; font-weight: 900; color: #d8b4fe; }
 .intel-chip-nick { font-size: 13px; font-weight: 900; color: #f8fafc; }
 
+
 .covert-btn-stack { display: flex; flex-direction: column; gap: 10px; }
 .covert-btn { width: 100%; padding: 15px 18px; font-size: 16px; font-weight: 900; border-radius: 14px; }
+
 
 .target-note-toolbar {
   display: flex;
@@ -342,6 +373,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   border-radius: 9px;
   box-shadow: none;
 }
+
 
 .secret-role-toast {
   position: fixed;
@@ -370,6 +402,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 }
 .secret-role-toast.visible { opacity: 1; }
 
+
 /* HOST DASHBOARD */
 .host-wrap {
   width: 100%;
@@ -379,6 +412,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   gap: 12px;
 }
 
+
 /* ==================== COLLAPSIBLE HOST PANELS ==================== */
 .host-collapsible-section {
   background: var(--card);
@@ -387,6 +421,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   padding: 10px 12px;
 }
 
+
 .host-section-header {
   display: flex;
   align-items: center;
@@ -394,11 +429,13 @@ input[type="text"]:focus { border-color: var(--amber); }
   gap: 8px;
 }
 
+
 .host-section-title {
   font-size: 13px;
   font-weight: 900;
   color: #e2e8f0;
 }
+
 
 .collapse-toggle-btn {
   padding: 5px 10px;
@@ -407,6 +444,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   box-shadow: none;
 }
 
+
 .host-collapsible-body {
   margin-top: 10px;
   display: flex;
@@ -414,9 +452,11 @@ input[type="text"]:focus { border-color: var(--amber); }
   gap: 10px;
 }
 
+
 .host-collapsible-section.collapsed .host-collapsible-body {
   display: none;
 }
+
 
 .banner-notice {
   background: rgba(245, 158, 11, 0.16);
@@ -429,6 +469,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   line-height: 1.45;
   white-space: pre-line;
 }
+
 
 .host-suspicion-summary {
   background: rgba(168, 85, 247, 0.16);
@@ -443,6 +484,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   justify-content: space-between;
   gap: 8px;
 }
+
 
 .host-order-hint {
   display: flex;
@@ -471,12 +513,14 @@ input[type="text"]:focus { border-color: var(--amber); }
   flex-shrink: 0;
 }
 
+
 .players-board {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 10px;
   position: relative;
 }
+
 
 .player-card {
   background: var(--card);
@@ -502,8 +546,10 @@ input[type="text"]:focus { border-color: var(--amber); }
 }
 .player-card.drag-over { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
 
+
 .player-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
 .player-name { font-size: 14px; font-weight: 900; word-break: keep-all; }
+
 
 .player-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag {
@@ -521,7 +567,9 @@ input[type="text"]:focus { border-color: var(--amber); }
 .tag.suspicion-top { background: rgba(168, 85, 247, 0.45); color: #ffffff; border: 1px solid #d8b4fe; }
 .tag.submitted { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
 
+
 .action-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+
 
 .log-box {
   background: #0b1120;
@@ -534,6 +582,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   line-height: 1.55;
   color: #cbd5e1;
 }
+
 
 .guide-modal-overlay {
   position: fixed;
@@ -602,6 +651,7 @@ input[type="text"]:focus { border-color: var(--amber); }
   margin-bottom: 4px;
 }
 
+
 /* PUBLIC ALERT MODAL */
 .modal-overlay {
   position: fixed;
@@ -631,6 +681,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 .modal.day { background:#fff; color:#0f172a; }
 .modal.day p { color:#0f172a !important; }
 
+
 .player-target-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; }
 .player-target-btn { min-height:54px; padding:8px 6px; background:#334155; box-shadow:0 3px 0 #1e293b; font-size:13px; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
 .player-target-btn.selected { background:#f59e0b; color:#111827; box-shadow:0 1px 0 #b45309; outline:2px solid #fde68a; }
@@ -638,17 +689,20 @@ input[type="text"]:focus { border-color: var(--amber); }
 .target-note-badge { font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; background:rgba(56,189,248,0.22); color:#bae6fd; border:1px solid rgba(56,189,248,0.45); }
 .player-target-btn.selected .target-note-badge { background:rgba(15,23,42,0.82); color:#fde68a; border-color:transparent; }
 
+
 .player-target-title { font-size:13px; font-weight:900; text-align:center; color:var(--muted); }
 .spectator-log { width:100%; max-height:240px; overflow-y:auto; background:#0b1120; color:#cbd5e1; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px; line-height:1.55; }
 </style>
 </head>
 <body>
 
+
 <!-- ==================== LOBBY SCREEN ==================== -->
 <div id="screen-lobby" class="screen active">
   <div class="panel">
     <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="triggerHostGoogleLogin()">WHO!?</h1>
     <p style="text-align:center; color:var(--muted); font-size:12px; margin:4px 0 14px;">나는 누구인가…</p>
+
 
     <!-- 1. 기본 화면: 참가자 방 -->
     <div id="lobby-player-box" style="display:block;">
@@ -668,6 +722,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       <div id="player-lobby-status" class="status-box" style="display:none;"></div>
     </div>
 
+
     <!-- 2. 사회자 방 (WHO!? 클릭 및 계정 인증 시 전환) -->
     <div id="lobby-host-box" style="display:none;">
       <div id="host-auth-badge" style="font-size:11px; font-weight:800; color:#fde68a; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:6px 10px; margin-bottom:8px;">
@@ -682,12 +737,15 @@ input[type="text"]:focus { border-color: var(--amber); }
         <button type="button" class="btn-ghost" onclick="copyRoomCode()">복사</button>
       </div>
 
+
       <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:13px; font-weight:800; color:#cbd5e1;">📋 직업 인원 배정</span>
         <span id="role-total-badge" style="font-size:12px; font-weight:800; color:#38bdf8;">배정 합계: 13명 / 접속: 0명</span>
       </div>
 
+
       <div class="role-grid" id="role-config-grid"></div>
+
 
       <div style="margin-top:12px;">
         <div style="font-size:12px; font-weight:800; color:var(--muted);">현재 입장한 참가자</div>
@@ -696,11 +754,13 @@ input[type="text"]:focus { border-color: var(--amber); }
         </div>
       </div>
 
+
       <button type="button" id="btn-start-game-host" class="btn-amber" style="width:100%; margin-top:14px; font-size:15px;" onclick="startGameByHost()">시작 (직업 배정 완료)</button>
       <div id="host-lobby-status" class="status-box" style="display:none;"></div>
     </div>
   </div>
 </div>
+
 
 <!-- ==================== GAME SCREEN ==================== -->
 <div id="screen-game" class="screen">
@@ -712,6 +772,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       <div id="hud-phase" class="phase-badge">1일차 낮 · 자기소개</div>
     </div>
   </div>
+
 
   <div id="game-split-stage" class="split-stage">
     <!-- HOST 전용 화면 -->
@@ -748,6 +809,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       </div>
     </div>
 
+
     <!-- PLAYER 전용 은밀 조작 콘솔 -->
     <div id="player-pane" class="pane-box player-pane-box" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -755,13 +817,16 @@ input[type="text"]:focus { border-color: var(--amber); }
         <button type="button" class="btn-ghost" style="padding:5px 9px; font-size:12px; border-radius:9px; box-shadow:none;" onclick="openRoleGuideModal('MAFIA')" title="직업군 아주 자세한 설명서">❓</button>
       </div>
 
+
       <div id="player-console" class="player-console">
         <div id="private-intel-bar" class="private-intel-bar" style="display:none;"></div>
+
 
         <div id="player-notice-board" class="notice-board day">
           <div id="player-phase-icon" class="phase-icon">☀️</div>
           <div class="notice-label">📢 알림상황</div>
           <div id="player-notice-text" class="notice-main">게임을 시작합니다.</div>
+
 
           <div id="rolling-guess-box" class="rolling-target-box" style="display:none; border-color: rgba(239,68,68,0.5);">
             <div class="rolling-target-sub">지목할 직업 (버튼으로 변경)</div>
@@ -769,7 +834,9 @@ input[type="text"]:focus { border-color: var(--amber); }
           </div>
         </div>
 
+
         <div id="player-action-status-below" class="below-notice-status" style="display:none;"></div>
+
 
         <div class="covert-btn-stack">
           <button id="btn-use-ability" class="covert-btn btn-green" onclick="onClickUseAbility()">⚡ 능력</button>
@@ -779,17 +846,21 @@ input[type="text"]:focus { border-color: var(--amber); }
           </div>
           <div id="player-target-grid" class="player-target-grid"></div>
 
+
           <div id="defense-choice-buttons" style="display:none; gap:8px;">
             <button class="covert-btn btn-green" style="flex:1;" onclick="submitDefenseChoice('UP')">👍 살리기</button>
             <button class="covert-btn btn-red" style="flex:1;" onclick="submitDefenseChoice('DOWN')">👎 죽이기</button>
           </div>
+
 
           <div id="judge-verdict-buttons" style="display:none; gap:8px;">
             <button class="covert-btn btn-red" style="flex:1;" onclick="submitJudgeDecision('EXECUTE')">⚖ 사형 집행</button>
             <button class="covert-btn btn-green" style="flex:1;" onclick="submitJudgeDecision('SPARE')">🕊 무죄 선고</button>
           </div>
 
+
           <button id="btn-guess-role" class="covert-btn btn-red" style="display:none;" onclick="onClickCycleGuessRole()">🎭 암살 직업 변경</button>
+
 
           <button id="btn-check-role" class="covert-btn btn-ghost" onclick="onClickSecretRoleCheck()">👁 직업 확인</button>
           <div id="dead-spectator-log" style="display:none;">
@@ -802,8 +873,10 @@ input[type="text"]:focus { border-color: var(--amber); }
   </div>
 </div>
 
+
 <!-- 최하단 은밀 직업확인 토스트 -->
 <div id="secret-role-toast" class="secret-role-toast"></div>
+
 
 <!-- VERY DETAILED ROLE GUIDE MODAL (❓) -->
 <div id="modal-role-guide" class="guide-modal-overlay" onclick="if(event.target===this) closeRoleGuideModal()">
@@ -816,12 +889,15 @@ input[type="text"]:focus { border-color: var(--amber); }
       <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px; box-shadow:none;" onclick="closeRoleGuideModal()">✕ 닫기</button>
     </div>
 
+
     <div id="guide-role-pills" class="guide-role-pills"></div>
     <div id="guide-role-body"></div>
+
 
     <button type="button" class="btn-amber" style="width:100%; margin-top:6px;" onclick="closeRoleGuideModal()">확인</button>
   </div>
 </div>
+
 
 <!-- PUBLIC ALERT MODAL -->
 <div id="modal-alert" class="modal-overlay">
@@ -832,6 +908,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     <button class="btn-amber" style="width:100%; margin-top:16px;" onclick="document.getElementById('modal-alert').style.display='none'">확인</button>
   </div>
 </div>
+
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
@@ -855,6 +932,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     off
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
 
+
   const firebaseConfig = {
     apiKey: "AIzaSyAvPkBjHl_N37nxD7bHDVUW051b3CkGrcE",
     authDomain: "bogo-c3190.firebaseapp.com",
@@ -866,17 +944,52 @@ input[type="text"]:focus { border-color: var(--amber); }
     measurementId: "G-0T1HKC4K7F"
   };
 
+
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
   const auth = getAuth(app);
   const db = getDatabase(app);
   const googleProvider = new GoogleAuthProvider();
 
+
+  const SOUND_PATHS = {
+    CLOCKS: './clocks.mp3',
+    SHOTS: './shots.mp3',
+    ROOSTER: './rooster.mp3'
+  };
+
+  function playHostSoundFile(src) {
+    if (net.mode !== 'HOST' || !src) return Promise.resolve();
+    return new Promise(resolve => {
+      try {
+        const audio = new Audio(src);
+        audio.onended = () => resolve();
+        audio.onerror = () => resolve();
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => resolve());
+        }
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  async function playHostSoundSequence(srcs = []) {
+    if (net.mode !== 'HOST') return;
+    for (const src of srcs) {
+      await playHostSoundFile(src);
+    }
+  }
+
+
   // 특정 호스트 계정 이메일 목록 (비워두면 로그인된 Google 계정을 허용, 특정 계정만 허용하려면 이메일 추가)
   const ALLOWED_HOST_EMAILS = [];
 
+
   let activeDbListeners = [];
   let processedActionKeys = new Set();
+
 
   function clearFirebaseListeners() {
     activeDbListeners.forEach(({ dbRef, eventName, cb }) => {
@@ -886,9 +999,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     processedActionKeys.clear();
   }
 
+
   function registerDbListener(dbRef, eventName, cb) {
     activeDbListeners.push({ dbRef, eventName, cb });
   }
+
 
   function isAllowedHostAccount(user) {
     if (!user || !user.email) return false;
@@ -896,6 +1011,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const normalized = ALLOWED_HOST_EMAILS.map(e => String(e).trim().toLowerCase());
     return normalized.includes(String(user.email).trim().toLowerCase());
   }
+
 
   function getOrCreateTabPlayerId() {
     const storageKey = 'whoiam_tab_player_id';
@@ -911,6 +1027,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   const TIMER_CONFIG = {
     DEFAULT_AUTO_MODE: false,
     DAY_INTRO_SEC: 45,
@@ -919,6 +1036,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     FINAL_DEFENSE_SEC: 25,
     SECRET_ROLE_TOAST_MS: 2200
   };
+
 
   const ROLE_DEFS = {
     MAFIA: {
@@ -1150,13 +1268,16 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   };
 
+
   const TARGET_NOTE_CYCLE_ORDER = [
     'MAFIA', 'BOSS', 'ASSASSIN', 'GANGSTER', 'THUG',
     'CITIZEN', 'PRESIDENT', 'DOCTOR', 'BODYGUARD', 'POLITICIAN', 'JUDGE',
     'REPORTER', 'WIZARD'
   ];
 
+
   const GUESSABLE_ROLES = Object.keys(ROLE_DEFS).filter(k => k !== 'ASSASSIN');
+
 
   /* ==================== LOBBY & ROLE CONFIG STATE ==================== */
   let roleCounts = {
@@ -1165,7 +1286,9 @@ input[type="text"]:focus { border-color: var(--amber); }
     POLITICIAN: 1, JUDGE: 1, REPORTER: 1, WIZARD: 1
   };
 
+
   let lobbyPlayersMap = {};
+
 
   const net = {
     mode: 'PLAYER', // 'HOST' | 'PLAYER'
@@ -1175,7 +1298,9 @@ input[type="text"]:focus { border-color: var(--amber); }
     hostEmail: ''
   };
 
+
   let gameState = null;
+
 
   let selectedTargetId = null;
   let guessRoleIndex = 0;
@@ -1183,12 +1308,15 @@ input[type="text"]:focus { border-color: var(--amber); }
   let secretToastTimer = null;
   let lastAlertSeq = 0;
 
+
   let deductionNotesByViewer = {};
   let deductionNoteLockedByViewer = {};
   let deductionNoteDeleteModeByViewer = {};
   let localActionStatusByViewer = {};
 
+
   let localNightLoopTimer = null;
+
 
   let hostOrderLocked = false;
   let dragState = {
@@ -1198,10 +1326,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     longPressTimer: null
   };
 
+
   let hostSectionCollapsed = {
     board: true,
     log: true
   };
+
 
   /* ==================== ACTION STATUS BELOW NOTICE BOARD ==================== */
   function getCurrentActionPhaseKey(state = gameState) {
@@ -1212,6 +1342,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     return `${state.phase}_${state.day}`;
   }
 
+
   function setPlayerActionFeedback(playerId, text, state = gameState) {
     if (!playerId || !state) return;
     const phaseKey = getCurrentActionPhaseKey(state);
@@ -1219,6 +1350,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     state.actionStatusByPlayer[playerId] = { phaseKey, text };
     localActionStatusByViewer[playerId] = { phaseKey, text };
   }
+
 
   function clearActionFeedbackForPhase(phasePrefix, dayNum = null, state = gameState) {
     if (!state) return;
@@ -1242,9 +1374,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     });
   }
 
+
   function renderBelowNoticeActionStatus(viewerId) {
     const el = document.getElementById('player-action-status-below');
     if (!el || !gameState || !viewerId) return;
+
 
     const curKey = getCurrentActionPhaseKey(gameState);
     const synced = gameState.actionStatusByPlayer?.[viewerId];
@@ -1252,6 +1386,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const entry = (synced && synced.phaseKey === curKey)
       ? synced
       : ((local && local.phaseKey === curKey) ? local : null);
+
 
     if (entry && entry.text) {
       el.innerText = entry.text;
@@ -1262,12 +1397,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   /* ==================== LOBBY & FIREBASE AUTH FUNCTIONS ==================== */
   async function triggerHostGoogleLogin() {
     if (gameState) return;
     const playerBox = document.getElementById('lobby-player-box');
     const hostBox = document.getElementById('lobby-host-box');
     const isHostVisible = hostBox.style.display === 'block';
+
 
     if (!isHostVisible) {
       setPlayerLobbyStatus('🔐 사회자 계정을 확인하는 중입니다...');
@@ -1279,6 +1416,7 @@ input[type="text"]:focus { border-color: var(--amber); }
           setPlayerLobbyStatus(`⛔ [${user?.email || '알 수 없는 계정'}]은 사회자 권한이 없는 계정입니다.\n지정된 사회자 계정으로 로그인하세요.`);
           return;
         }
+
 
         clearFirebaseListeners();
         net.mode = 'HOST';
@@ -1309,9 +1447,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function renderRoleConfigGrid() {
     const grid = document.getElementById('role-config-grid');
     if (!grid) return;
+
 
     grid.innerHTML = Object.entries(ROLE_DEFS).map(([key, rd]) => {
       const teamCls = rd.team === 'EVIL' ? 'evil' : 'good';
@@ -1328,8 +1468,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       `;
     }).join('');
 
+
     updateRoleTotalBadge();
   }
+
 
   function changeRoleCount(roleKey, delta) {
     const cur = roleCounts[roleKey] ?? 0;
@@ -1340,9 +1482,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     updateRoleTotalBadge();
   }
 
+
   function getConfiguredRoleTotal() {
     return Object.values(roleCounts).reduce((acc, v) => acc + (Number(v) || 0), 0);
   }
+
 
   function updateRoleTotalBadge() {
     const badge = document.getElementById('role-total-badge');
@@ -1352,19 +1496,23 @@ input[type="text"]:focus { border-color: var(--amber); }
     badge.innerText = `배정 합계: ${total}명 / 접속: ${joined}명`;
   }
 
+
   function renderLobbyPlayersUI() {
     const list = Object.values(lobbyPlayersMap);
     updateRoleTotalBadge();
 
+
     const chipsHtml = list.length
       ? list.map((p, idx) => `<span class="p-chip">${idx + 1}. ${escapeHtml(p.nickname)}</span>`).join('')
       : '<span style="font-size:12px; color:#64748b;">대기 중...</span>';
+
 
     const hostListEl = document.getElementById('host-player-list');
     const playerListEl = document.getElementById('player-lobby-list');
     if (hostListEl) hostListEl.innerHTML = chipsHtml;
     if (playerListEl) playerListEl.innerHTML = chipsHtml;
   }
+
 
   function setHostLobbyStatus(msg) {
     const box = document.getElementById('host-lobby-status');
@@ -1373,12 +1521,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     box.innerText = msg || '';
   }
 
+
   function setPlayerLobbyStatus(msg) {
     const box = document.getElementById('player-lobby-status');
     if (!box) return;
     box.style.display = msg ? 'block' : 'none';
     box.innerText = msg || '';
   }
+
 
   function generateRandomRoomCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1388,6 +1538,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
     return code;
   }
+
 
   function attachHostRoomListeners(roomId) {
     const playersRef = ref(db, `rooms/${roomId}/players`);
@@ -1405,6 +1556,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     };
     onValue(playersRef, onPlayersChange);
     registerDbListener(playersRef, 'value', onPlayersChange);
+
 
     const actionsRef = ref(db, `rooms/${roomId}/actions`);
     const onActionAdded = async (snap) => {
@@ -1424,23 +1576,28 @@ input[type="text"]:focus { border-color: var(--amber); }
     registerDbListener(actionsRef, 'child_added', onActionAdded);
   }
 
+
   async function openHostRoom() {
     if (!auth.currentUser || !isAllowedHostAccount(auth.currentUser)) {
       await triggerHostGoogleLogin();
       if (!auth.currentUser || !isAllowedHostAccount(auth.currentUser)) return;
     }
 
+
     net.mode = 'HOST';
     const inputVal = document.getElementById('host-room-code').value.trim().toUpperCase();
     const roomId = inputVal || generateRandomRoomCode();
+
 
     clearFirebaseListeners();
     lobbyPlayersMap = {};
     renderLobbyPlayersUI();
 
+
     setHostLobbyStatus('Firebase 방 개설 중...');
     const btnOpen = document.getElementById('btn-open-host-room');
     btnOpen.disabled = true;
+
 
     try {
       const roomRef = ref(db, `rooms/${roomId}`);
@@ -1450,6 +1607,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         setHostLobbyStatus(`코드 [${roomId}]가 이미 사용 중입니다. 다른 코드를 입력하거나 비워주세요.`);
         return;
       }
+
 
       await set(roomRef, {
         meta: {
@@ -1464,6 +1622,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         stateFor: {}
       });
 
+
       net.roomId = roomId;
       btnOpen.disabled = false;
       document.getElementById('host-share-row').style.display = 'flex';
@@ -1476,12 +1635,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function copyRoomCode() {
     const codeEl = document.getElementById('host-created-code');
     if (!codeEl || !codeEl.value) return;
     navigator.clipboard?.writeText(codeEl.value).catch(() => {});
     setHostLobbyStatus(`방 코드 [${codeEl.value}]를 복사했습니다.`);
   }
+
 
   function attachPlayerRoomListeners(roomId, playerId) {
     const playersRef = ref(db, `rooms/${roomId}/players`);
@@ -1496,6 +1657,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     onValue(playersRef, onPlayersChange);
     registerDbListener(playersRef, 'value', onPlayersChange);
 
+
     const myStateRef = ref(db, `rooms/${roomId}/stateFor/${playerId}`);
     const onStateChange = (snap) => {
       const stateVal = snap.val();
@@ -1504,9 +1666,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       const prevDay = gameState?.day;
       gameState = stateVal;
 
+
       if (prevPhase !== gameState.phase || prevDay !== gameState.day) {
         resetLocalSelection();
       }
+
 
       showGameScreen();
       ensureLocalTimerBehavior();
@@ -1516,10 +1680,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     registerDbListener(myStateRef, 'value', onStateChange);
   }
 
+
   async function joinRoomAsPlayer() {
     const roomInput = document.getElementById('join-room-code').value.trim().toUpperCase();
     const nickInput = document.getElementById('player-nickname').value.trim();
     const btnJoin = document.getElementById('btn-join-room');
+
 
     if (!roomInput) {
       setPlayerLobbyStatus('방 코드를 입력해주세요.');
@@ -1530,17 +1696,21 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     net.mode = 'PLAYER';
     net.roomId = roomInput;
     net.nickname = nickInput;
+
 
     clearFirebaseListeners();
     btnJoin.disabled = true;
     setPlayerLobbyStatus(`[${roomInput}] 방에 접속 중...`);
 
+
     try {
       const pid = net.playerId || getOrCreateTabPlayerId();
       net.playerId = pid;
+
 
       const roomSnap = await get(ref(db, `rooms/${roomInput}/meta`));
       if (!roomSnap.exists()) {
@@ -1549,9 +1719,11 @@ input[type="text"]:focus { border-color: var(--amber); }
         return;
       }
 
+
       const existingStateSnap = await get(ref(db, `rooms/${roomInput}/stateFor/${pid}`));
       const playersSnap = await get(ref(db, `rooms/${roomInput}/players`));
       const currentPlayers = playersSnap.val() || {};
+
 
       if (existingStateSnap.exists()) {
         const existingNick = currentPlayers[pid]?.nickname || nickInput;
@@ -1569,6 +1741,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         return;
       }
 
+
       const anyGameStartedSnap = await get(ref(db, `rooms/${roomInput}/stateFor`));
       if (anyGameStartedSnap.exists()) {
         btnJoin.disabled = false;
@@ -1576,11 +1749,13 @@ input[type="text"]:focus { border-color: var(--amber); }
         return;
       }
 
+
       let cleanNick = String(nickInput || '').trim().slice(0, 12);
       if (!cleanNick) cleanNick = `참가자${Object.keys(currentPlayers).length + 1}`;
       if (Object.values(currentPlayers).some(p => p.nickname === cleanNick)) {
         cleanNick = `${cleanNick}_${Object.keys(currentPlayers).length + 1}`;
       }
+
 
       net.nickname = cleanNick;
       await set(ref(db, `rooms/${roomInput}/players/${pid}`), {
@@ -1589,6 +1764,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         joinedAt: Date.now(),
         online: true
       });
+
 
       btnJoin.disabled = false;
       setPlayerLobbyStatus(`✅ [${roomInput}] 방에 [${cleanNick}] 닉네임으로 입장했습니다.\n사회자가 게임을 시작할 때까지 대기하세요.`);
@@ -1599,6 +1775,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function buildRolePoolForPlayers(playerCount) {
     const pool = [];
     Object.entries(roleCounts).forEach(([roleKey, cnt]) => {
@@ -1608,16 +1785,19 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
+
 
     while (pool.length < playerCount) {
       pool.push('CITIZEN');
     }
     return pool.slice(0, playerCount);
   }
+
 
   function startGameByHost() {
     if (net.mode !== 'HOST') return;
@@ -1627,7 +1807,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     const rolePool = buildRolePoolForPlayers(playerArr.length);
+
 
     deductionNotesByViewer = {};
     deductionNoteLockedByViewer = {};
@@ -1636,11 +1818,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     lastAlertSeq = 0;
     resetLocalSelection();
 
+
     gameState = createInitialGameStateFromList(
       playerArr,
       rolePool,
       '🎲 직업 배정 완료! 게임을 시작합니다.'
     );
+
 
     showGameScreen();
     updateConnStatusBadge(`🟢 Firebase (${playerArr.length}명)`, true);
@@ -1648,6 +1832,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     ensureLocalTimerBehavior();
     renderGame();
   }
+
 
   function updateConnStatusBadge(text, isOk = true) {
     const badge = document.getElementById('hud-conn-status');
@@ -1664,16 +1849,19 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   /* ==================== STATE SANITIZATION (정보 격리) ==================== */
   function sanitizeStateForPlayer(fullState, viewerId) {
     const isGameOver = fullState.phase === 'GAME_OVER';
     const sanitizedPlayers = {};
+
 
     Object.entries(fullState.players || {}).forEach(([pid, p]) => {
       const isSelf = pid === viewerId;
       const revealedRole = isGameOver
         ? (p.initialRole || p.role)
         : (isSelf ? (p.displayRole || p.role) : (p.publicRole || null));
+
 
       sanitizedPlayers[pid] = {
         id: p.id,
@@ -1695,6 +1883,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       };
     });
 
+
     const me = fullState.players?.[viewerId];
     const submittedTonight = Boolean(
       fullState.phase === 'NIGHT' &&
@@ -1702,12 +1891,14 @@ input[type="text"]:focus { border-color: var(--amber); }
       hasSubmittedNightAbility(viewerId)
     );
 
+
     let safeBanner = fullState.banner || '';
     if (fullState.phase === 'NIGHT') {
       safeBanner = submittedTonight
         ? `🌙 ${fullState.day}일차 밤입니다.\n능력 제출이 완료되었습니다. 사회자가 밤을 정산할 때까지 대기하세요.`
         : `🌙 ${fullState.day}일차 밤입니다.\n대상을 선택하고 능력을 사용하세요.`;
     }
+
 
     return {
       day: fullState.day,
@@ -1742,6 +1933,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     };
   }
 
+
   function syncStateToFirebase() {
     if (net.mode !== 'HOST' || !gameState || !net.roomId) return;
     const playerIds = Object.keys(gameState.players || {});
@@ -1754,19 +1946,23 @@ input[type="text"]:focus { border-color: var(--amber); }
     }).catch(() => {});
   }
 
+
   function getCurrentPlayerId() {
     if (net.mode === 'HOST') return auth.currentUser?.uid || null;
     return net.playerId || null;
   }
+
 
   function resetLocalSelection() {
     selectedTargetId = null;
     submittedThisNightByViewer = {};
   }
 
+
   function sendPlayerAction(payload, actorOverrideId = null) {
     const actorId = actorOverrideId || getCurrentPlayerId();
     if (!actorId || !gameState) return;
+
 
     if (net.mode === 'HOST') {
       handleHostAction({ playerId: actorId, ...payload });
@@ -1780,9 +1976,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function showGameScreen() {
     document.getElementById('screen-lobby').classList.remove('active');
     document.getElementById('screen-game').classList.add('active');
+
 
     const hostPane = document.getElementById('host-pane');
     const playerPane = document.getElementById('player-pane');
@@ -1795,11 +1993,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function getOrderedAlivePlayerIds() {
     if (!gameState || !gameState.players) return [];
     const order = gameState.playerOrder || Object.keys(gameState.players);
     return order.filter(id => gameState.players[id] && gameState.players[id].alive);
   }
+
 
   function createInitialGameStateFromList(playerArr, rolePool, bannerPrefix = '') {
     const players = {};
@@ -1835,10 +2035,12 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
     const baseIntro = publicNotices.length
       ? `1일차 아침! 자기소개를 진행하세요.\n${publicNotices.join('\n')}`
       : '1일차 아침! 서로 자기소개를 진행하세요.';
     const introMsg = bannerPrefix ? `${bannerPrefix}\n${baseIntro}` : baseIntro;
+
 
     return {
       day: 1,
@@ -1880,6 +2082,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     };
   }
 
+
   /* ==================== HOST PLAYER ORDER REORDERING ==================== */
   function cancelActiveDrag() {
     if (dragState.longPressTimer) {
@@ -1894,6 +2097,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     dragState.overId = null;
   }
 
+
   function syncHostCollapsibleSections() {
     const boardSec = document.getElementById('host-board-section');
     const boardBtn = document.getElementById('btn-toggle-player-board');
@@ -1902,6 +2106,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       boardBtn.innerText = hostSectionCollapsed.board ? '펼치기' : '접기';
     }
 
+
     const logSec = document.getElementById('host-log-section');
     const logBtn = document.getElementById('btn-toggle-log-box');
     if (logSec && logBtn) {
@@ -1909,6 +2114,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       logBtn.innerText = hostSectionCollapsed.log ? '펼치기' : '접기';
     }
   }
+
 
   function toggleHostSection(sectionKey) {
     if (!(sectionKey in hostSectionCollapsed)) return;
@@ -1919,11 +2125,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     syncHostCollapsibleSections();
   }
 
+
   function syncOrderLockUi() {
     const hintBox = document.getElementById('host-order-hint');
     const hintText = document.getElementById('host-order-hint-text');
     const lockBtn = document.getElementById('btn-toggle-order-lock');
     if (!hintBox || !hintText || !lockBtn) return;
+
 
     hintBox.classList.toggle('locked', hostOrderLocked);
     if (hostOrderLocked) {
@@ -1937,12 +2145,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function toggleHostOrderLock() {
     hostOrderLocked = !hostOrderLocked;
     if (hostOrderLocked) cancelActiveDrag();
     syncOrderLockUi();
     if (gameState) renderHostScreen();
   }
+
 
   function reorderPlayerToTarget(sourceId, targetId) {
     if (hostOrderLocked || !gameState || !sourceId || !targetId || sourceId === targetId) return;
@@ -1954,6 +2164,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     order.splice(toIdx, 0, moved);
     applyNewPlayerOrder(order);
   }
+
 
   function applyNewPlayerOrder(newOrder) {
     gameState.playerOrder = newOrder;
@@ -1975,6 +2186,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderGame();
   }
 
+
   function attachHostCardDragEvents(cardEl, playerId) {
     const clearLongPress = () => {
       if (dragState.longPressTimer) {
@@ -1982,6 +2194,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         dragState.longPressTimer = null;
       }
     };
+
 
     cardEl.addEventListener('pointerdown', e => {
       if (hostOrderLocked) return;
@@ -1996,6 +2209,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }, 120);
     });
 
+
     cardEl.addEventListener('pointermove', e => {
       if (hostOrderLocked || !dragState.active || dragState.sourceId !== playerId) return;
       const hit = document.elementFromPoint(e.clientX, e.clientY);
@@ -2008,6 +2222,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         dragState.overId = null;
       }
     });
+
 
     const finishDrag = () => {
       clearLongPress();
@@ -2022,9 +2237,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       dragState.overId = null;
     };
 
+
     cardEl.addEventListener('pointerup', finishDrag);
     cardEl.addEventListener('pointercancel', finishDrag);
   }
+
 
   /* ==================== TIMER & NIGHT LOOP ==================== */
   function stopLocalTimerLoop() {
@@ -2034,6 +2251,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function setPhaseDeadline(seconds) {
     if (!gameState) return;
     if (gameState.autoTimerMode && seconds > 0) {
@@ -2042,6 +2260,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       gameState.phaseEndAt = null;
     }
   }
+
 
   function ensureLocalTimerBehavior() {
     stopLocalTimerLoop();
@@ -2065,6 +2284,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function updateTimerDisplay() {
     const pill = document.getElementById('hud-timer');
     if (!gameState || gameState.phase === 'NIGHT' || !gameState.autoTimerMode || !gameState.phaseEndAt) {
@@ -2075,6 +2295,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     pill.style.display = 'inline-block';
     pill.innerText = `⏱ ${remain}초`;
   }
+
 
   function handlePhaseTimeoutByHost() {
     if (net.mode !== 'HOST') return;
@@ -2090,10 +2311,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function addLog(text) {
     if (!gameState.logs) gameState.logs = [];
     gameState.logs.unshift(text);
   }
+
 
   function recordPrivateIntel(ownerId, targetId, roleKey) {
     if (!gameState.privateIntel) gameState.privateIntel = {};
@@ -2101,12 +2324,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     gameState.privateIntel[ownerId][targetId] = roleKey;
   }
 
+
   function recordRecentAbilityTarget(actorId, targetNickname) {
     if (!gameState?.players?.[actorId] || !targetNickname) return;
     const p = gameState.players[actorId];
     const prev = Array.isArray(p.recentAbilityTargets) ? p.recentAbilityTargets : [];
     p.recentAbilityTargets = [...prev, targetNickname].slice(-2);
   }
+
 
   function hasSubmittedNightAbility(actorId) {
     if (!gameState || gameState.phase !== 'NIGHT' || !actorId) return false;
@@ -2120,26 +2345,32 @@ input[type="text"]:focus { border-color: var(--amber); }
     return false;
   }
 
+
   function findTargetAbilityChainText(targetId, dayNum, viewerId = getCurrentPlayerId()) {
     const targetPlayer = gameState?.players?.[targetId];
     if (!targetPlayer) return null;
     const nick1 = targetPlayer.nickname;
+
 
     const viewer = viewerId ? gameState?.players?.[viewerId] : null;
     if (viewer && viewer.initialRole === 'DETECTIVE' && viewer.stolenByWizard) {
       return `[${nick1} -> 대상 없음]`;
     }
 
+
     let secondTargetId = null;
+
 
     const byPlayerAct = gameState.nightActionsByPlayer?.[targetId];
     if (byPlayerAct && byPlayerAct.targetId) {
       secondTargetId = byPlayerAct.targetId;
     }
 
+
     if (!secondTargetId && gameState.decoyNightActions?.[targetId]?.targetId) {
       secondTargetId = gameState.decoyNightActions[targetId].targetId;
     }
+
 
     if (!secondTargetId && Array.isArray(gameState.nightSuspicions)) {
       const susp = [...gameState.nightSuspicions]
@@ -2148,6 +2379,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       if (susp) secondTargetId = susp.targetId;
     }
 
+
     if (!secondTargetId && Array.isArray(gameState.abilityHistory)) {
       const hist = [...gameState.abilityHistory]
         .reverse()
@@ -2155,12 +2387,14 @@ input[type="text"]:focus { border-color: var(--amber); }
       if (hist) secondTargetId = hist.targetId;
     }
 
+
     if (secondTargetId && gameState.players[secondTargetId]) {
       const nick2 = gameState.players[secondTargetId].nickname;
       return `[${nick1} -> ${nick2}]`;
     }
     return `[${nick1} -> 대상 없음]`;
   }
+
 
   function recordDetectivePrivateLog(detectiveId, dayNum, targetId) {
     if (!detectiveId || !targetId) return;
@@ -2181,6 +2415,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     gameState.detectivePrivateLogs[detectiveId] = gameState.detectivePrivateLogs[detectiveId].slice(-4);
   }
 
+
   function refreshDetectiveLogsForNight(dayNum) {
     if (!gameState?.detectivePrivateLogs) return;
     Object.entries(gameState.detectivePrivateLogs).forEach(([detId, list]) => {
@@ -2194,6 +2429,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     });
   }
 
+
   function triggerGlobalAlert(title, body, bannerText = null) {
     if (!body) return;
     gameState.alertSeq = (gameState.alertSeq || 0) + 1;
@@ -2203,9 +2439,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     addLog(`📢 ${title}: ${body.replace(/\n/g, ' ')}`);
   }
 
+
   function getAlivePlayers() {
     return getOrderedAlivePlayerIds().map(id => gameState.players[id]);
   }
+
 
   function countTeams() {
     let evil = 0, good = 0;
@@ -2216,13 +2454,16 @@ input[type="text"]:focus { border-color: var(--amber); }
     return { evil, good };
   }
 
+
   function countAlivePresidents() {
     return getAlivePlayers().filter(p => p.role === 'PRESIDENT').length;
   }
 
+
   function countAliveMafia() {
     return getAlivePlayers().filter(p => p.role === 'MAFIA').length;
   }
+
 
   function canBossPromoteToMafia() {
     const alive = getAlivePlayers();
@@ -2230,10 +2471,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     return hasBoss && alive.length >= 5;
   }
 
+
   function checkWinCondition(announceParity = false) {
     const { evil, good } = countTeams();
     const aliveMafia = countAliveMafia();
     const alivePresidents = countAlivePresidents();
+
 
     if (aliveMafia === 0 && !canBossPromoteToMafia()) {
       gameState.phase = 'GAME_OVER';
@@ -2245,6 +2488,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       return true;
     }
 
+
     if (alivePresidents === 0 && evil > good) {
       gameState.phase = 'GAME_OVER';
       gameState.winner = 'EVIL';
@@ -2255,11 +2499,13 @@ input[type="text"]:focus { border-color: var(--amber); }
       return true;
     }
 
+
     if (announceParity && good === evil) {
       addLog(`⚠ [동수] 현재 생존 인원 악의 팀 ${evil}명 : 선의 팀 ${good}명 동일`);
     }
     return false;
   }
+
 
   /* ==================== SUSPICION, SEAL, DETECTIVE & NIGHT FLOW ==================== */
   function hasSuspicionAbility(actor) {
@@ -2270,16 +2516,19 @@ input[type="text"]:focus { border-color: var(--amber); }
     return actor.role === 'CITIZEN' || actor.role === 'GANGSTER';
   }
 
+
   function isSealedTonight(actor) {
     if (!actor || !gameState) return false;
     return actor.sealedNightDay === gameState.day;
   }
+
 
   function getObservedRoleForReporter(targetPlayer) {
     if (!targetPlayer) return 'CITIZEN';
     if (targetPlayer.role === 'DETECTIVE') return 'CITIZEN';
     return targetPlayer.role;
   }
+
 
   function getEffectiveApparentRole(actor) {
     if (!actor) return null;
@@ -2289,12 +2538,15 @@ input[type="text"]:focus { border-color: var(--amber); }
     return actor.role;
   }
 
+
   function canActorPerformNightRole(actor) {
     if (!actor || !actor.alive) return false;
     if (isSealedTonight(actor)) return false;
 
+
     const apparentRole = getEffectiveApparentRole(actor);
     if (!apparentRole) return false;
+
 
     if (apparentRole === 'ASSASSIN') {
       return Boolean(actor.assassinPendingNight || gameState?.hadDaytimeDeathForAssassin);
@@ -2308,12 +2560,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     return ['MAFIA', 'DOCTOR', 'BODYGUARD'].includes(apparentRole);
   }
 
+
   function isBodyguardBlockedTarget(actorId, targetId) {
     if (!gameState || !actorId || !targetId) return false;
     const prev = gameState.lastBodyguardTargetByActor?.[actorId];
     if (!prev) return false;
     return Boolean(prev.targetId === targetId && prev.day === gameState.day - 1);
   }
+
 
   function startNightPhase() {
     if (net.mode !== 'HOST') return;
@@ -2325,6 +2579,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       const apparentRole = getEffectiveApparentRole(p);
       p.assassinPendingNight = Boolean(p.alive && daytimeDeathOccurred && apparentRole === 'ASSASSIN');
     });
+
 
     const hasAliveActiveAssassin = Object.values(gameState.players || {}).some(p => p.alive && p.assassinPendingNight);
     const token = `night_${gameState.day}_${Date.now()}`;
@@ -2343,10 +2598,13 @@ input[type="text"]:focus { border-color: var(--amber); }
       : `🌙 ${gameState.day}일차 밤입니다.\n시간제한 없이 각자 능력을 사용하세요.\n사회자가 결과 정산을 누르면 밤이 종료됩니다.`;
     addLog(`[${gameState.day}일차 밤] 능력 사용 대기 시작${hasAliveActiveAssassin ? ' (암살자 능력 활성화)' : ''}`);
 
+
+    playHostSoundFile(SOUND_PATHS.CLOCKS);
     syncStateToFirebase();
     ensureLocalTimerBehavior();
     renderGame();
   }
+
 
   function resolveNightResults() {
     const settledNightDay = gameState.day;
@@ -2356,6 +2614,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const deadIds = new Set();
     if (!gameState.abilityHistory) gameState.abilityHistory = [];
     if (!gameState.lastBodyguardTargetByActor) gameState.lastBodyguardTargetByActor = {};
+
 
     const usedThisNight = new Set(
       gameState.abilityHistory.filter(a => a.phase === 'NIGHT' && a.day === gameState.day).map(a => a.actorId)
@@ -2373,8 +2632,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
     const orderIds = gameState.playerOrder || Object.keys(players);
     const allNightActions = Object.values(gameState.nightActionsByPlayer || {});
+
 
     const thugAct = allNightActions.find(a => a.role === 'THUG') || acts.THUG || null;
     if (thugAct && thugAct.targetId) {
@@ -2395,6 +2656,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         }
       }
     }
+
 
     if (Array.isArray(gameState.nightSuspicions) && gameState.nightSuspicions.length > 0) {
       const remainingSuspicions = [];
@@ -2417,6 +2679,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       });
       gameState.nightSuspicions = remainingSuspicions;
     }
+
 
     const mafiaActs = allNightActions.filter(a => a.role === 'MAFIA' && !isSealedTonight(players[a.actorId]));
     if (!mafiaActs.length && acts.MAFIA && !isSealedTonight(players[acts.MAFIA.actorId])) {
@@ -2441,6 +2704,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const bodyguardTargetId = bodyguardActive ? bodyguardAct.targetId : null;
     const isBgUsingAbility = Boolean(bodyguard && bodyguardActive);
 
+
     if (bodyguard && bodyguardActive && bodyguardTargetId) {
       gameState.lastBodyguardTargetByActor[bodyguard.id] = { targetId: bodyguardTargetId, day: gameState.day };
       const guardedPlayer = players[bodyguardTargetId];
@@ -2450,11 +2714,13 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     Object.values(gameState.decoyNightActions || {}).forEach(decoy => {
       if (!decoy || decoy.day !== gameState.day) return;
       const decoyActor = players[decoy.actorId];
       const decoyTarget = players[decoy.targetId];
       if (!decoyActor || !decoyActor.alive || !decoyActor.stolenByWizard || isSealedTonight(decoyActor) || !decoyTarget) return;
+
 
       const origRole = decoyActor.initialRole || decoyActor.displayRole || decoyActor.role;
       if (origRole === 'REPORTER' && !decoyActor.usedAbility) {
@@ -2482,6 +2748,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
     if (acts.WIZARD && acts.WIZARD.targetId && !isSealedTonight(players[acts.WIZARD.actorId])) {
       const wiz = players[acts.WIZARD.actorId];
       const target = players[acts.WIZARD.targetId];
@@ -2494,6 +2761,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         wiz.wizardStolenActiveNight = true;
         wiz.lives = (stolenRole === 'BODYGUARD') ? 2 : 1;
         if (stolenRole === 'POLITICIAN') wiz.publicRole = 'POLITICIAN';
+
 
         const replacementRole = stolenTeam === 'EVIL' ? 'GANGSTER' : 'CITIZEN';
         target.role = replacementRole;
@@ -2508,6 +2776,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     if (acts.REPORTER && acts.REPORTER.targetId && !isSealedTonight(players[acts.REPORTER.actorId])) {
       const rep = players[acts.REPORTER.actorId];
       const target = players[acts.REPORTER.targetId];
@@ -2521,6 +2790,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     if (acts.DETECTIVE && acts.DETECTIVE.targetId && !isSealedTonight(players[acts.DETECTIVE.actorId])) {
       const det = players[acts.DETECTIVE.actorId];
       const target = players[acts.DETECTIVE.targetId];
@@ -2532,7 +2802,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     refreshDetectiveLogsForNight(gameState.day);
+
 
     const killerByDeadId = {};
     const healedByDoctorIds = new Set();
@@ -2540,10 +2812,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     const bgHitQueueById = {};
     const guardedTargetHits = [];
 
+
     const pushBgHit = (bgPlayer, attackerKind, attackerNick) => {
       if (!bgHitQueueById[bgPlayer.id]) bgHitQueueById[bgPlayer.id] = [];
       bgHitQueueById[bgPlayer.id].push({ kind: attackerKind, attackerNick });
     };
+
 
     const orderedMafiaActs = [...mafiaActs].sort((a, b) => {
       const ia = orderIds.indexOf(a.actorId);
@@ -2551,16 +2825,19 @@ input[type="text"]:focus { border-color: var(--amber); }
       return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
     });
 
+
     orderedMafiaActs.forEach(mafiaAct => {
       const mafia = players[mafiaAct.actorId];
       const target = players[mafiaAct.targetId];
       if (!mafia || !mafia.alive || mafia.stolenByWizard || isSealedTonight(mafia) || !target || !target.alive) return;
+
 
       if (bodyguardActive && bodyguardTargetId === target.id && target.id !== bodyguard.id) {
         guardedTargetHits.push({ kind: 'MAFIA', targetId: target.id, attackerNick: mafia.nickname });
         addLog(`🛡 마피아(${mafia.nickname}) → 보호 대상 [${target.nickname}] 공격 (경호원 보호·치료 여부 판정 대기)`);
         return;
       }
+
 
       if (target.role === 'BOSS') {
         addLog(`🎩 보스(${target.nickname})는 마피아(${mafia.nickname})의 공격 면역!`);
@@ -2583,6 +2860,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
     if (doctorTargetId) {
       const docTarget = players[doctorTargetId];
       const isBgGuardingOther =
@@ -2591,6 +2869,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         bodyguardActive &&
         bodyguard?.id === docTarget.id &&
         bodyguardTargetId !== docTarget.id;
+
 
       if (docTarget && docTarget.alive && !isBgGuardingOther) {
         healedByDoctorIds.add(docTarget.id);
@@ -2610,6 +2889,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     const assassinActor = assassinAct?.targetId && assassinAct?.guessRole
       ? players[assassinAct.actorId]
       : null;
@@ -2625,6 +2905,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       !isSealedTonight(assassinActor) &&
       assassinTarget.role === assassinAct.guessRole
     );
+
 
     if (canAssassinAct) {
       if (bodyguardActive && bodyguardTargetId === assassinTarget.id && assassinTarget.id !== bodyguard.id) {
@@ -2650,6 +2931,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
     if (assassinActor) assassinActor.assassinPendingNight = false;
 
+
     if (bodyguardActive && bodyguardTargetId) {
       protectedByBodyguardIds.add(bodyguardTargetId);
       if (bodyguardTargetId !== bodyguard.id && deadIds.has(bodyguardTargetId)) {
@@ -2662,6 +2944,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
       addLog(`🛡 경호원(${bodyguard.nickname}) → [${players[bodyguardTargetId].nickname}] 보호`);
 
+
       if (bodyguardTargetId !== bodyguard.id && guardedTargetHits.length > 0) {
         let bgDamageFromTarget = 0;
         guardedTargetHits.forEach(hit => {
@@ -2671,6 +2954,7 @@ input[type="text"]:focus { border-color: var(--amber); }
             bgDamageFromTarget += 1;
           }
         });
+
 
         if (bgDamageFromTarget > 0) {
           bodyguard.lives = Math.max(0, (bodyguard.lives ?? 2) - bgDamageFromTarget);
@@ -2697,9 +2981,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       });
     }
 
+
     gameState.pendingSpecialDecision = null;
     Object.values(players).forEach(p => { p.assassinPendingNight = false; });
     gameState.hadDaytimeDeathForAssassin = false;
+
 
     const promotionNotices = [];
     const deadNames = [];
@@ -2713,6 +2999,15 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
+
+    const hadMafiaKill = Array.from(deadIds).some(id => killerByDeadId[id] === 'MAFIA');
+    if (hadMafiaKill) {
+      playHostSoundSequence([SOUND_PATHS.SHOTS, SOUND_PATHS.ROOSTER]);
+    } else {
+      playHostSoundFile(SOUND_PATHS.ROOSTER);
+    }
+
+
     gameState.lastNightDeathsCount = deadNames.length;
     gameState.day += 1;
     gameState.phase = 'DAY_DISCUSS';
@@ -2725,17 +3020,21 @@ input[type="text"]:focus { border-color: var(--amber); }
     gameState.accusedId = null;
     resetLocalSelection();
 
+
     const deathSummary = deadNames.length > 0
       ? `💀 간밤에 [${deadNames.join(', ')}]님이 사망했습니다.`
       : `🌅 간밤에는 아무도 사망하지 않았습니다.`;
+
 
     const uniqueAnnouncements = [...new Set(announcements)];
     const fullSummary = [deathSummary, ...promotionNotices, ...uniqueAnnouncements].join('\n');
     gameState.banner = `☀️ ${gameState.day}일차 낮 — 토론 시간입니다.\n${fullSummary}`;
     triggerGlobalAlert(`☀️ ${gameState.day}일차 아침 전체공지`, fullSummary);
 
+
     checkWinCondition(false);
   }
+
 
   function completeNightSettlementAfterSpecialDecision(killTarget) {
     if (!gameState || !gameState.pendingSpecialDecision) return;
@@ -2744,6 +3043,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const decider = players[spec.deciderId];
     const targetP = players[spec.targetId];
     const isMafiaDeciding = spec.kind === 'MAFIA_FOUND_ASSASSIN' || spec.kind === 'MAFIA_FOUND_EVIL';
+
 
     if (killTarget) {
       if (isMafiaDeciding) {
@@ -2782,10 +3082,12 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     gameState.pendingSpecialDecision = null;
     syncStateToFirebase();
     renderGame();
   }
+
 
   function handleDeathPromotions(deadPlayer, killerRole = null) {
     const alive = getAlivePlayers();
@@ -2809,6 +3111,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     const evilAlive = alive.filter(p => ROLE_DEFS[p.role].team === 'EVIL');
     if (evilAlive.length === 1 && evilAlive[0].role === 'ASSASSIN') {
       evilAlive[0].role = 'MAFIA';
@@ -2817,6 +3120,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
     return bossPromotedNotice;
   }
+
 
   /* ==================== DAY VOTE & JUDGE ==================== */
   function canJudgePreside(player) {
@@ -2830,9 +3134,11 @@ input[type="text"]:focus { border-color: var(--amber); }
     );
   }
 
+
   function getPublicJudge() {
     return getAlivePlayers().find(p => canJudgePreside(p)) || null;
   }
+
 
   function getTopVotedAliveIds(tally) {
     const entries = Object.entries(tally || {}).filter(([id, cnt]) => cnt > 0 && gameState.players[id]?.alive);
@@ -2841,6 +3147,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const topIds = entries.filter(e => e[1] === maxVotes).map(e => e[0]);
     return { maxVotes, topIds };
   }
+
 
   function startDayVoteOrJudge() {
     if (net.mode !== 'HOST') return;
@@ -2851,8 +3158,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     const queue = getOrderedAlivePlayerIds();
     if (queue.length === 0) return;
+
 
     gameState.phase = 'DAY_VOTE';
     gameState.voteQueue = queue;
@@ -2866,12 +3175,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     gameState.accusedId = null;
     resetLocalSelection();
 
+
     updateDayVoteBanner();
     setPhaseDeadline(TIMER_CONFIG.DAY_VOTE_TURN_SEC);
     syncStateToFirebase();
     ensureLocalTimerBehavior();
     renderGame();
   }
+
 
   function updateDayVoteBanner() {
     const voterId = gameState.voteQueue?.[gameState.voteQueueIndex];
@@ -2884,6 +3195,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     gameState.banner = `🗳 ${gameState.day}일차 순차 투표 (${turnNum}/${totalNum}번 차례)\n현재 투표자: [${voter.nickname}]${remText}\n본인 차례일 때 닉네임을 선택하고 [투표]를 누르세요.${judgeRefNote}`;
   }
 
+
   function advanceVoteTurn(skipped = false) {
     if (net.mode !== 'HOST') return;
     if (skipped) {
@@ -2891,6 +3203,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       const voter = gameState.players[voterId];
       if (voter) addLog(`⏭ [${voter.nickname}] 투표 건너뜀`);
     }
+
 
     gameState.voteQueueIndex += 1;
     while (
@@ -2900,10 +3213,12 @@ input[type="text"]:focus { border-color: var(--amber); }
       gameState.voteQueueIndex += 1;
     }
 
+
     if (gameState.voteQueueIndex >= gameState.voteQueue.length) {
       tallyDayVotes();
       return;
     }
+
 
     resetLocalSelection();
     const nextVoter = gameState.players[gameState.voteQueue[gameState.voteQueueIndex]];
@@ -2915,20 +3230,24 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderGame();
   }
 
+
   function buildReferenceVoteSummary(tally) {
     const entries = Object.entries(tally || {})
       .filter(([id, cnt]) => cnt > 0 && gameState.players[id]?.alive)
       .sort((a, b) => b[1] - a[1]);
 
+
     if (!entries.length) {
       return '참고 투표 결과: 득표자가 없습니다.';
     }
+
 
     const lines = entries.map(([id, cnt]) => `${gameState.players[id].nickname}: ${cnt}표`);
     const topVotes = entries[0][1];
     const topNames = entries.filter(([, cnt]) => cnt === topVotes).map(([id]) => gameState.players[id].nickname);
     return `참고 투표 결과 (${lines.join(', ')}) · 최다 득표: ${topNames.join(', ')} (${topVotes}표)`;
   }
+
 
   function enterPublicJudgeVerdict(targetId, customSummary = '') {
     const publicJudge = getPublicJudge();
@@ -2937,6 +3256,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       startNightPhase();
       return;
     }
+
 
     const refSummary = customSummary || buildReferenceVoteSummary(gameState.voteTally || {});
     gameState.referenceVoteSummary = refSummary;
@@ -2948,11 +3268,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     addLog(`⚖ 공개 판사(${publicJudge.nickname})가 최다 득표자 [${targetPlayer.nickname}]에 대한 사형 집행/무죄 선고 결정 대기`);
   }
 
+
   function tallyDayVotes() {
     if (net.mode !== 'HOST') return;
     clearActionFeedbackForPhase('VOTE_', gameState.day);
     const tally = gameState.voteTally || {};
     const publicJudge = getPublicJudge();
+
 
     if (publicJudge) {
       const { topIds } = getTopVotedAliveIds(tally);
@@ -2981,7 +3303,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     const { maxVotes, topIds } = getTopVotedAliveIds(tally);
+
 
     if (topIds.length === 0) {
       gameState.banner = '🗳 득표자가 없어 처형 없이 밤으로 넘어갑니다.';
@@ -2989,6 +3313,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       startNightPhase();
       return;
     }
+
 
     if (topIds.length > 1) {
       gameState.phase = 'TIE_DICE';
@@ -3005,6 +3330,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderGame();
   }
 
+
   function rollTieBreakerDice() {
     if (net.mode !== 'HOST') return;
     const cands = gameState.tieCandidates || [];
@@ -3014,6 +3340,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const face = diceFaces[Math.floor(Math.random() * 6)];
     const chosenName = gameState.players[chosenId]?.nickname || chosenId;
     addLog(`🎲 동점자 주사위 결과: ${face} [${chosenName}] 지목`);
+
 
     if (getPublicJudge()) {
       const names = cands.map(id => gameState.players[id]?.nickname).filter(Boolean).join(', ');
@@ -3026,10 +3353,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderGame();
   }
 
+
   function enterDefenseOrJudge(accusedId, votesCount) {
     gameState.accusedId = accusedId;
     gameState.defenseVotes = {};
     const accused = gameState.players[accusedId];
+
 
     if (accused && accused.role === 'JUDGE' && !accused.publicRole) {
       accused.publicRole = 'JUDGE';
@@ -3046,12 +3375,14 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     gameState.phase = 'FINAL_DEFENSE';
     setPhaseDeadline(TIMER_CONFIG.FINAL_DEFENSE_SEC);
     const vText = votesCount ? ` (${votesCount}표)` : '';
     gameState.banner = `🎤 최후 변론: [${accused.nickname}]${vText}\n아래 [👍 살리기] 또는 [👎 죽이기]를 선택하세요.`;
     addLog(`[최후 변론] ${accused.nickname}${vText} 찬반 투표 시작`);
   }
+
 
   function finalizeExecution(execute, customTargetId = null) {
     if (net.mode !== 'HOST') return;
@@ -3064,6 +3395,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       startNightPhase();
       return;
     }
+
 
     if (execute) {
       accused.alive = false;
@@ -3078,6 +3410,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       triggerGlobalAlert('🕊 무죄 선고', `[${accused.nickname}]님에게 무죄가 선고되어 생존합니다.`);
     }
 
+
     if (!checkWinCondition(false)) {
       startNightPhase();
     } else {
@@ -3086,6 +3419,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       renderGame();
     }
   }
+
 
   function submitJudgeDecision(decision) {
     const viewerId = getCurrentPlayerId();
@@ -3103,12 +3437,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     sendPlayerAction({ type: 'JUDGE_EXECUTE', decision, targetId: topTargetId }, viewerId);
   }
 
+
   /* ==================== HOST ACTION HANDLER ==================== */
   function handleHostAction(data) {
     if (net.mode !== 'HOST' || !gameState) return;
     const { playerId, type } = data;
     const actor = gameState.players[playerId];
     if (!actor || !actor.alive) return;
+
 
     if (type === 'NIGHT_SUBMIT' && gameState.phase === 'NIGHT') {
       if (!canActorPerformNightRole(actor)) return;
@@ -3118,9 +3454,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       const isAssassinActive = apparentRole === 'ASSASSIN' &&
         (actor.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
 
+
       if (actor.stolenByWizard) {
         if ((apparentRole === 'WIZARD' || apparentRole === 'REPORTER') && data.targetId === playerId) return;
         if (!isAssassinActive && apparentRole === 'BODYGUARD' && (data.targetId === playerId || isBodyguardBlockedTarget(playerId, data.targetId))) return;
+
 
         if (!gameState.decoyNightActions) gameState.decoyNightActions = {};
         gameState.decoyNightActions[playerId] = {
@@ -3130,6 +3468,7 @@ input[type="text"]:focus { border-color: var(--amber); }
           day: gameState.day
         };
 
+
         recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
         setPlayerActionFeedback(playerId, `[${gameState.players[data.targetId].nickname}]님에게 능력을 사용했습니다.`);
         addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[apparentRole]?.name || '능력'} 제출 완료 (강탈 위장 · 정산 시 반영)`);
@@ -3137,6 +3476,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         renderGame();
         return;
       }
+
 
       if (!isAssassinActive && hasSuspicionAbility(actor)) {
         if (!gameState.nightSuspicions) gameState.nightSuspicions = [];
@@ -3161,8 +3501,10 @@ input[type="text"]:focus { border-color: var(--amber); }
         return;
       }
 
+
       if ((actor.role === 'WIZARD' || actor.role === 'REPORTER') && data.targetId === playerId) return;
       if (!isAssassinActive && actor.role === 'BODYGUARD' && (data.targetId === playerId || isBodyguardBlockedTarget(playerId, data.targetId))) return;
+
 
       const actionRole = actor.role;
       const targetPlayer = gameState.players[data.targetId];
@@ -3186,7 +3528,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       recordRecentAbilityTarget(playerId, targetPlayer.nickname);
       setPlayerActionFeedback(playerId, `[${targetPlayer.nickname}]님에게 능력을 사용했습니다.`);
 
+
       addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[actionRole].name} 능력 사용 → [${targetPlayer.nickname}]`);
+
 
       if (!gameState.pendingSpecialDecision && !isSealedTonight(actor)) {
         if (
@@ -3228,6 +3572,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         }
       }
 
+
       syncStateToFirebase();
       renderGame();
     } else if (type === 'DAY_VOTE' && gameState.phase === 'DAY_VOTE') {
@@ -3237,6 +3582,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       const target = gameState.players[data.targetId];
       if (!target || !target.alive) return;
 
+
       gameState.voteTally[target.id] = (gameState.voteTally[target.id] || 0) + 1;
       gameState.voteHistory.push({ voterId: playerId, targetId: target.id });
       if (!gameState.abilityHistory) gameState.abilityHistory = [];
@@ -3244,6 +3590,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       gameState.voteCurrentRemaining -= 1;
       setPlayerActionFeedback(playerId, `[${target.nickname}]님에게 투표했습니다.`);
       addLog(`🗳 [${actor.nickname}] → [${target.nickname}] 투표`);
+
 
       if (gameState.voteCurrentRemaining <= 0) {
         advanceVoteTurn(false);
@@ -3284,8 +3631,10 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   /* ==================== TARGET GRID CYCLE TOGGLE & NOTE BADGE TOGGLE ==================== */
   let activeGuideRoleKey = 'MAFIA';
+
 
   function openRoleGuideModal(roleKey = 'MAFIA') {
     activeGuideRoleKey = ROLE_DEFS[roleKey] ? roleKey : 'MAFIA';
@@ -3294,10 +3643,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     if (modal) modal.style.display = 'flex';
   }
 
+
   function closeRoleGuideModal() {
     const modal = document.getElementById('modal-role-guide');
     if (modal) modal.style.display = 'none';
   }
+
 
   function renderRoleGuideModal() {
     const rd = ROLE_DEFS[activeGuideRoleKey] || ROLE_DEFS.MAFIA;
@@ -3306,8 +3657,10 @@ input[type="text"]:focus { border-color: var(--amber); }
     const body = document.getElementById('guide-role-body');
     if (!heading || !pills || !body) return;
 
+
     const teamBadge = rd.team === 'EVIL' ? '악의 팀' : '선의 팀';
     heading.innerText = `${rd.emoji} ${rd.name} · ${teamBadge}`;
+
 
     pills.innerHTML = Object.keys(ROLE_DEFS).map(key => {
       const item = ROLE_DEFS[key];
@@ -3315,9 +3668,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       return `<button type="button" class="guide-role-pill ${activeCls}" onclick="openRoleGuideModal('${key}')">${item.emoji} ${item.name}</button>`;
     }).join('');
 
+
     const stepsHtml = (rd.abilitySteps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
     const interHtml = (rd.interactions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
     const tipsHtml = (rd.tips || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+
 
     body.innerHTML = `
       <div class="guide-section">
@@ -3348,15 +3703,18 @@ input[type="text"]:focus { border-color: var(--amber); }
     `;
   }
 
+
   function isDeductionNoteLocked(viewerId) {
     if (!viewerId) return false;
     return Boolean(deductionNoteLockedByViewer[viewerId]);
   }
 
+
   function isDeductionNoteDeleteMode(viewerId) {
     if (!viewerId) return false;
     return Boolean(deductionNoteDeleteModeByViewer[viewerId]);
   }
+
 
   function toggleDeductionNoteLock() {
     const viewerId = getCurrentPlayerId();
@@ -3365,6 +3723,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderPlayerScreen(viewerId);
   }
 
+
   function toggleDeductionNoteDeleteMode() {
     const viewerId = getCurrentPlayerId();
     if (!viewerId) return;
@@ -3372,11 +3731,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderPlayerScreen(viewerId);
   }
 
+
   function getNextCycleRoleKey(currentKey) {
     const idx = TARGET_NOTE_CYCLE_ORDER.indexOf(currentKey || null);
     const nextIdx = (idx + 1) % TARGET_NOTE_CYCLE_ORDER.length;
     return TARGET_NOTE_CYCLE_ORDER[nextIdx];
   }
+
 
   function cycleDeductionNoteForTarget(viewerId, targetId) {
     if (!viewerId || !targetId || targetId === 'NONE') return null;
@@ -3391,6 +3752,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     return nextRole;
   }
 
+
   function clearDeductionNoteForTarget(viewerId, targetId) {
     if (!viewerId || !targetId) return false;
     if (deductionNotesByViewer[viewerId]?.[targetId]) {
@@ -3399,6 +3761,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
     return false;
   }
+
 
   function canViewerUseActiveTargetAction(viewerId) {
     if (!gameState || !viewerId) return false;
@@ -3419,12 +3782,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     return false;
   }
 
+
   function getSelectableCandidates(viewerId = getCurrentPlayerId()) {
     if (!gameState || !viewerId) return [];
     const alive = getAlivePlayers();
     const me = gameState.players[viewerId];
     if (!me) return [];
     const ph = gameState.phase;
+
 
     if (ph === 'NIGHT') {
       if (!me.alive || hasSubmittedNightAbility(viewerId) || !canActorPerformNightRole(me)) {
@@ -3440,9 +3805,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       return alive;
     }
 
+
     if (ph === 'DAY_VOTE') {
       return alive;
     }
+
 
     if (ph === 'JUDGE_EXECUTION' && canJudgePreside(me)) {
       const topId = gameState.accusedId;
@@ -3452,12 +3819,15 @@ input[type="text"]:focus { border-color: var(--amber); }
       return [];
     }
 
+
     return alive;
   }
+
 
   function selectPlayerTarget(targetId) {
     const viewerId = getCurrentPlayerId();
     if (!viewerId) return;
+
 
     if (isDeductionNoteDeleteMode(viewerId) && targetId && targetId !== 'NONE') {
       const removed = clearDeductionNoteForTarget(viewerId, targetId);
@@ -3472,16 +3842,19 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     if (gameState?.phase === 'JUDGE_EXECUTION' && gameState.players[viewerId]?.alive) {
       selectedTargetId = gameState.accusedId || targetId;
       document.querySelectorAll('.player-target-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.targetId === selectedTargetId));
       return;
     }
 
+
     const canActiveAction = canViewerUseActiveTargetAction(viewerId);
     const alreadyUsedAbilityThisAction =
       (gameState?.phase === 'NIGHT' && hasSubmittedNightAbility(viewerId)) ||
       Boolean(selectedTargetId && selectedTargetId === targetId && canActiveAction);
+
 
     if (!canActiveAction || alreadyUsedAbilityThisAction) {
       if (targetId && targetId !== 'NONE') {
@@ -3503,9 +3876,11 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     selectedTargetId = targetId;
     document.querySelectorAll('.player-target-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.targetId === targetId));
   }
+
 
   function submitDefenseChoice(choice) {
     const viewerId = getCurrentPlayerId();
@@ -3530,6 +3905,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     showBriefNoticeAck(choice === 'UP' ? '👍 살리기에 투표했습니다.' : '👎 죽이기에 투표했습니다.');
   }
 
+
   function renderPlayerTargetGrid() {
     const viewerId = getCurrentPlayerId();
     const grid = document.getElementById('player-target-grid');
@@ -3543,6 +3919,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const myNotes = deductionNotesByViewer[viewerId] || {};
     const isNightSubmitted = ph === 'NIGHT' && hasSubmittedNightAbility(viewerId);
 
+
     const isMySpecialDecision = Boolean(
       !isDead &&
       ph === 'NIGHT' &&
@@ -3550,6 +3927,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       gameState.pendingSpecialDecision.deciderId === viewerId
     );
     defense.style.display = (ph === 'FINAL_DEFENSE' && !isDead && viewerId !== gameState.accusedId) || isMySpecialDecision ? 'flex' : 'none';
+
 
     const isPublicJudgeDeciding = Boolean(
       !isDead &&
@@ -3574,11 +3952,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     if (checkRoleBtn) checkRoleBtn.style.display = 'block';
     grid.style.display = 'grid';
 
+
     const isDayVotePhase = ph === 'DAY_VOTE';
     const showActionBtn = ph === 'DAY_VOTE' || ph === 'NIGHT';
     useBtn.style.display = showActionBtn ? 'block' : 'none';
 
+
     useBtn.innerText = isDayVotePhase ? '🗳 투표' : '⚡ 능력';
+
 
     const isMyVoteTurn = gameState.voteQueue?.[gameState.voteQueueIndex] === viewerId && gameState.voteCurrentRemaining > 0;
     const canUse =
@@ -3586,7 +3967,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       ((ph === 'NIGHT' && !isNightSubmitted && me && canActorPerformNightRole(me)) ||
       (ph === 'DAY_VOTE' && isMyVoteTurn));
 
+
     useBtn.disabled = !canUse;
+
 
     const candidates = getSelectableCandidates(viewerId);
     if (!candidates.length) {
@@ -3599,6 +3982,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     } else if (!candidates.some(p => p.id === selectedTargetId)) {
       selectedTargetId = null;
     }
+
 
     grid.innerHTML = candidates.map(p => {
       const rawNote = myNotes[p.id];
@@ -3616,6 +4000,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     }).join('');
   }
 
+
   function renderTargetNoteToolbar(viewerId) {
     const lockBtn = document.getElementById('btn-toggle-note-lock');
     const delBtn = document.getElementById('btn-toggle-note-delete');
@@ -3631,12 +4016,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function onClickCycleGuessRole() {
     guessRoleIndex = (guessRoleIndex + 1) % GUESSABLE_ROLES.length;
     const rKey = GUESSABLE_ROLES[guessRoleIndex];
     const rd = ROLE_DEFS[rKey];
     document.getElementById('rolling-guess-name').innerText = `${rd.emoji} ${rd.name}`;
   }
+
 
   function onClickUseAbility() {
     const viewerId = getCurrentPlayerId();
@@ -3647,7 +4034,9 @@ input[type="text"]:focus { border-color: var(--amber); }
       return;
     }
 
+
     const ph = gameState.phase;
+
 
     if (ph === 'NIGHT') {
       if (hasSubmittedNightAbility(viewerId)) return;
@@ -3703,10 +4092,12 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function showBriefNoticeAck(msg) {
     const el = document.getElementById('player-notice-text');
     if (el) el.innerText = msg;
   }
+
 
   function onClickSecretRoleCheck() {
     const viewerId = getCurrentPlayerId();
@@ -3714,12 +4105,14 @@ input[type="text"]:focus { border-color: var(--amber); }
     const me = gameState.players[viewerId];
     if (!me) return;
 
+
     const shownRoleKey = gameState.phase === 'GAME_OVER'
       ? (me.initialRole || me.displayRole || me.role)
       : (me.displayRole || me.role);
     const rd = ROLE_DEFS[shownRoleKey];
     if (!rd) return;
     let countText = '';
+
 
     if (!me.alive) {
       countText = ' · 상태: 사망(행동 불가)';
@@ -3749,11 +4142,14 @@ input[type="text"]:focus { border-color: var(--amber); }
       countText = ' · 횟수: 공개 후 참고투표 + 최다 득표자 1명 사형판결/사형없음 결정';
     }
 
+
     const lines = [`${rd.emoji} ${rd.name} · ${rd.desc}${countText}`];
+
 
     const toast = document.getElementById('secret-role-toast');
     toast.innerText = lines.join('\n');
     toast.classList.add('visible');
+
 
     if (secretToastTimer) clearTimeout(secretToastTimer);
     secretToastTimer = setTimeout(() => {
@@ -3761,6 +4157,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       toast.innerText = '';
     }, TIMER_CONFIG.SECRET_ROLE_TOAST_MS);
   }
+
 
   /* ==================== RENDERING ==================== */
   function renderGame() {
@@ -3775,6 +4172,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     const phaseIcon = document.getElementById('player-phase-icon');
     if (phaseIcon) phaseIcon.innerText = isDay ? '☀️' : '🌙';
 
+
     const phaseLabels = {
       DAY_INTRO: `${gameState.day}일차 낮 · 자기소개`,
       NIGHT: `${gameState.day}일차 밤`,
@@ -3788,6 +4186,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     document.getElementById('hud-phase').innerText = phaseLabels[gameState.phase] || gameState.phase;
     updateTimerDisplay();
 
+
     if (gameState.alertSeq && gameState.alertSeq > lastAlertSeq && gameState.alertBody) {
       lastAlertSeq = gameState.alertSeq;
       document.getElementById('modal-alert-title').innerText = gameState.alertTitle || '📢 전체공지';
@@ -3798,6 +4197,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       modal.classList.toggle('night', !isDay);
       document.getElementById('modal-alert').style.display = 'flex';
     }
+
 
     if (net.mode === 'HOST') {
       document.getElementById('hud-identity').innerText = `👑 사회자 전용 화면 · 방 코드: ${net.roomId}`;
@@ -3811,11 +4211,13 @@ input[type="text"]:focus { border-color: var(--amber); }
     }
   }
 
+
   function renderPlayerScreen(viewerId = getCurrentPlayerId()) {
     if (!viewerId) return;
     const me = gameState.players[viewerId];
     const spec = gameState.pendingSpecialDecision;
     const isMySpecialDecider = Boolean(me?.alive && gameState.phase === 'NIGHT' && spec && spec.deciderId === viewerId);
+
 
     if (isMySpecialDecider) {
       const targetP = gameState.players[spec.targetId];
@@ -3827,11 +4229,14 @@ input[type="text"]:focus { border-color: var(--amber); }
       document.getElementById('player-notice-text').innerText = gameState.banner || '';
     }
 
+
     renderBelowNoticeActionStatus(viewerId);
+
 
     const intelBar = document.getElementById('private-intel-bar');
     const intelItems = [];
     const apparentRole = getEffectiveApparentRole(me);
+
 
     const rawDetLogs = gameState.detectivePrivateLogs?.[viewerId] || [];
     const detLogs = Array.isArray(rawDetLogs) ? rawDetLogs.slice(-2) : [];
@@ -3848,6 +4253,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       });
     }
 
+
     const combinedIntel = gameState.privateIntel?.[viewerId] || {};
     Object.entries(combinedIntel).forEach(([tid, rKey]) => {
       const p = gameState.players[tid];
@@ -3861,6 +4267,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       `);
     });
 
+
     if (intelItems.length > 0) {
       intelBar.style.display = 'flex';
       intelBar.innerHTML = intelItems.join('');
@@ -3869,8 +4276,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       intelBar.innerHTML = '';
     }
 
+
     renderPlayerTargetGrid();
     renderTargetNoteToolbar(viewerId);
+
 
     const deadLog = document.getElementById('dead-spectator-log');
     const deadLogContent = document.getElementById('dead-spectator-log-content');
@@ -3878,6 +4287,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       deadLog.style.display = me && !me.alive ? 'block' : 'none';
       deadLogContent.innerHTML = (gameState.logs || []).map(line => `<div>• ${escapeHtml(line)}</div>`).join('');
     }
+
 
     const isAssassinActive = me && me.alive && apparentRole === 'ASSASSIN' &&
       (me.assassinPendingNight || gameState.hadDaytimeDeathForAssassin);
@@ -3887,18 +4297,22 @@ input[type="text"]:focus { border-color: var(--amber); }
       !hasSubmittedNightAbility(viewerId)
     );
 
+
     document.getElementById('btn-guess-role').style.display = showAssassinGuess ? 'block' : 'none';
     document.getElementById('rolling-guess-box').style.display = showAssassinGuess ? 'flex' : 'none';
   }
+
 
   function renderHostScreen() {
     document.getElementById('host-banner').innerText = gameState.banner || '';
     syncHostCollapsibleSections();
     syncOrderLockUi();
 
+
     const board = document.getElementById('host-players-board');
     const orderIds = gameState.playerOrder || Object.keys(gameState.players);
     board.innerHTML = '';
+
 
     let maxSuspicion = 0;
     orderIds.forEach(id => {
@@ -3912,6 +4326,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       : [];
     const mostSuspectedIds = new Set(mostSuspectedPlayers.map(p => p.id));
 
+
     const mostSuspectedBar = document.getElementById('host-most-suspected-bar');
     if (mostSuspectedBar) {
       if (mostSuspectedPlayers.length > 0) {
@@ -3922,8 +4337,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     }
 
+
     let activeNightActorsCount = 0;
     let submittedNightActorsCount = 0;
+
 
     orderIds.forEach((id, idx) => {
       const p = gameState.players[id];
@@ -3952,6 +4369,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       if (p.publicRole === 'JUDGE') tags.push('<span class="tag public">⚖️ 판사(공개·최다득표 1명 판결)</span>');
       tags.push(`<span class="tag ${rd.team === 'EVIL' ? 'evil' : 'good'}">${rd.emoji} ${rd.name}</span>`);
 
+
       if (gameState.phase === 'NIGHT' && p.alive && canActorPerformNightRole(p)) {
         activeNightActorsCount++;
         if (hasSubmittedNightAbility(p.id)) {
@@ -3961,6 +4379,7 @@ input[type="text"]:focus { border-color: var(--amber); }
           tags.push('<span class="tag">⏳ 대기중</span>');
         }
       }
+
 
       const recentTargets = Array.isArray(p.recentAbilityTargets) ? p.recentAbilityTargets.slice(-2) : [];
       const hasNightAbility = [
@@ -3975,12 +4394,14 @@ input[type="text"]:focus { border-color: var(--amber); }
         tags.push('<span class="tag">[미사용]</span>');
       }
 
+
       if (gameState.phase === 'DAY_VOTE') {
         const cnt = gameState.voteTally?.[p.id] || 0;
         if (cnt > 0) tags.push(`<span class="tag">득표 ${cnt}</span>`);
         const curVoterId = gameState.voteQueue?.[gameState.voteQueueIndex];
         if (curVoterId === p.id) tags.push('<span class="tag public">🗳 투표 차례</span>');
       }
+
 
       const card = document.createElement('div');
       card.className = `player-card ${!p.alive ? 'dead' : ''} ${hostOrderLocked ? 'order-locked' : ''} ${isMostSuspected ? 'most-suspected' : ''}`;
@@ -3995,8 +4416,10 @@ input[type="text"]:focus { border-color: var(--amber); }
       board.appendChild(card);
     });
 
+
     const box = document.getElementById('host-control-panel');
     const ph = gameState.phase;
+
 
     if (ph === 'DAY_INTRO') {
       box.innerHTML = `
@@ -4063,11 +4486,13 @@ input[type="text"]:focus { border-color: var(--amber); }
         </div>`;
     }
 
+
     document.getElementById('game-log-box').innerHTML = `
       <div style="font-weight:900;color:#93c5fd;margin-bottom:6px;">진행 로그</div>
       ${(gameState.logs || []).map(line => `<div>• ${escapeHtml(line)}</div>`).join('')}
     `;
   }
+
 
   function hostForceSettleNight() {
     if (net.mode !== 'HOST') return;
@@ -4079,6 +4504,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     renderGame();
   }
 
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -4086,6 +4512,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+
 
   Object.assign(window, {
     triggerHostGoogleLogin,
