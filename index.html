@@ -922,15 +922,15 @@ input[type="text"]:focus { border-color: var(--amber); }
       abilitySteps: [
         '밤에 제거할 대상 닉네임을 선택합니다.',
         '[⚡ 능력] 버튼을 누르면 밤 정산 시 대상 제거가 시도됩니다.',
-        '의사 치료, 보디가드 보호, 대상이 보스인 경우 등 방어/면역 조건이 없으면 아침에 대상이 사망합니다.'
+        '의사 치료, 경호원 보호, 대상이 보스인 경우 등 방어/면역 조건이 없으면 아침에 대상이 사망합니다.'
       ],
       interactions: [
         '🎩 보스: 보스는 마피아의 밤 공격에 면역이며, 마피아 사망 시 생존자 5명 이상 조건이면 보스가 마피아로 승계됩니다.',
-        '🩺 의사 & 🛡 보디가드: 같은 대상을 치료하거나 보호하면 공격이 막히거나 보디가드 목숨이 깎입니다.',
+        '🩺 의사 & 🛡 경호원: 같은 대상을 치료하거나 보호하면 공격이 막히거나 경호원 목숨이 깎입니다.',
         '🥊 깡패: 깡패가 능력을 써서 타겟이 악의 팀임을 확인하면 깡패와 타겟이 서로 아는 것으로 체크됩니다.'
       ],
       tips: [
-        '낮 토론에서는 선의 팀의 추론을 흐리고 의사·보디가드·기자의 정체를 유도하세요.',
+        '낮 토론에서는 선의 팀의 추론을 흐리고 의사·경호원·기자의 정체를 유도하세요.',
         '악의 팀은 대통령이 죽고 악의 팀 인원이 과반수 이상일 때 승리하므로 무리한 단독 노출을 피하세요.'
       ]
     },
@@ -963,7 +963,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         '⚖ 낮 처형/즉결처분: 낮 투표 처형 또는 판사의 즉결처분으로 누군가 죽은 날 밤 암살자 능력이 활성화됩니다.'
       ],
       tips: [
-        '의사·보디가드·판사·기자·대통령 같은 핵심 직업을 정확히 짚어내면 선의 팀을 단번에 흔들 수 있습니다.'
+        '의사·경호원·판사·기자·대통령 같은 핵심 직업을 정확히 짚어내면 선의 팀을 단번에 흔들 수 있습니다.'
       ]
     },
     GANGSTER: {
@@ -1017,18 +1017,18 @@ input[type="text"]:focus { border-color: var(--amber); }
     },
     PRESIDENT: {
       name: '대통령', team: 'GOOD', emoji: '🎖️',
-      desc: '밤에 익명 [의심]을 사용하며, 보디가드가 대통령을 보호하면 보디가드에게 누가 대통령인지 표시되는 선의 팀 핵심 인물입니다.',
-      summary: '밤마다 1명을 익명으로 의심할 수 있습니다. 보디가드가 대통령을 보호하면 보디가드에게 대통령의 정체가 비공개로 표시됩니다(대통령은 모름). 대통령이 생존해 있는 동안에는 악의 팀이 승리할 수 없습니다.',
+      desc: '밤에 익명 [의심]을 사용하며, 경호원가 대통령을 보호하면 경호원에게 누가 대통령인지 표시되는 선의 팀 핵심 인물입니다.',
+      summary: '밤마다 1명을 익명으로 의심할 수 있습니다. 경호원가 대통령을 보호하면 경호원에게 대통령의 정체가 비공개로 표시됩니다(대통령은 모름). 대통령이 생존해 있는 동안에는 악의 팀이 승리할 수 없습니다.',
       abilitySteps: [
         '밤에 생존자 1명을 선택해 [⚡ 능력]을 사용하면 익명으로 의심 횟수를 누적합니다.',
-        '보디가드가 밤에 대통령을 보호하면 보디가드 화면에 대통령 정체가 표시됩니다.'
+        '경호원가 밤에 대통령을 보호하면 경호원 화면에 대통령 정체가 표시됩니다.'
       ],
       interactions: [
-        '🛡 보디가드: 보디가드가 대통령을 보호하면 보디가드에게만 대통령이 누구인지 비공개 표시됩니다.',
+        '🛡 경호원: 경호원가 대통령을 보호하면 경호원에게만 대통령이 누구인지 비공개 표시됩니다.',
         '🏆 승리 조건: 대통령이 사망하고 악의 팀 인원이 과반수 이상이 되면 악의 팀이 승리합니다.'
       ],
       tips: [
-        '보디가드가 대통령의 정체를 확인한 뒤 연속 보호를 이어가면 악의 팀의 승리 조건을 원천 봉쇄할 수 있습니다.'
+        '경호원가 대통령의 정체를 확인한 뒤 연속 보호를 이어가면 악의 팀의 승리 조건을 원천 봉쇄할 수 있습니다.'
       ]
     },
     DETECTIVE: {
@@ -1056,7 +1056,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         '[⚡ 능력]을 누르면 밤 정산 시 해당 대상에 대한 마피아 공격이 치료됩니다.'
       ],
       interactions: [
-        '🛡 보디가드: 보디가드 공격 시 마피아 공격 후 의사 치료가 들어가면 목숨 1로 생존할 수 있습니다.',
+        '🛡 경호원: 경호원 공격 시 마피아 공격 후 의사 치료가 들어가면 목숨 1로 생존할 수 있습니다.',
         '🔪 마피아 / 🥷🏻 암살자: 마피아 공격은 치료 가능하며, 암살자 공격은 의사 치료 대상에서 제외됩니다.'
       ],
       tips: [
@@ -1064,17 +1064,17 @@ input[type="text"]:focus { border-color: var(--amber); }
       ]
     },
     BODYGUARD: {
-      name: '보디가드', team: 'GOOD', emoji: '🛡️',
+      name: '경호원', team: 'GOOD', emoji: '🛡️',
       desc: '목숨 2개를 보유하고, 밤에 능력을 사용하면 모든 치료·공격·능력을 회피하는 선의 팀 경호원입니다.',
       summary: '기본 목숨이 2개입니다. 능력을 사용하면 모든 치료·공격·능력을 회피합니다. 능력을 쓰지 않은 상태에서는 마피아나 암살자의 지목을 받으면 목숨이 차감됩니다.',
       abilitySteps: [
         '밤에 보호할 대상을 선택합니다(직전 밤과 같은 대상 불가, 하룻밤 건너뛰면 다시 선택 가능).',
-        '[⚡ 능력]을 사용하면 그날 밤 대상 보호와 함께 보디가드 본인은 치료·공격·능력을 전부 회피합니다.'
+        '[⚡ 능력]을 사용하면 그날 밤 대상 보호와 함께 경호원 본인은 치료·공격·능력을 전부 회피합니다.'
       ],
       interactions: [
         '마피아 공격 → 의사 치료 → 암살자 공격 순서: 마피아가 공격하고 의사가 치료한 뒤 암살자가 공격하면 목숨 1로 생존합니다.',
         '💨 능력 사용 시 전체 회피: 능력을 쓴 밤에는 치료·공격·능력 대상이 되어도 모두 회피합니다.',
-        '🎖️ 대통령: 대통령을 보호하면 보디가드에게 누가 대통령인지 표시됩니다(대통령은 모름).',
+        '🎖️ 대통령: 대통령을 보호하면 경호원에게 누가 대통령인지 표시됩니다(대통령은 모름).',
         '선택한 대상이 공격을 받으면 대신 목숨이 차감됩니다.'
       ],
       tips: [
@@ -2440,7 +2440,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       const guardedPlayer = players[bodyguardTargetId];
       if (guardedPlayer && guardedPlayer.role === 'PRESIDENT' && guardedPlayer.id !== bodyguard.id) {
         recordPrivateIntel(bodyguard.id, guardedPlayer.id, 'PRESIDENT');
-        addLog(`🛡🎖️ 보디가드(${bodyguard.nickname})가 대통령(${guardedPlayer.nickname})을 보호해 대통령 정체를 확인했습니다.`);
+        addLog(`🛡🎖️ 경호원(${bodyguard.nickname})가 대통령(${guardedPlayer.nickname})을 보호해 대통령 정체를 확인했습니다.`);
       }
     }
 
@@ -2472,7 +2472,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         addLog(`🪄🎭 [강탈 마법사 위장 정산] [${decoyActor.nickname}] 1/1회 소모 (실제 강탈 효과 없음)`);
       } else if (origRole === 'BODYGUARD') {
         gameState.lastBodyguardTargetByActor[decoyActor.id] = { targetId: decoyTarget.id, day: gameState.day };
-        addLog(`🛡🎭 [강탈 보디가드 위장 정산] [${decoyActor.nickname}] 대상 선택 완료 (보호/회피 효과 없음)`);
+        addLog(`🛡🎭 [강탈 경호원 위장 정산] [${decoyActor.nickname}] 대상 선택 완료 (보호/회피 효과 없음)`);
       }
     });
 
@@ -2552,7 +2552,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 
       if (bodyguardActive && bodyguardTargetId === target.id && target.id !== bodyguard.id) {
         guardedTargetHits.push({ kind: 'MAFIA', targetId: target.id, attackerNick: mafia.nickname });
-        addLog(`🛡 마피아(${mafia.nickname}) → 보호 대상 [${target.nickname}] 공격 (보디가드 보호·치료 여부 판정 대기)`);
+        addLog(`🛡 마피아(${mafia.nickname}) → 보호 대상 [${target.nickname}] 공격 (경호원 보호·치료 여부 판정 대기)`);
         return;
       }
 
@@ -2565,7 +2565,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         (target.lives || 0) > 0
       ) {
         if (isBgUsingAbility && bodyguard?.id === target.id) {
-          addLog(`🛡💨 보디가드(${target.nickname}) 능력 사용 중이라 마피아(${mafia.nickname}) 공격 회피`);
+          addLog(`🛡💨 경호원(${target.nickname}) 능력 사용 중이라 마피아(${mafia.nickname}) 공격 회피`);
         } else {
           pushBgHit(target, 'MAFIA', mafia.nickname);
           addLog(`🔪🛡 [${target.nickname}] 마피아(${mafia.nickname}) 공격 대기`);
@@ -2600,7 +2600,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         }
         addLog(`🩺 의사(${players[doctorAct.actorId]?.nickname || '의사'}) → [${docTarget.nickname}] 치료`);
       } else if (isBgGuardingOther) {
-        addLog(`🩺🛡 [${docTarget.nickname}] 보디가드가 능력을 사용해 이동 중이므로 의사 치료 미적용`);
+        addLog(`🩺🛡 [${docTarget.nickname}] 경호원가 능력을 사용해 이동 중이므로 의사 치료 미적용`);
       }
     }
 
@@ -2623,7 +2623,7 @@ input[type="text"]:focus { border-color: var(--amber); }
     if (canAssassinAct) {
       if (bodyguardActive && bodyguardTargetId === assassinTarget.id && assassinTarget.id !== bodyguard.id) {
         guardedTargetHits.push({ kind: 'ASSASSIN', targetId: assassinTarget.id, attackerNick: assassinActor.nickname });
-        addLog(`🛡 암살자(${assassinActor.nickname}) → 보호 대상 [${assassinTarget.nickname}] 공격 (보디가드 보호·목숨 차감 대기)`);
+        addLog(`🛡 암살자(${assassinActor.nickname}) → 보호 대상 [${assassinTarget.nickname}] 공격 (경호원 보호·목숨 차감 대기)`);
       } else if (
         assassinTarget.role === 'BODYGUARD' &&
         !assassinTarget.stolenByWizard &&
@@ -2631,7 +2631,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         (assassinTarget.lives || 0) > 0
       ) {
         if (isBgUsingAbility && bodyguard?.id === assassinTarget.id) {
-          addLog(`🛡💨 보디가드(${assassinTarget.nickname}) 능력 사용 중이라 암살자(${assassinActor.nickname}) 공격 회피`);
+          addLog(`🛡💨 경호원(${assassinTarget.nickname}) 능력 사용 중이라 암살자(${assassinActor.nickname}) 공격 회피`);
         } else {
           pushBgHit(assassinTarget, 'ASSASSIN', assassinActor.nickname);
           addLog(`🥷🏻🛡 [${assassinTarget.nickname}] 암살자(${assassinActor.nickname}) 공격 대기`);
@@ -2652,15 +2652,15 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
       if (bgHitQueueById[bodyguard.id]?.length) {
         delete bgHitQueueById[bodyguard.id];
-        addLog(`🛡💨 보디가드(${bodyguard.nickname}) 능력 사용으로 공격 회피 (목숨 유지: ${bodyguard.lives})`);
+        addLog(`🛡💨 경호원(${bodyguard.nickname}) 능력 사용으로 공격 회피 (목숨 유지: ${bodyguard.lives})`);
       }
-      addLog(`🛡 보디가드(${bodyguard.nickname}) → [${players[bodyguardTargetId].nickname}] 보호`);
+      addLog(`🛡 경호원(${bodyguard.nickname}) → [${players[bodyguardTargetId].nickname}] 보호`);
 
       if (bodyguardTargetId !== bodyguard.id && guardedTargetHits.length > 0) {
         let bgDamageFromTarget = 0;
         guardedTargetHits.forEach(hit => {
           if (hit.kind === 'MAFIA' && healedByDoctorIds.has(hit.targetId)) {
-            addLog(`🩺🛡 [${players[hit.targetId].nickname}] 마피아 공격을 의사가 치료하여 보디가드(${bodyguard.nickname}) 목숨 차감 면제`);
+            addLog(`🩺🛡 [${players[hit.targetId].nickname}] 마피아 공격을 의사가 치료하여 경호원(${bodyguard.nickname}) 목숨 차감 면제`);
           } else {
             bgDamageFromTarget += 1;
           }
@@ -2668,11 +2668,11 @@ input[type="text"]:focus { border-color: var(--amber); }
 
         if (bgDamageFromTarget > 0) {
           bodyguard.lives = Math.max(0, (bodyguard.lives ?? 2) - bgDamageFromTarget);
-          announcements.push(`🛡보디가드 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
-          addLog(`🛡 보디가드 [${bodyguard.nickname}] 보호 대상 피격으로 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
+          announcements.push(`🛡경호원 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
+          addLog(`🛡 경호원 [${bodyguard.nickname}] 보호 대상 피격으로 목숨 ${bgDamageFromTarget} 차감 (남은 목숨: ${bodyguard.lives})`);
           if (bodyguard.lives <= 0) {
             deadIds.add(bodyguard.id);
-            addLog(`💀 보디가드 [${bodyguard.nickname}] 목숨 0 → 사망`);
+            addLog(`💀 경호원 [${bodyguard.nickname}] 목숨 0 → 사망`);
           }
         }
       }
@@ -2682,11 +2682,11 @@ input[type="text"]:focus { border-color: var(--amber); }
         if (!bgPlayer || !bgPlayer.alive || !hits?.length) return;
         const dmgCount = hits.length;
         bgPlayer.lives = Math.max(0, (bgPlayer.lives ?? 2) - dmgCount);
-        announcements.push(`🛡보디가드 목숨 ${dmgCount} 차감 (남은 목숨: ${bgPlayer.lives})`);
-        addLog(`🛡 보디가드 [${bgPlayer.nickname}] 피해 ${dmgCount} (남은 목숨: ${bgPlayer.lives})`);
+        announcements.push(`🛡경호원 목숨 ${dmgCount} 차감 (남은 목숨: ${bgPlayer.lives})`);
+        addLog(`🛡 경호원 [${bgPlayer.nickname}] 피해 ${dmgCount} (남은 목숨: ${bgPlayer.lives})`);
         if (bgPlayer.lives <= 0) {
           deadIds.add(bgPlayer.id);
-          addLog(`💀 보디가드 [${bgPlayer.nickname}] 목숨 0 → 사망`);
+          addLog(`💀 경호원 [${bgPlayer.nickname}] 목숨 0 → 사망`);
         }
       });
     }
