@@ -2239,7 +2239,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       return true;
     }
 
-    if (alivePresidents === 0 && evil >= good) {
+    if (alivePresidents === 0 && evil > good) {
       gameState.phase = 'GAME_OVER';
       gameState.winner = 'EVIL';
       setPhaseDeadline(0);
@@ -4111,4 +4111,3 @@ input[type="text"]:focus { border-color: var(--amber); }
 </script>
 </body>
 </html>
-
