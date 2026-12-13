@@ -952,11 +952,13 @@ input[type="text"]:focus { border-color: var(--amber); }
   const googleProvider = new GoogleAuthProvider();
 
 
-  const SOUND_PATHS = {
-    CLOCKS: './clocks.mp3',
-    SHOTS: './shots.mp3',
-    ROOSTER: './rooster.mp3'
-  };
+const SOUND_PATHS = {
+  CLOCKS: './clocks.mp3',
+  SHOTS: './shots.mp3',
+  ROOSTER: './rooster.mp3',
+  BREAKING: './breaking.mp3'
+};
+
 
   function playHostSoundFile(src) {
     if (net.mode !== 'HOST' || !src) return Promise.resolve();
@@ -2475,39 +2477,41 @@ input[type="text"]:focus { border-color: var(--amber); }
   }
 
 
-  function checkWinCondition(announceParity = false) {
-    const { evil, good } = countTeams();
-    const aliveMafia = countAliveMafia();
-    const alivePresidents = countAlivePresidents();
+function checkWinCondition(announceParity = false) {
+  const { evil, good } = countTeams();
+  const aliveMafia = countAliveMafia();
+  const alivePresidents = countAlivePresidents();
 
 
-    if (aliveMafia === 0 && !canBossPromoteToMafia()) {
-      gameState.phase = 'GAME_OVER';
-      gameState.winner = 'GOOD';
-      setPhaseDeadline(0);
-      const revealLines = Object.values(gameState.players).map(p => `${p.nickname}: ${ROLE_DEFS[p.initialRole || p.role].emoji} ${ROLE_DEFS[p.initialRole || p.role].name}`);
-      gameState.banner = `선의 팀 승리!\n\n[전체 직업 공개]\n${revealLines.join('\n')}`;
-      triggerGlobalAlert('선의 팀 승리!', `마피아가 모두 제거되었고 보스가 마피아로 승계하지 못했습니다.\n\n${revealLines.join('\n')}`);
-      return true;
-    }
-
-
-    if (alivePresidents === 0 && evil > good) {
-      gameState.phase = 'GAME_OVER';
-      gameState.winner = 'EVIL';
-      setPhaseDeadline(0);
-      const revealLines = Object.values(gameState.players).map(p => `${p.nickname}: ${ROLE_DEFS[p.initialRole || p.role].emoji} ${ROLE_DEFS[p.initialRole || p.role].name}`);
-      gameState.banner = `악의 팀 승리!\n\n[전체 직업 공개]\n${revealLines.join('\n')}`;
-      triggerGlobalAlert('악의 팀 승리!', `대통령이 사망하고 악의 팀(${evil}명)이 과반수 초과(선의 팀 ${good}명)가 되었습니다.\n\n${revealLines.join('\n')}`);
-      return true;
-    }
-
-
-    if (announceParity && good === evil) {
-      addLog(`⚠ 현재 생존 인원 악의 팀 ${evil}명 : 선의 팀 ${good}명 동일`);
-    }
-    return false;
+  if (aliveMafia === 0 && !canBossPromoteToMafia()) {
+    gameState.phase = 'GAME_OVER';
+    gameState.winner = 'GOOD';
+    setPhaseDeadline(0);
+    playHostSoundFile(SOUND_PATHS.BREAKING);
+    const revealLines = Object.values(gameState.players).map(p => `${p.nickname}: ${ROLE_DEFS[p.initialRole || p.role].emoji} ${ROLE_DEFS[p.initialRole || p.role].name}`);
+    gameState.banner = `선의 팀 승리!\n\n[전체 직업 공개]\n${revealLines.join('\n')}`;
+    triggerGlobalAlert('선의 팀 승리!', `마피아가 모두 제거되었고 보스가 마피아로 승계하지 못했습니다.\n\n${revealLines.join('\n')}`);
+    return true;
   }
+
+
+  if (alivePresidents === 0 && evil > good) {
+    gameState.phase = 'GAME_OVER';
+    gameState.winner = 'EVIL';
+    setPhaseDeadline(0);
+    playHostSoundFile(SOUND_PATHS.BREAKING);
+    const revealLines = Object.values(gameState.players).map(p => `${p.nickname}: ${ROLE_DEFS[p.initialRole || p.role].emoji} ${ROLE_DEFS[p.initialRole || p.role].name}`);
+    gameState.banner = `악의 팀 승리!\n\n[전체 직업 공개]\n${revealLines.join('\n')}`;
+    triggerGlobalAlert('악의 팀 승리!', `대통령이 사망하고 악의 팀(${evil}명)이 과반수 초과(선의 팀 ${good}명)가 되었습니다.\n\n${revealLines.join('\n')}`);
+    return true;
+  }
+
+
+  if (announceParity && good === evil) {
+    addLog(`⚠ 현재 생존 인원 악의 팀 ${evil}명 : 선의 팀 ${good}명 동일`);
+  }
+  return false;
+}
 
 
   /* ==================== SUSPICION, SEAL, DETECTIVE & NIGHT FLOW ==================== */
