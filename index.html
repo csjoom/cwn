@@ -1276,7 +1276,7 @@ const SOUND_PATHS = {
 
   const TARGET_NOTE_CYCLE_ORDER = [
     'MAFIA', 'BOSS', 'ASSASSIN', 'GANGSTER', 'THUG',
-    'CITIZEN', 'PRESIDENT', 'DOCTOR', 'BODYGUARD', 'POLITICIAN', 'JUDGE',
+    'CITIZEN', 'PRESIDENT', 'DETECTIVE', 'DOCTOR', 'BODYGUARD', 'POLITICIAN', 'JUDGE',
     'REPORTER', 'WIZARD'
   ];
 
@@ -4335,7 +4335,7 @@ function checkWinCondition(announceParity = false) {
     const mostSuspectedBar = document.getElementById('host-most-suspected-bar');
     if (mostSuspectedBar) {
       if (mostSuspectedPlayers.length > 0) {
-        const names = mostSuspectedPlayers.map(p => `${p.nickname}(${ROLE_DEFS[p.role]?.name || ''})`).join(', ');
+        const names = mostSuspectedPlayers.map(p => p.nickname).join(', ');
         mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상 (${maxSuspicion}회): <strong>${escapeHtml(names)}</strong></span><span>🔥 1위</span>`;
       } else {
         mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상: 아직 없음 (0회)</span><span></span>`;
