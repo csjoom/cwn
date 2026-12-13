@@ -4445,7 +4445,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       box.innerHTML = `
         <div style="font-size:13px; font-weight:800; margin-bottom:10px;">순차 투표 중 — 현재 차례: [${escapeHtml(curVoter?.nickname || '-')}] (남은 횟수: ${gameState.voteCurrentRemaining}회)</div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-ghost" style="flex:1;" onclick="advanceVoteTurn(true)">⏭ 현재 차례 건너뛰기</button>
+          <button class="btn-ghost" style="flex:1;" onclick="advanceVoteTurn(true)">⏭️ 다음 현재 차례 건너뛰기</button>
           <button class="btn-red" style="flex:1;" onclick="tallyDayVotes()">📊 즉시 투표 마감</button>
         </div>`;
     } else if (ph === 'TIE_DICE') {
