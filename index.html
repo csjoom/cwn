@@ -3588,8 +3588,8 @@ input[type="text"]:focus { border-color: var(--amber); }
       if (!gameState.abilityHistory) gameState.abilityHistory = [];
       gameState.abilityHistory.push({ actorId: playerId, role: actor.role, targetId: target.id, phase: 'DAY_VOTE', day: gameState.day });
       gameState.voteCurrentRemaining -= 1;
-      setPlayerActionFeedback(playerId, `[${target.nickname}]님에게 투표했습니다.`);
-      addLog(`🗳 [${actor.nickname}] → [${target.nickname}] 투표`);
+      setPlayerActionFeedback(playerId, `${target.nickname}님에게 투표했습니다.`);
+      addLog(`🗳 ${actor.nickname} → ${target.nickname} 투표`);
 
 
       if (gameState.voteCurrentRemaining <= 0) {
