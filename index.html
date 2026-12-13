@@ -94,7 +94,8 @@ button.btn-ghost { background: #334155; box-shadow: 0 3px 0 #1e293b; color: #e2e
 
 
 .input-row { display: flex; gap: 8px; margin-top: 8px; }
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
@@ -107,7 +108,8 @@ input[type="text"] {
   font-weight: 700;
   outline: none;
 }
-input[type="text"]:focus { border-color: var(--amber); }
+input[type="text"]:focus,
+input[type="password"]:focus { border-color: var(--amber); }
 
 
 .status-box {
@@ -700,7 +702,7 @@ input[type="text"]:focus { border-color: var(--amber); }
 <!-- ==================== LOBBY SCREEN ==================== -->
 <div id="screen-lobby" class="screen active">
   <div class="panel">
-    <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="triggerHostGoogleLogin()">WHO!?</h1>
+    <h1 style="text-align:center; color:#60a5fa; cursor:pointer;" onclick="openHostPinModal()">WHO!?</h1>
     <p style="text-align:center; color:var(--muted); font-size:12px; margin:4px 0 14px;">나는 누구인가…</p>
 
 
@@ -757,6 +759,21 @@ input[type="text"]:focus { border-color: var(--amber); }
 
       <button type="button" id="btn-start-game-host" class="btn-amber" style="width:100%; margin-top:14px; font-size:15px;" onclick="startGameByHost()">시작 (직업 배정 완료)</button>
       <div id="host-lobby-status" class="status-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- HOST PIN MODAL -->
+<div id="modal-host-pin" class="modal-overlay" onclick="if(event.target===this) closeHostPinModal()">
+  <div class="modal day" onclick="event.stopPropagation()">
+    <h2 style="color:var(--amber); margin-bottom:8px;">🔐 비밀번호</h2>
+    <p style="font-size:13px; line-height:1.5; margin:0 0 12px;">비밀번호를 입력하세요.</p>
+    <input type="password" id="host-pin-input" inputmode="numeric" maxlength="6" placeholder="비밀번호" style="width:100%; text-align:center; letter-spacing:4px;" onkeydown="if(event.key==='Enter') submitHostPin()">
+    <div id="host-pin-error" style="display:none; margin-top:8px; font-size:12px; font-weight:800; color:#ef4444;">비밀번호가 일치하지 않습니다.</div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button type="button" class="btn-ghost" style="flex:1;" onclick="closeHostPinModal()">취소</button>
+      <button type="button" class="btn-amber" style="flex:1;" onclick="submitHostPin()">제출</button>
     </div>
   </div>
 </div>
@@ -990,6 +1007,8 @@ const SOUND_PATHS = {
   'choi.june.7@gmail.com',
   'cnwn1224@gmail.com'
 ];
+
+  const HOST_PIN_CODE = '821004';
 
 
   let activeDbListeners = [];
@@ -1404,6 +1423,48 @@ const SOUND_PATHS = {
 
 
   /* ==================== LOBBY & FIREBASE AUTH FUNCTIONS ==================== */
+  function openHostPinModal() {
+    if (gameState) return;
+    const hostBox = document.getElementById('lobby-host-box');
+    if (hostBox && hostBox.style.display === 'block') {
+      triggerHostGoogleLogin();
+      return;
+    }
+    const modal = document.getElementById('modal-host-pin');
+    const input = document.getElementById('host-pin-input');
+    const errEl = document.getElementById('host-pin-error');
+    if (errEl) errEl.style.display = 'none';
+    if (input) {
+      input.value = '';
+      setTimeout(() => input.focus(), 50);
+    }
+    if (modal) modal.style.display = 'flex';
+  }
+
+
+  function closeHostPinModal() {
+    const modal = document.getElementById('modal-host-pin');
+    if (modal) modal.style.display = 'none';
+  }
+
+
+  function submitHostPin() {
+    const input = document.getElementById('host-pin-input');
+    const errEl = document.getElementById('host-pin-error');
+    const entered = String(input?.value || '').trim();
+    if (entered !== HOST_PIN_CODE) {
+      if (errEl) errEl.style.display = 'block';
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      return;
+    }
+    closeHostPinModal();
+    triggerHostGoogleLogin();
+  }
+
+
   async function triggerHostGoogleLogin() {
     if (gameState) return;
     const playerBox = document.getElementById('lobby-player-box');
@@ -2474,6 +2535,27 @@ const SOUND_PATHS = {
     const alive = getAlivePlayers();
     const hasBoss = alive.some(p => p.role === 'BOSS');
     return hasBoss && alive.length >= 5;
+  }
+
+
+  function forceEndRecreationByHost() {
+    if (net.mode !== 'HOST' || !gameState) return;
+    stopLocalTimerLoop();
+    gameState.phase = 'GAME_OVER';
+    gameState.pendingSpecialDecision = null;
+    setPhaseDeadline(0);
+    playHostSoundFile(SOUND_PATHS.BREAKING);
+    const revealLines = Object.values(gameState.players || {}).map(p => {
+      const rKey = p.initialRole || p.role;
+      const rd = ROLE_DEFS[rKey] || ROLE_DEFS.CITIZEN;
+      return `${p.nickname}: ${rd.emoji} ${rd.name}`;
+    });
+    const revealText = revealLines.join('\n');
+    gameState.banner = `레크레이션 종료!\n\n[전체 직업 공개]\n${revealText}`;
+    triggerGlobalAlert('🏁 레크레이션 종료', `[전체 직업 공개]\n${revealText}`);
+    syncStateToFirebase();
+    ensureLocalTimerBehavior();
+    renderGame();
   }
 
 
@@ -4205,7 +4287,7 @@ function checkWinCondition(announceParity = false) {
 
 
     if (net.mode === 'HOST') {
-      document.getElementById('hud-identity').innerText = `👑 사회자 화면 · 방 코드: ${net.roomId}`;
+      document.getElementById('hud-identity').innerHTML = `<button type="button" class="btn-red" style="padding:7px 12px; font-size:12px; border-radius:9px;" onclick="forceEndRecreationByHost()">레크레이션 종료</button>`;
       renderHostScreen();
     } else {
       const viewerId = getCurrentPlayerId();
@@ -4336,9 +4418,9 @@ function checkWinCondition(announceParity = false) {
     if (mostSuspectedBar) {
       if (mostSuspectedPlayers.length > 0) {
         const names = mostSuspectedPlayers.map(p => p.nickname).join(', ');
-        mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상 (${maxSuspicion}회): <strong>${escapeHtml(names)}</strong></span><span>🔥 1위</span>`;
+        mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상: <strong>${escapeHtml(names)}</strong></span><span>🔥 1위</span>`;
       } else {
-        mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상: 아직 없음 (0회)</span><span></span>`;
+        mostSuspectedBar.innerHTML = `<span>🕵 의심 최다 대상: 아직 없음</span><span></span>`;
       }
     }
 
@@ -4520,12 +4602,16 @@ function checkWinCondition(announceParity = false) {
 
 
   Object.assign(window, {
+    openHostPinModal,
+    closeHostPinModal,
+    submitHostPin,
     triggerHostGoogleLogin,
     changeRoleCount,
     openHostRoom,
     copyRoomCode,
     joinRoomAsPlayer,
     startGameByHost,
+    forceEndRecreationByHost,
     toggleHostSection,
     toggleHostOrderLock,
     openRoleGuideModal,
