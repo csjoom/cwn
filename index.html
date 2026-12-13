@@ -1627,7 +1627,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       btnOpen.disabled = false;
       document.getElementById('host-share-row').style.display = 'flex';
       document.getElementById('host-created-code').value = roomId;
-      setHostLobbyStatus(`방 [${roomId}]이 Firebase에 개설되었습니다. 참가자들에게 방 코드를 공유하세요.`);
+      setHostLobbyStatus(`방 [${roomId}]이 개설되었습니다. 참가자들에게 방 코드를 공유하세요.`);
       attachHostRoomListeners(roomId);
     } catch (err) {
       btnOpen.disabled = false;
@@ -2999,9 +2999,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       }
     });
 
-
-    const hadMafiaKill = Array.from(deadIds).some(id => killerByDeadId[id] === 'MAFIA');
-    if (hadMafiaKill) {
+    if (deadIds.size > 0) {
       playHostSoundSequence([SOUND_PATHS.SHOTS, SOUND_PATHS.ROOSTER]);
     } else {
       playHostSoundFile(SOUND_PATHS.ROOSTER);
