@@ -3470,8 +3470,8 @@ input[type="text"]:focus { border-color: var(--amber); }
 
 
         recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
-        setPlayerActionFeedback(playerId, `[${gameState.players[data.targetId].nickname}]님에게 능력을 사용했습니다.`);
-        addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[apparentRole]?.name || '능력'} 제출 완료 (강탈 위장 · 정산 시 반영)`);
+        setPlayerActionFeedback(playerId, `[${gameState.players[data.targetId].nickname}]에게 능력을 사용했습니다.`);
+        addLog(`🌙 [${actor.nickname}] ${ROLE_DEFS[apparentRole]?.name || '능력'} 제출 완료 (강탈 위장)`);
         syncStateToFirebase();
         renderGame();
         return;
@@ -3495,7 +3495,7 @@ input[type="text"]:focus { border-color: var(--amber); }
         });
         recordRecentAbilityTarget(playerId, gameState.players[data.targetId].nickname);
         setPlayerActionFeedback(playerId, `[${gameState.players[data.targetId].nickname}]님에게 능력을 사용했습니다.`);
-        addLog(`🌙 [${actor.nickname}] 익명 [의심] → [${gameState.players[data.targetId].nickname}] (의심받음 ${gameState.players[data.targetId].suspicionTotal}회)`);
+        addLog(`🌙 [${actor.nickname}](의심) → [${gameState.players[data.targetId].nickname}] (의심받음 ${gameState.players[data.targetId].suspicionTotal}회)`);
         syncStateToFirebase();
         renderGame();
         return;
@@ -3588,7 +3588,7 @@ input[type="text"]:focus { border-color: var(--amber); }
       if (!gameState.abilityHistory) gameState.abilityHistory = [];
       gameState.abilityHistory.push({ actorId: playerId, role: actor.role, targetId: target.id, phase: 'DAY_VOTE', day: gameState.day });
       gameState.voteCurrentRemaining -= 1;
-      setPlayerActionFeedback(playerId, `${target.nickname}님에게 투표했습니다.`);
+      setPlayerActionFeedback(playerId, `[${target.nickname}]님에게 투표했습니다.`);
       addLog(`🗳 ${actor.nickname} → ${target.nickname} 투표`);
 
 
