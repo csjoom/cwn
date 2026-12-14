@@ -768,12 +768,11 @@ input[type="password"]:focus { border-color: var(--amber); }
 <div id="modal-host-pin" class="modal-overlay" onclick="if(event.target===this) closeHostPinModal()">
   <div class="modal day" onclick="event.stopPropagation()">
     <h2 style="color:var(--amber); margin-bottom:8px;">🔐 비밀번호</h2>
-    <p style="font-size:13px; line-height:1.5; margin:0 0 12px;">비밀번호를 입력하세요.</p>
-    <input type="password" id="host-pin-input" inputmode="numeric" maxlength="6" placeholder="비밀번호" style="width:100%; text-align:center; letter-spacing:4px;" onkeydown="if(event.key==='Enter') submitHostPin()">
-    <div id="host-pin-error" style="display:none; margin-top:8px; font-size:12px; font-weight:800; color:#ef4444;">비밀번호가 일치하지 않습니다.</div>
+    <input type="password" id="host-pin-input" inputmode="numeric" maxlength="6" placeholder="담당자에게 연락하세요!" style="width:100%; text-align:center; letter-spacing:4px;" onkeydown="if(event.key==='Enter') submitHostPin()">
+    <div id="host-pin-error" style="display:none; margin-top:8px; font-size:12px; font-weight:800; color:#ef4444;">불일치</div>
     <div style="display:flex; gap:8px; margin-top:14px;">
-      <button type="button" class="btn-ghost" style="flex:1;" onclick="closeHostPinModal()">취소</button>
       <button type="button" class="btn-amber" style="flex:1;" onclick="submitHostPin()">제출</button>
+      <button type="button" class="btn-ghost" style="flex:1;" onclick="closeHostPinModal()">취소</button>
     </div>
   </div>
 </div>
