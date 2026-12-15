@@ -1641,38 +1641,31 @@ const SOUND_PATHS = {
     registerDbListener(actionsRef, 'child_added', onActionAdded);
   }
 
-
-  async function openHostRoom() {
+   async function openHostRoom() {
     if (!auth.currentUser || !isAllowedHostAccount(auth.currentUser)) {
       await triggerHostGoogleLogin();
       if (!auth.currentUser || !isAllowedHostAccount(auth.currentUser)) return;
     }
 
-
     net.mode = 'HOST';
     const inputVal = document.getElementById('host-room-code').value.trim().toUpperCase();
     const roomId = inputVal || generateRandomRoomCode();
-
 
     clearFirebaseListeners();
     lobbyPlayersMap = {};
     renderLobbyPlayersUI();
 
-
     setHostLobbyStatus('방 개설 중...');
     const btnOpen = document.getElementById('btn-open-host-room');
     btnOpen.disabled = true;
 
-
     try {
       const roomRef = ref(db, `rooms/${roomId}`);
       const existingSnap = await get(ref(db, `rooms/${roomId}/meta`));
-      if (existingSnap.exists() && existingSnap.val()?.active) {
-        btnOpen.disabled = false;
-        setHostLobbyStatus(`코드 [${roomId}]가 이미 사용 중입니다. 다른 코드를 입력하거나 비워주세요.`);
-        return;
-      }
+      const wasExistingRoom = existingSnap.exists();
 
+      gameState = null;
+      resetLocalSelection();
 
       await set(roomRef, {
         meta: {
@@ -1687,12 +1680,15 @@ const SOUND_PATHS = {
         stateFor: {}
       });
 
-
       net.roomId = roomId;
       btnOpen.disabled = false;
       document.getElementById('host-share-row').style.display = 'flex';
       document.getElementById('host-created-code').value = roomId;
-      setHostLobbyStatus(`방 [${roomId}]이 개설되었습니다. 참가자들에게 방 코드를 공유하세요.`);
+      setHostLobbyStatus(
+        wasExistingRoom
+          ? `기존 [${roomId}] 방을 초기화하고 다시 개설했습니다. 참가자들에게 방 코드를 공유하세요.`
+          : `방 [${roomId}]이 개설되었습니다. 참가자들에게 방 코드를 공유하세요.`
+      );
       attachHostRoomListeners(roomId);
     } catch (err) {
       btnOpen.disabled = false;
